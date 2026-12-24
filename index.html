@@ -3,27 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matriz de Ponderación — Decision Intelligence</title>
-<meta name="description" content="Herramienta de análisis de decisión multicriterio: definan criterios y pesos, califiquen opciones y revisen qué tan sólido es el resultado antes de decidir. Bilingüe ES/EN.">
+<title>Matriz de ponderación · Juan David Cano</title>
+<meta name="description" content="Herramienta de análisis de decisión: define criterios y pesos, califica opciones y revisa qué tan sólido es el resultado antes de decidir. En español e inglés." data-en="Decision analysis tool: set criteria and weights, score options and check how solid the result is before deciding. In Spanish and English.">
 <meta name="author" content="Juan David Cano">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1120">
 <link rel="canonical" href="https://matriz-ponderacion.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matriz-ponderacion.vercel.app/">
-<meta property="og:title" content="Matriz de Ponderación — Decision Intelligence">
+<meta property="og:title" content="Matriz de ponderación · Juan David Cano">
 <meta property="og:description" content="Análisis de decisión con prueba de robustez: criterios, pesos, calificación de opciones y lectura automática del resultado.">
 <meta property="og:locale" content="es_CO">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Matriz de Ponderación — Decision Intelligence">
+<meta name="twitter:title" content="Matriz de ponderación · Juan David Cano">
 <meta name="twitter:description" content="Análisis de decisión con prueba de robustez: criterios, pesos, calificación de opciones y lectura automática del resultado.">
 <meta property="og:image" content="https://jdc-portafolio.vercel.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230B1120%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2210.5%22 fill=%22none%22 stroke=%22%23374863%22 stroke-width=%221.6%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225.4%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2222.8%22 cy=%228%22 r=%222.2%22 fill=%22%237FD4F2%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde SISTEMA-DISENO §9; no editar en la página ===== */
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
 /* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
 :root{
   --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
   --line:#E1E7F0; --line-strong:#C7D1E0;
@@ -44,7 +53,7 @@
   --shadow-accent:0 6px 18px rgba(70,110,220,.25);
   --shadow-pop:0 20px 60px rgba(0,0,0,.5);
   --scrim:rgba(5,9,18,.8);
-  --mono:'JetBrains Mono',monospace; --sans:'Manrope',sans-serif;
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
   /* Escala de tipografía (únicos tamaños permitidos) */
   --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
   --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
@@ -74,6 +83,7 @@ body.theme-dark{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
 html,body{margin:0;padding:0}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
 body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
   -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
 :focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
@@ -106,6 +116,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 @keyframes jdcOrbit{to{transform:rotate(360deg)}}
 .brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
   color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
 .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
 .nav-links{display:flex;align-items:center;gap:20px}
 .nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
@@ -153,6 +168,24 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
 .sec-intro{font-size:var(--fs-small);line-height:1.6;color:var(--text-faint);margin:-6px 0 16px;max-width:620px}
 
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-ic{font-size:.85em;margin-left:3px;opacity:.75}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
 /* --- Rejilla y tarjetas --- */
 .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
 .c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
@@ -160,6 +193,42 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
   padding:24px 26px;position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
 .panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
+   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
+.case-card{padding:0;display:flex;flex-direction:column}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
+.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:800;line-height:1.3;color:var(--text);min-height:2.6em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.case-actions > *{white-space:nowrap}
+.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
+  color:var(--link);text-decoration:none}
+.case-link:hover{text-decoration:underline}
+.case-link-soon{color:var(--text-faint);cursor:default}
+.case-link-soon:hover{text-decoration:none}
+.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
+  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
+  transition:border-color .18s ease,color .18s ease}
+.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
 
 /* --- Botones y píldoras --- */
 .btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
@@ -177,10 +246,28 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
   font-size:var(--fs-small);color:var(--text-faint)}
 .site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.1}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
 
 /* --- Aparición al hacer scroll --- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
 .reveal.visible{opacity:1;transform:none}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .nav-home + .brand-block .brand-name{display:none}
+  .nav-links{gap:14px}
+}
 
 /* --- Celular --- */
 @media (max-width:760px){
@@ -197,16 +284,26 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .nav-right{gap:10px}
   .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
   .sec-title{font-size:var(--fs-lead)}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:520px){ .brand-name{display:none} }
+@media (max-width:520px){
+  .brand-name{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+@media (max-width:360px){ .nav-home + .brand-block{display:none} }
 
 /* --- Movimiento reducido --- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .brand-mark .orbit{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
-  .panel,.btn{transition:none}
+  .panel,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
 }
+
+/* --- Impresión: la navegación no se imprime --- */
+@media print{ .skip-link,.crumbs,.piece-nav,.nav-home{display:none!important} }
 /* ===== JDC-BASE v1 · FIN ===== */
 
 /* ===== Estilos propios de la Matriz ===== */
@@ -244,8 +341,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .download-btn span:not(.caret){display:none;}
 }
 header{padding:52px 0 34px;border-bottom:1px solid var(--line);margin-bottom:36px;}
-.eyebrow{font-family:var(--mono);font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;color:var(--orange-text);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
-.eyebrow::before{content:"";width:18px;height:1px;background:var(--orange);display:inline-block;}
+.eyebrow{font-family:var(--mono);font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan-text);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:"";width:18px;height:1px;background:var(--cyan);display:inline-block;}
 h1{font-weight:800;font-size:var(--fs-h1);line-height:1.1;margin:0 0 14px;letter-spacing:-.01em;}
 .h1-row{display:flex;align-items:flex-start;gap:14px;}
 .help-icon-btn{flex-shrink:0;margin-top:6px;
@@ -254,7 +351,7 @@ h1{font-weight:800;font-size:var(--fs-h1);line-height:1.1;margin:0 0 14px;letter
   font-size:var(--fs-lead);cursor:pointer;
   display:flex;align-items:center;justify-content:center;
   transition:transform .15s ease, border-color .15s ease;}
-.help-icon-btn:hover{border-color:var(--orange);transform:scale(1.06);}
+.help-icon-btn:hover{border-color:var(--cyan);transform:scale(1.06);}
 .modal-overlay{display:none;position:fixed;inset:0;z-index:1000;
   background:var(--scrim);
   align-items:flex-start;justify-content:center;
@@ -279,7 +376,7 @@ h1{font-weight:800;font-size:var(--fs-h1);line-height:1.1;margin:0 0 14px;letter
   cursor:pointer;font-size:var(--fs-ui);}
 .modal-close:hover{border-color:var(--red);color:var(--red-text);}
 .modal-eyebrow{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;
-  color:var(--orange-text);margin-bottom:10px;}
+  color:var(--cyan-text);margin-bottom:10px;}
 .modal-title{font-size:var(--fs-display);font-weight:800;margin:0;letter-spacing:-.01em;}
 .modal-section{margin-bottom:26px;}
 .modal-section:last-child{margin-bottom:0;}
@@ -290,7 +387,7 @@ h1{font-weight:800;font-size:var(--fs-h1);line-height:1.1;margin:0 0 14px;letter
 .modal-section ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;}
 .modal-section li{font-size:var(--fs-ui);line-height:1.6;color:var(--text-dim);}
 .modal-section strong{color:var(--text);font-weight:700;}
-.modal-formula{font-family:var(--mono);font-size:var(--fs-ui);font-weight:600;color:var(--orange-text);
+.modal-formula{font-family:var(--mono);font-size:var(--fs-ui);font-weight:600;color:var(--cyan-text);
   background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);
   padding:14px 16px;margin-bottom:8px;overflow-x:auto;white-space:nowrap;}
 .modal-formula-note{font-size:var(--fs-ui);color:var(--text-faint);}
@@ -329,7 +426,6 @@ section{margin-bottom:68px;}
   -webkit-box-orient:vertical;
   overflow:hidden;}
 .kpi-value.accent-mint{color:var(--mint-text);}
-.kpi-value.accent-orange{color:var(--orange-text);}
 .kpi-value.accent-red{color:var(--red-text);}
 .kpi-value.accent-brand{color:var(--grad-a-text);}
 .kpi-label{font-family:var(--mono);
@@ -362,7 +458,7 @@ section{margin-bottom:68px;}
 .domain-select{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);
   color:var(--text);font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;
   padding:11px 14px;cursor:pointer;min-width:280px;}
-.domain-select:focus{outline:none;border-color:var(--orange);}
+.domain-select:focus{outline:none;border-color:var(--cyan);}
 .domain-hint{font-size:var(--fs-ui);color:var(--text-faint);font-family:var(--mono);}
 .idea-form{display:grid;
   grid-template-columns:1fr 1fr 1fr auto;
@@ -379,7 +475,7 @@ section{margin-bottom:68px;}
   color:var(--text);font-family:var(--sans);font-size:var(--fs-ui);padding:9px 10px;resize:vertical;}
 .idea-form textarea{min-height:44px;line-height:1.4;}
 .idea-form input:focus,
-.idea-form textarea:focus{outline:none;border-color:var(--orange);}
+.idea-form textarea:focus{outline:none;border-color:var(--cyan);}
 .idea-form .field-btn{display:flex;align-items:flex-end;}
 .idea-cards{display:flex;flex-direction:column;gap:10px;}
 .idea-card{display:grid;
@@ -397,7 +493,7 @@ section{margin-bottom:68px;}
   color:var(--text);font-family:var(--sans);font-size:var(--fs-ui);padding:4px 2px;resize:vertical;}
 .idea-card textarea{min-height:38px;line-height:1.4;}
 .idea-card input:focus,
-.idea-card textarea:focus{outline:none;border-bottom:1px solid var(--orange);}
+.idea-card textarea:focus{outline:none;border-bottom:1px solid var(--cyan);}
 .idea-card .name-field input{font-weight:600;font-size:var(--fs-body);}
 .empty-state{border:1px dashed var(--line);border-radius:var(--r-sm);padding:24px;text-align:center;
   color:var(--text-faint);font-size:var(--fs-ui);font-family:var(--mono);}
@@ -438,20 +534,20 @@ section{margin-bottom:68px;}
 .weight-row input[type=text]{background:transparent;border:none;border-bottom:1px dashed var(--line);
   color:var(--text);font-family:var(--sans);font-weight:600;font-size:var(--fs-ui);width:100%;padding:4px 2px;}
 .weight-row input[type=text].just-input{font-weight:400;font-size:var(--fs-ui);color:var(--text-dim);}
-.weight-row input[type=text]:focus{outline:none;border-bottom:1px solid var(--orange);}
+.weight-row input[type=text]:focus{outline:none;border-bottom:1px solid var(--cyan);}
 .w-slider-cell{display:flex;flex-direction:column;gap:6px;}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:var(--r-xs);outline:none;cursor:pointer;background:var(--line);}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-xs);background:transparent;}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--orange-fill);cursor:pointer;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--orange-fill);margin-top:-5.5px;position:relative;z-index:2;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--cyan);cursor:pointer;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--cyan);margin-top:-5.5px;position:relative;z-index:2;}
 input[type=range]::-moz-range-track{height:6px;border-radius:var(--r-xs);background:transparent;}
-input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--orange-fill);cursor:pointer;border:2px solid var(--panel);}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--cyan);cursor:pointer;border:2px solid var(--panel);}
 .w-pct-input-wrap{display:flex;align-items:center;justify-content:flex-end;gap:3px;}
 .w-pct-input{width:54px;text-align:right;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);
-  color:var(--orange-text);font-family:var(--mono);font-size:var(--fs-body);font-weight:700;padding:6px 5px;
+  color:var(--cyan-text);font-family:var(--mono);font-size:var(--fs-body);font-weight:700;padding:6px 5px;
   -moz-appearance:textfield;}
 .w-pct-input::-webkit-outer-spin-button,
 .w-pct-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
-.w-pct-input:focus{outline:none;border-color:var(--orange);}
+.w-pct-input:focus{outline:none;border-color:var(--cyan);}
 .w-pct-suffix{font-size:var(--fs-label);color:var(--text-faint);font-weight:400;}
 .lock-btn{background:none;border:1px solid var(--line);color:var(--text-faint);width:32px;height:32px;border-radius:var(--r-sm);cursor:pointer;font-size:var(--fs-ui);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .lock-btn:hover{border-color:var(--grad-a);color:var(--grad-a-text);}
@@ -462,19 +558,19 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;bac
 .anchor-note{font-size:var(--fs-label);color:var(--text-faint);font-family:var(--mono);}
 .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);}
 table{border-collapse:collapse;width:100%;min-width:820px;}
-thead th{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.04em;text-transform:uppercase;color:var(--text-faint);text-align:center;padding:14px 8px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:500;}
+thead th{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim);text-align:center;padding:14px 8px;border-bottom:1px solid var(--line);background:var(--panel-2);font-weight:500;}
 thead th.idea-col{text-align:left;padding-left:20px;}
-thead th .crit-weight{display:block;color:var(--orange-text);margin-top:3px;font-size:var(--fs-label);}
+thead th .crit-weight{display:block;color:var(--cyan-text);margin-top:3px;font-size:var(--fs-label);}
 tbody td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
 tbody tr:last-child td{border-bottom:none;}
-tbody tr:hover{background:color-mix(in srgb,var(--orange-fill) 5%,transparent);}
+tbody tr:hover{background:color-mix(in srgb,var(--cyan) 5%,transparent);}
 .idea-name-cell{text-align:left;padding-left:20px !important;min-width:210px;}
 .idea-name-cell .info-icon{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;
   border-radius:50%;border:1px solid var(--text-faint);color:var(--text-faint);
   font-family:var(--mono);font-size:var(--fs-label);margin-left:6px;cursor:help;flex-shrink:0;}
 .idea-name-cell .name-wrap{display:flex;align-items:center;font-weight:500;font-size:var(--fs-ui);}
 .score-input{width:44px;text-align:center;background:var(--panel);border:1px solid var(--line);color:var(--text);font-family:var(--mono);font-size:var(--fs-ui);border-radius:var(--r-sm);padding:6px 4px;}
-.score-input:focus{outline:none;border-color:var(--orange);}
+.score-input:focus{outline:none;border-color:var(--cyan);}
 .total-cell{font-family:var(--mono);font-weight:700;font-size:var(--fs-body);color:var(--mint-text);min-width:60px;}
 .rank-cell{font-family:var(--mono);font-weight:600;font-size:var(--fs-ui);color:var(--text-dim);}
 .rank-cell.first{color:var(--mint-text);}
@@ -486,7 +582,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--orange-fill) 5%,transparent);}
 .lb-name{font-size:var(--fs-ui);font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .lb-name.first{color:var(--mint-text);}
 .lb-track{position:relative;height:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;}
-.lb-fill{position:absolute;top:0;left:0;bottom:0;background:var(--orange-fill);border-radius:var(--r-sm);transition:width .35s cubic-bezier(.4,0,.2,1);}
+.lb-fill{position:absolute;top:0;left:0;bottom:0;background:var(--cyan);border-radius:var(--r-sm);transition:width .35s cubic-bezier(.4,0,.2,1);}
 .lb-fill.first{background:var(--mint);}
 .lb-score{font-family:var(--mono);font-size:var(--fs-body);font-weight:700;text-align:right;color:var(--text);}
 .conclusions-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -524,7 +620,7 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
 .sec-head{scroll-margin-top:calc(var(--nav-h) + var(--band-gap) + 12px)}
 .sec-head .sec-num{white-space:nowrap}
 .sec-intro.anchor-note{margin-top:-6px}
-.site-foot .footer-note{display:block;max-width:640px;margin:0 auto 8px}
+.site-foot .footer-note{display:block;max-width:420px;margin-top:4px}
 .nav-links{gap:6px}
 @media (min-width:761px){ .nav-links a{padding:6px 9px;border-radius:var(--r-sm)} }
 @media (max-width:1180px){ .topnav .brand-name{display:none} }
@@ -532,24 +628,30 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
 </style>
 </head>
 <body class="theme-dark">
+<script id="jdc-pref">
+/* JDC preferencias v1.2 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+
 <canvas id="particles-bg" class="particles-bg" aria-hidden="true"></canvas>
 <div class="scroll-progress" id="scrollProgress"></div>
+<a class="skip-link" href="#top" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
 <nav class="topnav">
   <div class="topnav-inner">
-    <a href="#top" class="brand-block" aria-label="Matriz de Ponderación" data-i18n-aria="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span>
-      </span>
-      <span class="brand-name" data-i18n="brand">Matriz de Ponderación</span>
-    </a>
+    <a class="nav-home" data-int href="https://jdc-portafolio.vercel.app/#soluciones"><span aria-hidden="true">←</span><span data-es="Inicio" data-en="Home">Inicio</span></a><a class="brand-block" data-int href="https://jdc-portafolio.vercel.app/" aria-label="Portafolio de Juan David Cano" data-es-aria="Portafolio de Juan David Cano" data-en-aria="Juan David Cano&#x27;s portfolio"><span class="brand-mark" aria-hidden="true"><span class="ring"></span><span class="core"></span><span class="orbit"><i></i></span></span><span class="brand-name">Juan David Cano</span></a>
     <div class="nav-right">
       <div class="nav-links" id="navLinks">
         <a href="#domainSection" data-target="domainSection" data-i18n="nav_domain">Ámbito</a>
-        <a href="#ideasWriteSection" data-target="ideasWriteSection" data-i18n="nav_options">01 Opciones</a>
-        <a href="#weightsSection" data-target="weightsSection" data-i18n="nav_criteria">02 Criterios</a>
-        <a href="#matrixSection" data-target="matrixSection" data-i18n="nav_matrix">03 Matriz</a>
-        <a href="#rankingSection" data-target="rankingSection" data-i18n="nav_ranking">04 Ranking</a>
-        <a href="#conclusionsSection" data-target="conclusionsSection" data-i18n="nav_conclusions">05 Conclusiones</a>
+        <a href="#ideasWriteSection" data-target="ideasWriteSection" data-i18n="nav_options">Opciones</a>
+        <a href="#weightsSection" data-target="weightsSection" data-i18n="nav_criteria">Criterios</a>
+        <a href="#matrixSection" data-target="matrixSection" data-i18n="nav_matrix">Matriz</a>
+        <a href="#rankingSection" data-target="rankingSection" data-i18n="nav_ranking">Ranking</a>
+        <a href="#conclusionsSection" data-target="conclusionsSection" data-i18n="nav_conclusions">Conclusiones</a>
       </div>
       <div class="nav-download" id="navDownload">
         <button class="download-btn" id="downloadMenuBtn" aria-haspopup="true" aria-expanded="false">
@@ -570,19 +672,19 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
   </div>
 </nav>
 <div class="export-toast" id="exportToast" role="status" aria-live="polite"></div>
-<div class="wrap" id="top">
-
-  <header>
-    <div class="eyebrow" data-i18n="eyebrow">Decision Intelligence · Herramienta de decisión</div>
+<main class="wrap" id="top">
+<nav class="crumbs" aria-label="Ruta de navegación" data-es-aria="Ruta de navegación" data-en-aria="Breadcrumb"><ol><li><a data-int href="https://jdc-portafolio.vercel.app/" data-es="Inicio" data-en="Home">Inicio</a></li><li><a data-int href="https://jdc-portafolio.vercel.app/#soluciones" data-es="Soluciones" data-en="Solutions">Soluciones</a></li><li aria-current="page" data-es="Matriz de ponderación" data-en="Weighted decision matrix">Matriz de ponderación</li></ol></nav>
+<header>
+    <div class="eyebrow" data-i18n="eyebrow">Solución · Toma de decisiones</div>
     <div class="h1-row">
-      <h1><span data-i18n="h1_main">Matriz de Ponderación</span><span class="h1-sub" data-i18n="h1_sub">Análisis de decisión con prueba de robustez</span></h1>
+      <h1><span data-i18n="h1_main">Matriz de ponderación</span><span class="h1-sub" data-i18n="h1_sub">Análisis de decisión con prueba de robustez</span></h1>
       <button class="help-icon-btn" id="helpBtn" title="¿Qué es la matriz de ponderación?" aria-label="Explicación del método" data-i18n-title="help_btn_title" data-i18n-aria="help_btn_aria">💡</button>
     </div>
     <p class="sub" data-i18n="sub">Estructuren una decisión entre varias opciones: definan criterios y pesos, califiquen cada opción de 1 a 5 y revisen qué tan sólido es el resultado antes de decidir. Todo se recalcula en tiempo real.</p>
   </header>
 
   <section id="domainSection">
-    <div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)">
+    <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
       <span class="sec-num" data-i18n="s0_num">Configuración inicial</span>
       <h2 class="sec-title" data-i18n="s0_title">Elijan el ámbito de la matriz</h2>
     </div>
@@ -610,7 +712,7 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
         <div class="kpi-sub" id="kpiOptionsSub"></div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-value" id="kpiWeightsValue">0%</div>
+        <div class="kpi-value" id="kpiWeightsValue">0 %</div>
         <div class="kpi-label" data-i18n="kpi_weights">Suma de pesos</div>
         <div class="kpi-sub" id="kpiWeightsSub"></div>
       </div>
@@ -633,7 +735,7 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
   </section>
 
   <section id="ideasWriteSection">
-    <div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)">
+    <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
       <span class="sec-num" data-i18n="s1_num">01 — Opciones</span>
       <h2 class="sec-title" data-i18n="s1_title">Agreguen las opciones a evaluar</h2>
     </div>
@@ -661,7 +763,7 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
   </section>
 
   <section id="weightsSection">
-    <div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)">
+    <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
       <span class="sec-num" data-i18n="s2_num">02 — Criterios</span>
       <h2 class="sec-title" data-i18n="s2_title">Criterios y pesos</h2>
     </div>
@@ -669,8 +771,8 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
     <div class="weights" id="weightsList"></div>
     <div class="balance-readout" id="weightsSumBar">
       <span class="label" data-i18n="w_sum">Suma de pesos</span>
-      <span class="value" id="weightSum">100%</span>
-      <span class="label" id="weightWarning" style="color:var(--red-text);display:none;" data-i18n="w_warning">— debe sumar 100% para que el puntaje sea comparable</span>
+      <span class="value" id="weightSum">100 %</span>
+      <span class="label" id="weightWarning" style="color:var(--red-text);display:none;" data-i18n="w_warning">— debe sumar 100 % para que el puntaje sea comparable</span>
     </div>
     <div class="table-actions">
       <button class="btn" id="addCriterionBtn" data-i18n="btn_addcrit">+ Agregar criterio</button>
@@ -678,14 +780,14 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
   </section>
 
   <section id="matrixSection">
-    <div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)">
+    <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
       <span class="sec-num" data-i18n="s3_num">03 — Calificación</span>
       <h2 class="sec-title" data-i18n="s3_title">Matriz de calificación</h2>
     </div>
     <p class="sec-intro anchor-note" data-i18n="s3_note">1 = muy débil · 2 = débil · 3 = neutral · 4 = fuerte · 5 = muy fuerte</p>
     <div class="scoring-lock-note" id="scoringLockNote">
       <span class="icon">⚠</span>
-      <span data-i18n="lock_note">La calificación está bloqueada porque los pesos de los criterios no suman 100%. Ajusten los pesos en la sección 02 — Criterios para poder calificar las opciones.</span>
+      <span data-i18n="lock_note">La calificación está bloqueada porque los pesos de los criterios no suman 100 %. Ajusten los pesos en la sección 02 — Criterios para poder calificar las opciones.</span>
     </div>
     <div class="table-scroll" id="matrixTableWrap"></div>
     <div class="table-actions">
@@ -694,7 +796,7 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
   </section>
 
   <section id="rankingSection">
-    <div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)">
+    <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
       <span class="sec-num" data-i18n="s4_num">04 — Resultado</span>
       <h2 class="sec-title" data-i18n="s4_title">Ranking en vivo</h2>
     </div>
@@ -707,19 +809,16 @@ h1 .h1-sub{display:block;font-size:var(--fs-h2);font-weight:600;color:var(--text
   </section>
 
   <section id="conclusionsSection">
-    <div class="sec-head" style="--sec-accent:var(--orange-fill);--sec-text:var(--orange-fill-text)">
+    <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
       <span class="sec-num" data-i18n="s5_num">05 — Lectura</span>
       <h2 class="sec-title" data-i18n="s5_title">Conclusiones y robustez</h2>
     </div>
     <p class="sec-intro" data-i18n="s5_note">Generadas automáticamente a partir del resultado actual: qué opción lidera, qué tan amplio es su margen y cuál es su punto débil. Se actualizan solas cada vez que cambian pesos o calificaciones.</p>
     <div class="conclusions-card" id="conclusionsCard"></div>
   </section>
-
-</div>
-<footer class="site-foot">
-    <span class="footer-note" data-i18n="footer_note">Los valores viven solo en esta sesión del navegador: no se guardan al cerrar o recargar la página.</span>
-    <a class="back-link" href="https://jdc-portafolio.vercel.app" data-i18n="back_link">← Volver al portafolio</a>
-</footer>
+<nav class="piece-nav" aria-label="Más piezas del portafolio" data-es-aria="Más piezas del portafolio" data-en-aria="More portfolio pieces"><a class="prev" data-int href="https://modelo-presupuesto.vercel.app/"><small data-es="← Anterior" data-en="← Previous">← Anterior</small><b data-es="Modelo de presupuesto anual" data-en="Annual budget model">Modelo de presupuesto anual</b></a><a class="next" data-int href="https://investigacion-facturacion-electronica.vercel.app/"><small data-es="Siguiente →" data-en="Next →">Siguiente →</small><b data-es="Analítica sobre la factura electrónica" data-en="E-invoicing analytics">Analítica sobre la factura electrónica</b></a></nav>
+</main>
+<footer class="site-foot"><div class="foot-in"><div class="foot-who"><b>Juan David Cano</b><span>© 2026 · <span data-es="Código con licencia MIT" data-en="Code under the MIT license">Código con licencia MIT</span></span><div class="foot-note"><span class="footer-note" data-i18n="footer_note">Los valores viven solo en esta sesión del navegador: no se guardan al cerrar o recargar la página.</span></div></div><div class="foot-links"><a href="mailto:Juandavidzquiceno@gmail.com"><span data-es="Correo" data-en="Email">Correo</span></a><a href="https://www.linkedin.com/in/juan-david-cano-quiceno/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/JuanDavidCanoQ" target="_blank" rel="noopener noreferrer">GitHub</a></div><a class="btn" data-int href="https://jdc-portafolio.vercel.app/#soluciones"><span aria-hidden="true">←</span><span data-es="Volver al portafolio" data-en="Back to portfolio">Volver al portafolio</span></a></div></footer>
 
 <!-- Plantilla oculta usada solo para generar la imagen PNG exportada -->
 <!-- JDC-EXCEPCION: plantilla de la imagen PNG exportada, colores fijos de impresión -->
@@ -758,14 +857,14 @@ let LANG = (() => {
 /* ---------------- i18n ES/EN ---------------- */
 const I18N = {
   es:{
-    doc_title:"Matriz de Ponderación — Decision Intelligence",
-    brand:"Matriz de Ponderación",
-    nav_domain:"Ámbito", nav_options:"01 Opciones", nav_criteria:"02 Criterios",
-    nav_matrix:"03 Matriz", nav_ranking:"04 Ranking", nav_conclusions:"05 Conclusiones",
+    doc_title:"Matriz de ponderación · Juan David Cano",
+    brand:"Matriz de ponderación",
+    nav_domain:"Ámbito", nav_options:"Opciones", nav_criteria:"Criterios",
+    nav_matrix:"Matriz", nav_ranking:"Ranking", nav_conclusions:"Conclusiones",
     btn_download:"Descargar", dl_png:"Imagen (PNG)", dl_xlsx:"Excel (.xlsx)",
     theme_aria:"Cambiar tema", theme_to_light:"Cambiar a modo día", theme_to_dark:"Cambiar a modo noche",
-    eyebrow:"Decision Intelligence · Herramienta de decisión",
-    h1_main:"Matriz de Ponderación",
+    eyebrow:"Solución · Toma de decisiones",
+    h1_main:"Matriz de ponderación",
     h1_sub:"Análisis de decisión con prueba de robustez",
     help_btn_title:"¿Qué es la matriz de ponderación?", help_btn_aria:"Explicación del método",
     sub:"Estructuren una decisión entre varias opciones: definan criterios y pesos, califiquen cada opción de 1 a 5 y revisen qué tan sólido es el resultado antes de decidir. Todo se recalcula en tiempo real.",
@@ -780,12 +879,12 @@ const I18N = {
     kpi_opt_empty:"Agréguenlas en la sección 01", kpi_opt_loaded:"Cargadas en la matriz",
     kpi_active_crit:"{c} criterios activos",
     kpi_no_options:"Sin opciones aún", kpi_gap_default:"Qué tan clara es la decisión",
-    kpi_unbalanced:"Pesos sin cuadrar a 100%", kpi_gap_locked:"Se calcula al desbloquear",
+    kpi_unbalanced:"Pesos sin cuadrar a 100 %", kpi_gap_locked:"Se calcula al desbloquear",
     kpi_score:"Puntaje {s} / 5", kpi_gap_tight:"Resultado muy reñido: revisen criterios",
     kpi_gap_vs:"vs. el segundo lugar", kpi_gap_add:"Agreguen otra opción para comparar",
     st_nocrit:"Sin criterios", st_nocrit_sub:"Agreguen criterios en la sección 02",
     st_noopt:"Sin opciones", st_noopt_sub:"Agreguen opciones en la sección 01",
-    st_locked:"Bloqueada", st_locked_sub:"Los pesos no suman 100%",
+    st_locked:"Bloqueada", st_locked_sub:"Los pesos no suman 100 %",
     st_ready:"Lista", st_ready_sub:"Pueden calificar y decidir",
     s1_num:"01 — Opciones", s1_title:"Agreguen las opciones a evaluar",
     s1_note:"Nombre corto, descripción y notas adicionales. Cada opción que agreguen aparece automáticamente en la matriz de calificación más abajo.",
@@ -801,11 +900,11 @@ const I18N = {
     crit_name_ph:"Ej: Precio, calidad, tiempo de entrega…",
     crit_just_ph:"Ej: por qué es importante este criterio para la decisión",
     lock_on:"Desbloquear peso", lock_off:"Bloquear peso", del_crit:"Eliminar criterio",
-    w_sum:"Suma de pesos", w_warning:"— debe sumar 100% para que el puntaje sea comparable",
+    w_sum:"Suma de pesos", w_warning:"— debe sumar 100 % para que el puntaje sea comparable",
     btn_addcrit:"+ Agregar criterio",
     s3_num:"03 — Calificación", s3_title:"Matriz de calificación",
     s3_note:"1 = muy débil · 2 = débil · 3 = neutral · 4 = fuerte · 5 = muy fuerte",
-    lock_note:"La calificación está bloqueada porque los pesos de los criterios no suman 100%. Ajusten los pesos en la sección 02 — Criterios para poder calificar las opciones.",
+    lock_note:"La calificación está bloqueada porque los pesos de los criterios no suman 100 %. Ajusten los pesos en la sección 02 — Criterios para poder calificar las opciones.",
     m_empty_opt:"Agreguen al menos una opción en la sección 01 para calificarla aquí.",
     m_empty_crit:"Agreguen al menos un criterio en la sección 02 para calificar opciones.",
     m_option:"Opción", m_total:"Total",
@@ -818,7 +917,7 @@ const I18N = {
     s5_num:"05 — Lectura", s5_title:"Conclusiones y robustez",
     s5_note:"Generadas automáticamente a partir del resultado actual: qué opción lidera, qué tan amplio es su margen y cuál es su punto débil. Se actualizan solas cada vez que cambian pesos o calificaciones.",
     c_empty:"Agreguen opciones y criterios para ver las conclusiones aquí.",
-    c_unbalanced:"Cuadren los pesos a 100% en la sección 02 para generar las conclusiones.",
+    c_unbalanced:"Cuadren los pesos a 100 % en la sección 02 para generar las conclusiones.",
     c_this_domain:"este ámbito",
     c_evaluated:"Se evaluaron <strong>{o} opciones</strong> bajo <strong>{c} criterios</strong> en el ámbito de <strong>{d}</strong>.",
     c_tight:"El margen con <strong>{n}</strong> es de apenas <strong>{g} puntos</strong>: un resultado muy reñido. Antes de decidir, revisen si los pesos reflejan bien sus prioridades reales.",
@@ -835,13 +934,13 @@ const I18N = {
     hint_counts:"{c} criterios y {o} opciones de ejemplo, editables.",
     confirm_domain:"Cambiar de ámbito reemplazará las opciones y criterios actuales por los del nuevo ámbito. Esta acción no se puede deshacer. ¿Continuar?",
     exp_need_items:"Agreguen al menos un criterio y una opción antes de exportar.",
-    exp_need_100:"Los pesos deben sumar 100% antes de exportar.",
+    exp_need_100:"Los pesos deben sumar 100 % antes de exportar.",
     exp_lib_error:"No se pudo cargar la librería de exportación. Verifiquen su conexión a internet.",
     exp_custom:"Ámbito personalizado",
     exp_png_busy:"Generando imagen…", exp_png_ok:"Imagen descargada.", exp_png_fail:"No se pudo generar la imagen.",
     exp_xlsx_busy:"Generando archivo Excel…", exp_xlsx_ok:"Excel descargado.", exp_xlsx_fail:"No se pudo generar el Excel.",
     exp_brand:"Matriz de ponderación", exp_result:"Resultado — {t}",
-    exp_meta:"Suma de pesos: {w}% · Escala de calificación 1 a 5 · {n} opciones evaluadas",
+    exp_meta:"Suma de pesos: {w} % · Escala de calificación 1 a 5 · {n} opciones evaluadas",
     exp_weighted:"Puntaje<br>ponderado",
     exp_source:"Fuente: generado con Matriz de ponderación · {d} · Cada celda es el puntaje (1-5) multiplicado por el peso del criterio.",
     exp_file:"matriz-de-ponderacion",
@@ -883,7 +982,7 @@ const I18N = {
       <ol>
         <li>Se listan las <strong>opciones</strong> a evaluar.</li>
         <li>Se definen los <strong>criterios</strong> relevantes para decidir.</li>
-        <li>Se le asigna un <strong>peso</strong> a cada criterio, según su importancia; todos los pesos deben sumar 100%.</li>
+        <li>Se le asigna un <strong>peso</strong> a cada criterio, según su importancia; todos los pesos deben sumar 100 %.</li>
         <li>Se <strong>califica</strong> cada opción en cada criterio, normalmente en una escala fija (aquí, de 1 a 5).</li>
         <li>Cada calificación se multiplica por el peso de su criterio.</li>
         <li>Se suman esos productos por fila: ese es el <strong>puntaje ponderado total</strong> de cada opción.</li>
@@ -899,7 +998,7 @@ const I18N = {
       <h3>Prueba de robustez del resultado</h3>
       <p>Un ranking por sí solo no dice qué tan confiable es la decisión. Por eso la herramienta revisa automáticamente tres señales antes de dar una lectura:</p>
       <ul>
-        <li><strong>Pesos cuadrados.</strong> La calificación se bloquea si los pesos no suman 100%: sin esa condición los puntajes no son comparables.</li>
+        <li><strong>Pesos cuadrados.</strong> La calificación se bloquea si los pesos no suman 100 %: sin esa condición los puntajes no son comparables.</li>
         <li><strong>Margen sobre el segundo lugar.</strong> Si la diferencia entre las dos primeras opciones es menor a 0,30 puntos (en la escala de 1 a 5), el resultado se marca como reñido: un ajuste pequeño en pesos o calificaciones podría cambiar el orden.</li>
         <li><strong>Punto débil de la opción líder.</strong> Como el método compensa unos criterios con otros, se señala el criterio en el que la líder califica más bajo; si es 2 o menos, se marca como un riesgo que conviene confirmar.</li>
       </ul>
@@ -916,14 +1015,14 @@ const I18N = {
     </div>`
   },
   en:{
-    doc_title:"Weighted Decision Matrix — Decision Intelligence",
-    brand:"Weighted Decision Matrix",
-    nav_domain:"Scope", nav_options:"01 Options", nav_criteria:"02 Criteria",
-    nav_matrix:"03 Matrix", nav_ranking:"04 Ranking", nav_conclusions:"05 Conclusions",
+    doc_title:"Weighted decision matrix · Juan David Cano",
+    brand:"Weighted decision matrix",
+    nav_domain:"Scope", nav_options:"Options", nav_criteria:"Criteria",
+    nav_matrix:"Matrix", nav_ranking:"Ranking", nav_conclusions:"Conclusions",
     btn_download:"Download", dl_png:"Image (PNG)", dl_xlsx:"Excel (.xlsx)",
     theme_aria:"Toggle theme", theme_to_light:"Switch to light mode", theme_to_dark:"Switch to dark mode",
-    eyebrow:"Decision Intelligence · Decision tool",
-    h1_main:"Weighted Decision Matrix",
+    eyebrow:"Solution · Decision making",
+    h1_main:"Weighted decision matrix",
     h1_sub:"Decision analysis with a robustness check",
     help_btn_title:"What is a weighted decision matrix?", help_btn_aria:"Method explanation",
     sub:"Structure a decision between several options: set criteria and weights, score each option from 1 to 5 and check how solid the result is before you decide. Everything updates in real time.",
@@ -1001,7 +1100,7 @@ const I18N = {
     exp_brand:"Weighted decision matrix", exp_result:"Result — {t}",
     exp_meta:"Sum of weights: {w}% · Scoring scale 1 to 5 · {n} options evaluated",
     exp_weighted:"Weighted<br>score",
-    exp_source:"Source: generated with the Weighted Decision Matrix · {d} · Each cell is the score (1-5) multiplied by the criterion weight.",
+    exp_source:"Source: generated with the Weighted decision matrix · {d} · Each cell is the score (1-5) multiplied by the criterion weight.",
     exp_file:"weighted-decision-matrix",
     x_title:"Weighted decision matrix — {t}",
     x_generated:"Generated on {d} · Scoring scale 1 to 5 · each criterion column shows score × weight",
@@ -1306,7 +1405,7 @@ function updateOverviewCards(){
   optionsSub.textContent = ideas.length === 0 ? t("kpi_opt_empty") : t("kpi_opt_loaded");
 
   const weightSum = CRITERIA.reduce((a,c)=>a+c.weight,0);
-  weightsValue.textContent = weightSum + "%";
+  weightsValue.textContent = pct100(weightSum);
   weightsValue.className = "kpi-value " + (weightSum === 100 ? "accent-mint" : (CRITERIA.length ? "accent-red" : ""));
   weightsSub.textContent = t("kpi_active_crit", {c: CRITERIA.length});
 
@@ -1327,10 +1426,10 @@ function updateOverviewCards(){
     gapSub.textContent = t("kpi_gap_locked");
   } else {
     leaderValue.textContent = withNames[0].name;
-    leaderSub.textContent = t("kpi_score", {s: withNames[0].total.toFixed(2)});
+    leaderSub.textContent = t("kpi_score", {s: num(withNames[0].total)});
     if(withNames.length > 1){
       const gap = withNames[0].total - withNames[1].total;
-      gapValue.textContent = gap.toFixed(2);
+      gapValue.textContent = num(gap);
       gapSub.textContent = gap < 0.3 ? t("kpi_gap_tight") : t("kpi_gap_vs");
       gapValue.className = "kpi-value " + (gap < 0.3 ? "accent-red" : "accent-mint");
     } else {
@@ -1390,9 +1489,9 @@ function updateConclusions(){
   if(second){
     const gap = leader.total - second.total;
     if(gap < 0.3){
-      items += `<li><span class="bullet-icon warn">!</span><span>${t("c_tight", {n: escapeHtml(second.idea.name), g: gap.toFixed(2)})}</span></li>`;
+      items += `<li><span class="bullet-icon warn">!</span><span>${t("c_tight", {n: escapeHtml(second.idea.name), g: num(gap)})}</span></li>`;
     } else {
-      items += `<li><span class="bullet-icon good">✓</span><span>${t("c_clear", {l: escapeHtml(leader.idea.name), n: escapeHtml(second.idea.name), g: gap.toFixed(2)})}</span></li>`;
+      items += `<li><span class="bullet-icon good">✓</span><span>${t("c_clear", {l: escapeHtml(leader.idea.name), n: escapeHtml(second.idea.name), g: num(gap)})}</span></li>`;
     }
   } else {
     items += `<li><span class="bullet-icon">•</span><span>${t("c_add_second")}</span></li>`;
@@ -1409,7 +1508,7 @@ function updateConclusions(){
   card.innerHTML = `
     <div class="conclusions-headline">
       ${t("c_best")} <span class="cname">${escapeHtml(leader.idea.name || t("noname"))}</span>
-      <span class="cscore">${leader.total.toFixed(2)} / 5</span>
+      <span class="cscore">${num(leader.total)} / 5</span>
     </div>
     <ul class="conclusions-list">${items}</ul>
   `;
@@ -1451,7 +1550,7 @@ function paintSliderTrack(slider){
   const max = parseFloat(slider.max) || 100;
   const val = parseFloat(slider.value) || 0;
   const pct = ((val - min) / (max - min)) * 100;
-  slider.style.background = `linear-gradient(to right, var(--orange-fill) 0%, var(--orange-fill) ${pct}%, var(--line) ${pct}%, var(--line) 100%)`;
+  slider.style.background = `linear-gradient(to right, var(--cyan) 0%, var(--cyan) ${pct}%, var(--line) ${pct}%, var(--line) 100%)`;
 }
 
 /* ---------------- Weights: structural render ---------------- */
@@ -1492,7 +1591,7 @@ function renderWeightsStructure(){
     if(slider){ slider.value = val; paintSliderTrack(slider); }
     if(numInput){ numInput.value = val; }
     const hdr = document.getElementById("hdrweight-" + id);
-    if(hdr) hdr.textContent = val + "%";
+    if(hdr) hdr.textContent = pct100(val);
     updateWeightSum();
     recomputeAllTotals();
   }
@@ -1552,7 +1651,7 @@ function updateWeightSum(){
   const sum = CRITERIA.reduce((a,c)=>a+c.weight,0);
   const el = document.getElementById("weightSum");
   const warn = document.getElementById("weightWarning");
-  el.textContent = sum + "%";
+  el.textContent = pct100(sum);
   if(sum === 100){ el.className = "value ok"; warn.style.display = "none"; }
   else { el.className = "value warn"; warn.style.display = "inline"; }
   updateScoringLock();
@@ -1682,7 +1781,7 @@ function renderMatrixStructure(){
 
   let head = `<tr><th class="idea-col">${t("m_option")}</th>`;
   CRITERIA.forEach(c => {
-    head += `<th><span id="hdrname-${c.id}">${escapeHtml(c.name || t("noname"))}</span><span class="crit-weight" id="hdrweight-${c.id}">${c.weight}%</span></th>`;
+    head += `<th><span id="hdrname-${c.id}">${escapeHtml(c.name || t("noname"))}</span><span class="crit-weight" id="hdrweight-${c.id}">${pct100(c.weight)}</span></th>`;
   });
   head += `<th>${t("m_total")}</th><th>#</th></tr>`;
 
@@ -1735,7 +1834,7 @@ function recomputeAllTotals(){
     const rank = sorted.indexOf(total) + 1;
     const totalCell = document.getElementById("total-" + idea.id);
     const rankCell = document.getElementById("rank-" + idea.id);
-    if(totalCell) totalCell.textContent = total.toFixed(2);
+    if(totalCell) totalCell.textContent = num(total);
     if(rankCell){
       rankCell.textContent = rank;
       rankCell.className = "rank-cell" + (rank === 1 ? " first" : "");
@@ -1769,7 +1868,7 @@ function renderLeaderboard(){
           <div class="lb-fill ${i===0?'first':''}" style="width:${pct}%"></div>
         </div>
       </div>
-      <div class="lb-score">${item.total.toFixed(2)}</div>
+      <div class="lb-score">${num(item.total)}</div>
     `;
     lb.appendChild(row);
   });
@@ -1903,6 +2002,9 @@ function getSortedResults(){
   return rows;
 }
 
+/* 1.234,5 y 12,5 % en español; 1,234.5 y 12.5% en inglés */
+function num(x){ return x.toLocaleString(dateLocale(), {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function pct100(x){ return x + (LANG === "en" ? "%" : "\u00a0%"); }
 const dateLocale = () => LANG === "en" ? "en-US" : "es-CO";
 
 /* ---------------- Export: PNG ---------------- */
@@ -1916,7 +2018,7 @@ function buildExportTemplate(){
 
   let critHeaders = "";
   CRITERIA.forEach(c => {
-    critHeaders += `<th style="text-align:center;padding:10px 10px;border-bottom:2px solid #111318;font-size:12px;font-weight:700;">${escapeHtml(c.name)}<br><span style="font-weight:400;color:#6B7280;">(${c.weight}%)</span></th>`;
+    critHeaders += `<th style="text-align:center;padding:10px 10px;border-bottom:2px solid #111318;font-size:12px;font-weight:700;">${escapeHtml(c.name)}<br><span style="font-weight:400;color:#6B7280;">(${pct100(c.weight)})</span></th>`;
   });
 
   let bodyRows = "";
@@ -1925,13 +2027,13 @@ function buildExportTemplate(){
     CRITERIA.forEach(c => {
       const score = r.idea.scores[c.id] !== undefined ? r.idea.scores[c.id] : 0;
       const contribution = score * (c.weight/100);
-      cells += `<td style="text-align:center;padding:9px 10px;border-bottom:1px solid #E2E4E8;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#3A3F4B;">${contribution.toFixed(2)}</td>`;
+      cells += `<td style="text-align:center;padding:9px 10px;border-bottom:1px solid #E2E4E8;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#3A3F4B;">${num(contribution)}</td>`;
     });
     const bg = i === 0 ? "background:#EAF6EF;" : (i % 2 === 0 ? "background:#FFFFFF;" : "background:#F7F8F9;");
     bodyRows += `<tr style="${bg}">
       <td style="padding:9px 12px;border-bottom:1px solid #E2E4E8;font-weight:700;font-size:13px;">${i+1}. ${escapeHtml(r.idea.name || t("noname"))}</td>
       ${cells}
-      <td style="text-align:center;padding:9px 12px;border-bottom:1px solid #E2E4E8;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:${i===0 ? '#1B7A50' : '#111318'};">${r.total.toFixed(2)}</td>
+      <td style="text-align:center;padding:9px 12px;border-bottom:1px solid #E2E4E8;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;color:${i===0 ? '#1B7A50' : '#111318'};">${num(r.total)}</td>
     </tr>`;
   });
 
@@ -1983,7 +2085,7 @@ async function exportExcel(){
     const presetLabel = (PRESETS[currentPresetKey] && pt(PRESETS[currentPresetKey].label)) || t("exp_custom");
     const titleLabel = projectName.trim() || presetLabel;
 
-    const header = ["#", t("m_option"), ...CRITERIA.map(c => `${c.name} (${c.weight}%)`), t("x_weighted"), t("x_rank")];
+    const header = ["#", t("m_option"), ...CRITERIA.map(c => `${c.name} (${pct100(c.weight)})`), t("x_weighted"), t("x_rank")];
     const dataRows = rows.map((r, i) => {
       const cells = CRITERIA.map(c => {
         const score = r.idea.scores[c.id] !== undefined ? r.idea.scores[c.id] : 0;
@@ -2067,6 +2169,7 @@ themeBtn.addEventListener("click", () => {
 function applyStaticTexts(){
   document.documentElement.lang = LANG;
   document.title = t("doc_title");
+  const md = document.querySelector('meta[name="description"]'); md.dataset.es = md.dataset.es || md.content; md.content = LANG === "en" ? md.dataset.en : md.dataset.es;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
   document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
@@ -2202,6 +2305,33 @@ renderMatrixStructure();
 /* Menú móvil (estándar JDC) */
 (function(){const nb=document.getElementById('navBurger'),nl=document.getElementById('navLinks');if(nb&&nl){nb.onclick=()=>{const o=nl.classList.toggle('open');nb.setAttribute('aria-expanded',o)};nl.addEventListener('click',e=>{if(e.target.closest('a')){nl.classList.remove('open');nb.setAttribute('aria-expanded',false)}})}})();
 
+</script>
+<script id="jdc-nav">
+/* JDC navegación v1.2 · textos ES/EN de la estructura, enlaces entre páginas y sección activa */
+(function(){var D=document,B=D.body,H=D.documentElement;
+function lang(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function tema(){return B.classList.contains('theme-dark')?'dark':'light'}
+/* Textos de la estructura: data-es / data-en y data-es-aria / data-en-aria */
+function textos(){var l=lang();
+/* Enlaces a otros sitios (target=_blank): flecha y aviso para lector de pantalla */
+D.querySelectorAll('a[target="_blank"]').forEach(function(a){if(a.querySelector('.ext-ic'))return;
+var i=D.createElement('span'),t=D.createElement('span');i.className='ext-ic';i.setAttribute('aria-hidden','true');i.textContent='↗';
+t.className='sr-only';t.setAttribute('data-es',' (se abre en otra pestaña)');t.setAttribute('data-en',' (opens in a new tab)');
+a.appendChild(i);a.appendChild(t);a.rel='noopener noreferrer'});
+D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l)});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){e.setAttribute('aria-label',e.getAttribute('data-'+l+'-aria'))});
+var b=D.querySelector('.theme-toggle');if(b)b.textContent=tema()==='dark'?'☀':'🌙'}
+/* Si la dirección trae ?lang o ?theme, sigue al día cuando la persona los cambia */
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;
+[['lang',lang()],['theme',tema()]].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});
+if(c)history.replaceState(history.state,'',u)}catch(e){}}
+/* Enlaces entre páginas del portafolio (data-int): llevan el idioma y el tema vigentes */
+function enlace(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;
+try{var u=new URL(a.href);u.searchParams.set('lang',lang());u.searchParams.set('theme',tema());a.href=u.href}catch(e){}}
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,enlace,true)});
+new MutationObserver(function(){textos();direccion()}).observe(H,{attributes:true,attributeFilter:['lang']});
+new MutationObserver(function(){textos();direccion()}).observe(B,{attributes:true,attributeFilter:['class']});
+window.JDC={textos:textos};textos()})();
 /* JDC nav-activa */(function(){const L=[...document.querySelectorAll('.nav-links a')].map(a=>{const h=a.getAttribute('href')||'';const id=a.dataset.target||(h.startsWith('#')?h.slice(1):'');const el=id&&document.getElementById(id);return el?{a,el:el.closest('section,.section-block')||el}:null}).filter(Boolean);if(!L.length)return;let raf=0;function upd(){raf=0;const off=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'))||64)+96;let cur=null;for(const x of L){if(x.el.getBoundingClientRect().top-off<=0)cur=x}if(cur&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=L[L.length-1];L.forEach(x=>{const on=x===cur;x.a.classList.toggle('active',on);on?x.a.setAttribute('aria-current','location'):x.a.removeAttribute('aria-current')})}addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
 </script>
 </body>
