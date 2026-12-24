@@ -9,6 +9,7 @@ Herramienta web para evaluar y priorizar opciones con criterios ponderados.
 ## Qué hace
 - Criterios y pesos editables, con redistribución automática de los pesos.
 - Puntaje y ranking en vivo, con conclusiones generadas automáticamente.
+- Prueba de robustez: punto de quiebre exacto de cada peso y 2.000 simulaciones; el resultado sale como robusto, sensible o frágil.
 - Escenarios predefinidos para empezar rápido.
 - Exporta a PNG y Excel; disponible en español e inglés.
 
@@ -29,6 +30,7 @@ A web tool to evaluate and prioritize options using weighted criteria.
 ### What it does
 - Editable criteria and weights, with automatic weight redistribution.
 - Live scoring and ranking, with automatically generated conclusions.
+- Robustness check: exact break-even point of each weight plus 2,000 simulations; the result is labeled robust, sensitive or fragile.
 - Preset scenarios for a quick start.
 - PNG and Excel export; available in Spanish and English.
 

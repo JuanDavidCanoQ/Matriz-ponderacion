@@ -627,6 +627,51 @@ tbody tr:hover{background:color-mix(in srgb,var(--cyan) 5%,transparent);}
 .conclusions-list li .bullet-icon.warn{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red-text);}
 .conclusions-list li .bullet-icon.good{background:color-mix(in srgb,var(--mint) 14%,transparent);color:var(--mint-text);}
 .conclusions-list li strong{color:var(--text);font-weight:600;}
+/* Robustez */
+.rob-top{display:flex;gap:14px;align-items:flex-start;}
+.rob-top p{margin:0;font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);}
+.rob-top p strong{color:var(--text);}
+.rob-top .estado{flex:none;margin-top:1px;}
+.rob-h{margin:26px 0 6px;font-size:var(--fs-h3);font-weight:700;color:var(--text);}
+.rob-p{margin:0 0 14px;font-size:var(--fs-ui);line-height:1.6;color:var(--text-dim);max-width:820px;}
+#robustnessCard .ley{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 6px;font-size:var(--fs-small);color:var(--text-dim);}
+#robustnessCard .ley span{display:inline-flex;align-items:center;gap:7px;}
+#robustnessCard .ley i{width:14px;height:8px;border-radius:var(--r-xs);}
+.k-menos,.tor-b.menos{background:var(--orange-fill);}
+.k-mas,.tor-b.mas{background:var(--grad-a);}
+#robustnessCard .ley .k-hoy{width:2px;height:14px;background:var(--text);}
+#robustnessCard .ley .k-cero{width:0;height:14px;border-left:1.5px dashed var(--text-dim);border-radius:0;}
+.tor-f{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.2fr);gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line);}
+.tor-n{font-size:var(--fs-ui);line-height:1.4;color:var(--text-dim);}
+.tor-n b{font-weight:600;color:var(--text);}
+.tor-n span{font-family:var(--mono);font-size:var(--fs-small);}
+.tor-t{position:relative;height:28px;}
+.tor-t i{position:absolute;}
+.tor-b{height:9px;border-radius:var(--r-xs);}
+.tor-b.menos{top:4px;}
+.tor-b.mas{top:15px;}
+.tor-h{top:0;bottom:0;width:2px;margin-left:-1px;background:var(--text);}
+.tor-0{top:-13px;bottom:-13px;border-left:1.5px dashed var(--text-dim);}
+.tor-q{font-size:var(--fs-small);line-height:1.5;color:var(--text-dim);}
+.tor-q b{font-weight:600;color:var(--text);}
+.tor-q.cerca{padding-left:10px;border-left:2px solid var(--red);}
+.mc{display:flex;flex-direction:column;gap:10px;}
+.mc-f{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.2fr) 62px;gap:18px;align-items:center;font-size:var(--fs-ui);color:var(--text);}
+.mc-n{line-height:1.4;}
+.mc-t{height:10px;background:var(--panel-2);border-radius:var(--r-xs);overflow:hidden;}
+.mc-t i{display:block;height:100%;background:var(--grad-a);border-radius:var(--r-xs);}
+.mc-v{font-family:var(--mono);font-weight:600;text-align:right;}
+.rob-d{margin-top:22px;}
+.rob-d summary{cursor:pointer;font-size:var(--fs-ui);font-weight:600;color:var(--link);}
+.rob-d .tw{margin-top:14px;}
+.rob-d td:not(.num){text-align:left;}
+@media (max-width:760px){
+  .tor-f{grid-template-columns:1fr;gap:8px;padding:14px 0;}
+  .tor-0{top:-4px;bottom:-4px;}
+  .mc-f{grid-template-columns:minmax(0,1fr) 62px;gap:4px 12px;}
+  .mc-t{grid-column:1/-1;grid-row:2;}
+  .rob-top{flex-direction:column;gap:10px;}
+}
 @media (max-width:820px){
   .idea-form,
 .idea-card{grid-template-columns:1fr;}
@@ -668,6 +713,7 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
         <a href="#weightsSection" data-target="weightsSection" data-i18n="nav_criteria">Criterios</a>
         <a href="#matrixSection" data-target="matrixSection" data-i18n="nav_matrix">Matriz</a>
         <a href="#rankingSection" data-target="rankingSection" data-i18n="nav_ranking">Ranking</a>
+        <a href="#robustnessSection" data-target="robustnessSection" data-i18n="nav_rob">Robustez</a>
         <a href="#conclusionsSection" data-target="conclusionsSection" data-i18n="nav_conclusions">Conclusiones</a>
       </div>
       <div class="nav-download" id="navDownload">
@@ -825,10 +871,19 @@ d.body.classList.toggle('theme-dark',t!=='light')})(document);
     </div>
   </section>
 
-  <section id="conclusionsSection">
+  <section id="robustnessSection">
     <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
       <span class="sec-num">06 —</span>
-      <h2 class="sec-title" data-i18n="s5_title">Conclusiones y robustez</h2>
+      <h2 class="sec-title" data-i18n="r_title">Robustez del resultado</h2>
+    </div>
+    <p class="sec-intro" data-i18n="r_note">Qué tanto depende el resultado de tus pesos y calificaciones: cuánto tendría que cambiar cada peso para que gane otra opción, y qué pasa si todo varía un poco a la vez.</p>
+    <div class="conclusions-card" id="robustnessCard"></div>
+  </section>
+
+  <section id="conclusionsSection">
+    <div class="sec-head" style="--sec-accent:var(--cyan);--sec-text:var(--cyan-text)">
+      <span class="sec-num">07 —</span>
+      <h2 class="sec-title" data-i18n="s5_title">Conclusiones</h2>
     </div>
     <p class="sec-intro" data-i18n="s5_note">Generadas automáticamente a partir del resultado actual: qué opción lidera, qué tan amplio es su margen y cuál es su punto débil. Se actualizan solas cada vez que cambias pesos o calificaciones.</p>
     <div class="conclusions-card" id="conclusionsCard"></div>
@@ -877,7 +932,7 @@ const I18N = {
     doc_title:"Matriz de ponderación · Juan David Cano",
     brand:"Matriz de ponderación",
     nav_domain:"Ámbito", nav_options:"Opciones", nav_criteria:"Criterios",
-    nav_matrix:"Matriz", nav_ranking:"Ranking", nav_conclusions:"Conclusiones",
+    nav_matrix:"Matriz", nav_ranking:"Ranking", nav_rob:"Robustez", nav_conclusions:"Conclusiones",
     btn_download:"Descargar", dl_png:"Imagen (PNG)", dl_xlsx:"Excel (.xlsx)",
     theme_aria:"Cambiar tema", theme_to_light:"Cambiar a modo día", theme_to_dark:"Cambiar a modo noche",
     eyebrow:"Solución · Toma de decisiones",
@@ -931,14 +986,35 @@ const I18N = {
     s4_note:"Ordenado de mayor a menor puntaje ponderado. Si el orden contradice fuertemente tu criterio, revisa los pesos antes de decidir.",
     lb_empty:"El ranking aparecerá aquí en cuanto agregues opciones.",
     btn_png:"🖼 Descargar como imagen (PNG)", btn_xlsx:"📊 Descargar como Excel (.xlsx)",
-    s5_title:"Conclusiones y robustez",
+    s5_title:"Conclusiones",
     s5_note:"Generadas automáticamente a partir del resultado actual: qué opción lidera, qué tan amplio es su margen y cuál es su punto débil. Se actualizan solas cada vez que cambias pesos o calificaciones.",
+    r_title:"Robustez del resultado",
+    r_note:"Qué tanto depende el resultado de tus pesos y calificaciones: cuánto tendría que cambiar cada peso para que gane otra opción, y qué pasa si todo varía un poco a la vez.",
+    r_empty:"Agrega al menos dos opciones y un criterio para medir la robustez.",
+    r_unbalanced:"Cuadra los pesos a 100 % en la sección 03 para medir la robustez.",
+    r_robusto:"Robusto", r_sensible:"Sensible", r_fragil:"Frágil",
+    r_lectura_robusto:"<strong>{n}</strong> queda de primera en el {p} de {c} simulaciones, y mover un solo peso hasta 10 puntos no la desplaza.",
+    r_lectura_sensible:"<strong>{n}</strong> queda de primera en el {p} de {c} simulaciones. El resultado se sostiene, pero depende de algunos pesos: revísalos abajo.",
+    r_lectura_fragil:"<strong>{n}</strong> queda de primera en el {p} de {c} simulaciones. Un cambio pequeño puede darle el primer lugar a otra opción.",
+    r_tor_t:"Qué peso puede cambiar al ganador",
+    r_tor_p:"Hoy {n} aventaja por {v} puntos a la segunda. Cada barra muestra esa ventaja si el peso baja o sube 10 puntos; los demás pesos se reajustan en proporción.",
+    r_menos:"Peso −10 puntos", r_mas:"Peso +10 puntos", r_hoy:"Ventaja de hoy", r_cero:"Empate (0)",
+    r_tip:"Con un peso de {a}, ventaja de {va}. Con {b}, ventaja de {vb}.",
+    r_baja:"Si pesa menos de {p}, gana {n}.", r_sube:"Si pesa más de {p}, gana {n}.", r_nunca:"Este peso no cambia al ganador.",
+    r_mc_t:"Cuántas veces gana cada opción",
+    r_mc_p:"{c} simulaciones en las que cada peso varía hasta 10 puntos y cada calificación hasta medio punto, todo al azar y a la vez.",
+    r_datos:"Ver los datos", r_th_hoy:"Peso hoy", r_th_q:"Cuándo cambia el ganador", r_pos:"Puesto {p}", r_pos_mas:"Puesto 4 o más",
+    x_sheet_rob:"Robustez", x_rob_nivel:"Resultado", x_rob_sims:"Simulaciones", x_rob_menos:"Ventaja con −10 puntos", x_rob_mas:"Ventaja con +10 puntos", x_rob_gana:"Veces que gana (%)",
+    c_rob_robusto:"Resultado <strong>robusto</strong>: gana en el {p} de {c} simulaciones.",
+    c_rob_sensible:"Resultado <strong>sensible</strong>: gana en el {p} de {c} simulaciones.",
+    c_rob_fragil:"Resultado <strong>frágil</strong>: gana en el {p} de {c} simulaciones.",
+    c_rob_clave:"El peso que más lo decide es <strong>{k}</strong>. {q}",
     c_empty:"Agrega opciones y criterios para ver las conclusiones aquí.",
     c_unbalanced:"Cuadra los pesos a 100 % en la sección 03 para generar las conclusiones.",
     c_this_domain:"este ámbito",
     c_evaluated:"Se evaluaron <strong>{o} opciones</strong> bajo <strong>{c} criterios</strong> en el ámbito de <strong>{d}</strong>.",
     c_tight:"El margen con <strong>{n}</strong> es de apenas <strong>{g} puntos</strong>: un resultado muy reñido. Antes de decidir, revisa si los pesos reflejan bien tus prioridades reales.",
-    c_clear:"<strong>{l}</strong> supera a <strong>{n}</strong> por <strong>{g} puntos</strong>: una diferencia clara que respalda la decisión.",
+    c_clear:"<strong>{l}</strong> supera a <strong>{n}</strong> por <strong>{g} puntos</strong>.",
     c_add_second:"Agrega al menos una segunda opción para poder comparar el margen de la decisión.",
     c_strongest:"Su punto más fuerte es <strong>{n}</strong>, con calificación {s}/5.",
     c_weak_crit:"Su punto más débil es <strong>{n}</strong>, con calificación {s}/5: vale la pena confirmar que este riesgo sea asumible antes de avanzar.",
@@ -1019,13 +1095,18 @@ const I18N = {
         <li><strong>Margen sobre el segundo lugar.</strong> Si la diferencia entre las dos primeras opciones es menor a 0,30 puntos (en la escala de 1 a 5), el resultado se marca como reñido: un ajuste pequeño en pesos o calificaciones podría cambiar el orden.</li>
         <li><strong>Punto débil de la opción líder.</strong> Como el método compensa unos criterios con otros, se señala el criterio en el que la líder califica más bajo; si es 2 o menos, se marca como un riesgo que conviene confirmar.</li>
       </ul>
-      <p>Una forma práctica de poner a prueba el resultado: mueve el peso del criterio que más dudas te genere y observa si el líder cambia. Si cambia con ajustes pequeños, la decisión depende de esa prioridad y conviene discutirla antes de decidir.</p>
+      <p>Además, la sección 06 mide dos cosas:</p>
+      <ul>
+        <li><strong>Punto de quiebre de cada peso.</strong> Es un cálculo exacto: mueve un peso de 0 a 100 %, reparte el resto entre los demás en la misma proporción que tienen hoy y encuentra desde qué valor gana otra opción.</li>
+        <li><strong>Simulación.</strong> Repite el cálculo 2.000 veces: cada peso varía al azar hasta 10 puntos y cada calificación hasta medio punto, sin salirse de 1 a 5. Cuenta cuántas veces gana cada opción. Los mismos datos dan siempre el mismo resultado.</li>
+      </ul>
+      <p>El resultado es <strong>robusto</strong> si la líder gana al menos el 80 % de las simulaciones y ningún peso la desplaza con un cambio de hasta 10 puntos. Es <strong>frágil</strong> si gana menos de la mitad o si basta mover un peso 5 puntos o menos. En los demás casos es <strong>sensible</strong>. Estos límites son una convención de esta herramienta, no una norma estadística.</p>
     </div>
     <div class="modal-section">
       <h3>Limitaciones a tener en cuenta</h3>
       <ul>
         <li>Los pesos y las calificaciones siguen siendo <strong>subjetivos</strong>. El método no elimina el sesgo humano, solo lo hace explícito, discutible y ajustable, que ya es una ganancia importante.</li>
-        <li>Asume <strong>compensación total</strong> entre criterios: un puntaje muy bajo en un criterio puede "esconderse" detrás de puntajes altos en otros. Por eso conviene revisar también los puntos débiles de la opción ganadora, no solo su total (así lo hace la sección 06 de esta herramienta).</li>
+        <li>Asume <strong>compensación total</strong> entre criterios: un puntaje muy bajo en un criterio puede "esconderse" detrás de puntajes altos en otros. Por eso conviene revisar también los puntos débiles de la opción ganadora, no solo su total (así lo hace la sección 07 de esta herramienta).</li>
         <li>Es sensible a cómo se definen los criterios: si dos criterios miden en el fondo lo mismo, ese factor queda sobreponderado sin que se note a simple vista.</li>
         <li>Las calificaciones de 1 a 5 son un orden, pero el cálculo las trata como números: la distancia entre un 2 y un 3 se asume igual a la que hay entre un 4 y un 5.</li>
       </ul>
@@ -1035,7 +1116,7 @@ const I18N = {
     doc_title:"Weighted decision matrix · Juan David Cano",
     brand:"Weighted decision matrix",
     nav_domain:"Scope", nav_options:"Options", nav_criteria:"Criteria",
-    nav_matrix:"Matrix", nav_ranking:"Ranking", nav_conclusions:"Conclusions",
+    nav_matrix:"Matrix", nav_ranking:"Ranking", nav_rob:"Robustness", nav_conclusions:"Conclusions",
     btn_download:"Download", dl_png:"Image (PNG)", dl_xlsx:"Excel (.xlsx)",
     theme_aria:"Toggle theme", theme_to_light:"Switch to light mode", theme_to_dark:"Switch to dark mode",
     eyebrow:"Solution · Decision making",
@@ -1089,14 +1170,35 @@ const I18N = {
     s4_note:"Sorted from highest to lowest weighted score. If the order strongly contradicts your judgement, review the weights before deciding.",
     lb_empty:"The ranking will appear here as soon as you add options.",
     btn_png:"🖼 Download as image (PNG)", btn_xlsx:"📊 Download as Excel (.xlsx)",
-    s5_title:"Conclusions and robustness",
+    s5_title:"Conclusions",
     s5_note:"Generated automatically from the current result: which option leads, how wide its lead is and where it is weakest. They update on their own whenever weights or scores change.",
+    r_title:"Robustness of the result",
+    r_note:"How much the result depends on your weights and scores: how far each weight would have to move for another option to win, and what happens if everything shifts a little at once.",
+    r_empty:"Add at least two options and one criterion to measure robustness.",
+    r_unbalanced:"Balance the weights to 100% in section 03 to measure robustness.",
+    r_robusto:"Robust", r_sensible:"Sensitive", r_fragil:"Fragile",
+    r_lectura_robusto:"<strong>{n}</strong> comes first in {p} of {c} simulations, and moving any single weight by up to 10 points doesn't displace it.",
+    r_lectura_sensible:"<strong>{n}</strong> comes first in {p} of {c} simulations. The result holds, but it depends on some of the weights: check them below.",
+    r_lectura_fragil:"<strong>{n}</strong> comes first in {p} of {c} simulations. A small change could put another option on top.",
+    r_tor_t:"Which weight could change the winner",
+    r_tor_p:"Today {n} leads the runner-up by {v} points. Each bar shows that lead if the weight drops or rises by 10 points; the other weights adjust proportionally.",
+    r_menos:"Weight −10 points", r_mas:"Weight +10 points", r_hoy:"Today's lead", r_cero:"Tie (0)",
+    r_tip:"At a weight of {a}, the lead is {va}. At {b}, it is {vb}.",
+    r_baja:"Below {p}, {n} wins.", r_sube:"Above {p}, {n} wins.", r_nunca:"This weight doesn't change the winner.",
+    r_mc_t:"How often each option wins",
+    r_mc_p:"{c} simulations in which every weight varies by up to 10 points and every score by up to half a point, all at random and at the same time.",
+    r_datos:"View the data", r_th_hoy:"Weight today", r_th_q:"When the winner changes", r_pos:"Place {p}", r_pos_mas:"Place 4 or lower",
+    x_sheet_rob:"Robustness", x_rob_nivel:"Result", x_rob_sims:"Simulations", x_rob_menos:"Lead at −10 points", x_rob_mas:"Lead at +10 points", x_rob_gana:"Times it wins (%)",
+    c_rob_robusto:"<strong>Robust</strong> result: it wins {p} of {c} simulations.",
+    c_rob_sensible:"<strong>Sensitive</strong> result: it wins {p} of {c} simulations.",
+    c_rob_fragil:"<strong>Fragile</strong> result: it wins {p} of {c} simulations.",
+    c_rob_clave:"The weight that matters most is <strong>{k}</strong>. {q}",
     c_empty:"Add options and criteria to see the conclusions here.",
     c_unbalanced:"Balance the weights to 100% in section 03 to generate the conclusions.",
     c_this_domain:"this scope",
     c_evaluated:"<strong>{o} options</strong> were evaluated against <strong>{c} criteria</strong> in the <strong>{d}</strong> scope.",
     c_tight:"The lead over <strong>{n}</strong> is only <strong>{g} points</strong>: a very close call. Before deciding, check whether the weights really reflect your priorities.",
-    c_clear:"<strong>{l}</strong> beats <strong>{n}</strong> by <strong>{g} points</strong>: a clear gap that supports the decision.",
+    c_clear:"<strong>{l}</strong> beats <strong>{n}</strong> by <strong>{g} points</strong>.",
     c_add_second:"Add at least a second option to compare the decision margin.",
     c_strongest:"Its strongest point is <strong>{n}</strong>, scored {s}/5.",
     c_weak_crit:"Its weakest point is <strong>{n}</strong>, scored {s}/5: worth confirming this risk is acceptable before moving forward.",
@@ -1177,13 +1279,18 @@ const I18N = {
         <li><strong>Lead over second place.</strong> If the gap between the top two options is below 0.30 points (on the 1-to-5 scale), the result is flagged as a close call: a small change in weights or scores could flip the order.</li>
         <li><strong>The leader's weak spot.</strong> Because the method lets criteria offset each other, the tool flags the criterion where the leader scores lowest; if it is 2 or below, it is marked as a risk worth confirming.</li>
       </ul>
-      <p>A practical way to stress-test the result: move the weight of the criterion you are least sure about and see whether the leader changes. If it flips after small adjustments, the decision hinges on that priority and it is worth discussing before you decide.</p>
+      <p>Section 06 also measures two things:</p>
+      <ul>
+        <li><strong>Break-even point of each weight.</strong> This is an exact calculation: it moves one weight from 0 to 100%, shares the rest among the others in today's proportions and finds the value from which another option wins.</li>
+        <li><strong>Simulation.</strong> It repeats the calculation 2,000 times: each weight varies at random by up to 10 points and each score by up to half a point, always within 1 to 5. It counts how often each option wins. The same data always give the same result.</li>
+      </ul>
+      <p>The result is <strong>robust</strong> if the leader wins at least 80% of the simulations and no single weight displaces it within 10 points. It is <strong>fragile</strong> if it wins fewer than half, or if moving one weight by 5 points or less is enough. Anything else is <strong>sensitive</strong>. These cut-offs are this tool's convention, not a statistical standard.</p>
     </div>
     <div class="modal-section">
       <h3>Limitations to keep in mind</h3>
       <ul>
         <li>Weights and scores are still <strong>subjective</strong>. The method doesn't remove human bias; it makes it explicit, open to discussion and adjustable, which is already a significant gain.</li>
-        <li>It assumes <strong>full compensation</strong> between criteria: a very low score on one criterion can "hide" behind high scores on others. That is why it pays to review the winning option's weak spots, not just its total (section 06 of this tool does exactly that).</li>
+        <li>It assumes <strong>full compensation</strong> between criteria: a very low score on one criterion can "hide" behind high scores on others. That is why it pays to review the winning option's weak spots, not just its total (section 07 of this tool does exactly that).</li>
         <li>It is sensitive to how criteria are defined: if two criteria essentially measure the same thing, that factor ends up over-weighted without it being obvious.</li>
         <li>The 1-to-5 scores are an ordering, but the calculation treats them as numbers: the distance between a 2 and a 3 is assumed to equal the distance between a 4 and a 5.</li>
       </ul>
@@ -1474,7 +1581,119 @@ function updateOverviewCards(){
   }
 }
 
+/* ---------------- Robustez: cálculo ---------------- */
+/* ROBUSTEZ-CALCULO INICIO (función pura: se prueba aparte contra otra implementación) */
+const ROB = { paso:10, corridas:2000, ruidoPeso:10, ruidoNota:0.5, semilla:20261224 };
+/* pesos: [%], suma 100. notas: notas[opción][criterio]. Devuelve null si no hay qué comparar. */
+function calcularRobustez(pesos, notas, cfg){
+  const n = notas.length, m = pesos.length, E = 1e-9;
+  if(n < 2 || m < 1) return null;
+  const total = (w, s) => { let x = 0; for(let j = 0; j < m; j++) x += w[j] * s[j]; return x / 100; };
+  const hoy = notas.map(s => total(pesos, s));
+  let L = 0; for(let i = 1; i < n; i++) if(hoy[i] > hoy[L] + E) L = i;
+  let segundo = -1; for(let i = 0; i < n; i++) if(i !== L && (segundo < 0 || hoy[i] > hoy[segundo] + E)) segundo = i;
+  /* Al mover un peso, los demás se reparten el resto en la misma proporción que tienen hoy */
+  const criterios = pesos.map((wk, k) => {
+    const otros = 100 - wk;
+    const resto = notas.map(s => {
+      if(m === 1) return s[k];
+      let x = 0;
+      for(let j = 0; j < m; j++) if(j !== k) x += s[j] * (otros > E ? pesos[j] / otros : 1 / (m - 1));
+      return x;
+    });
+    const ventaja = (i, x) => (x/100) * (notas[L][k] - notas[i][k]) + (1 - x/100) * (resto[L] - resto[i]);
+    const minima = x => { let v = Infinity; for(let i = 0; i < n; i++) if(i !== L) v = Math.min(v, ventaja(i, x)); return v; };
+    let sube = null, baja = null;            // {peso, opcion}: desde dónde deja de ser la primera
+    if(m > 1) for(let i = 0; i < n; i++){
+      if(i === L) continue;
+      const b = resto[L] - resto[i], a = notas[L][k] - notas[i][k], pend = a - b;
+      if(Math.abs(pend) < E) continue;
+      const x = 100 * b / (b - a);
+      if(pend < 0 && x < 100 - 1e-7 && x > wk - 1e-7){
+        if(!sube || x < sube.peso - E || (Math.abs(x - sube.peso) <= E && pend < sube.pend)) sube = { peso:Math.max(x, wk), opcion:i, pend };
+      } else if(pend > 0 && x > 1e-7 && x < wk + 1e-7){
+        if(!baja || x > baja.peso + E || (Math.abs(x - baja.peso) <= E && pend > baja.pend)) baja = { peso:Math.min(x, wk), opcion:i, pend };
+      }
+    }
+    const menos = Math.max(0, wk - cfg.paso), mas = Math.min(100, wk + cfg.paso);
+    return { k, peso:wk, menos, mas, vMenos: m > 1 ? minima(menos) : minima(wk), vMas: m > 1 ? minima(mas) : minima(wk), sube, baja,
+             distancia: Math.min(sube ? sube.peso - wk : Infinity, baja ? wk - baja.peso : Infinity) };
+  });
+  /* Simulación: semilla fija, para que los mismos datos den siempre el mismo resultado */
+  let est = cfg.semilla >>> 0;
+  const azar = () => { est = (est + 0x6D2B79F5) >>> 0; let x = est; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  const puestos = notas.map(() => new Array(n).fill(0));
+  for(let q = 0; q < cfg.corridas; q++){
+    let suma = 0;
+    const w = pesos.map(x => { const y = x > 0 ? Math.max(0, x + (2 * azar() - 1) * cfg.ruidoPeso) : 0; suma += y; return y; });
+    if(suma <= E){ q--; continue; }
+    const tot = notas.map(s => { let x = 0; for(let j = 0; j < m; j++) x += w[j] * Math.min(5, Math.max(1, s[j] + (2 * azar() - 1) * cfg.ruidoNota)); return { x: x / suma, d: azar() }; });
+    tot.map((o, i) => i).sort((a, b) => tot[b].x - tot[a].x || tot[a].d - tot[b].d).forEach((i, pos) => { puestos[i][pos]++; });
+  }
+  const primeras = puestos.map(f => f[0] / cfg.corridas);
+  const cerca = Math.min(...criterios.filter(x => x.peso > 0).map(x => x.distancia));   // un peso en 0 está descartado a propósito
+  const nivel = (primeras[L] < 0.5 || cerca <= cfg.paso / 2 + E) ? "fragil" : (primeras[L] >= 0.8 && cerca > cfg.paso + E) ? "robusto" : "sensible";
+  return { lider:L, segundo, ventaja:hoy[L] - hoy[segundo], hoy, criterios, puestos: puestos.map(f => f.map(x => x / cfg.corridas)), primeras, cerca, nivel };
+}
+/* ROBUSTEZ-CALCULO FIN */
+
+/* ---------------- Robustez: pantalla ---------------- */
+const num1 = x => x.toLocaleString(dateLocale(), {minimumFractionDigits:0, maximumFractionDigits:1});
+const pctTxt = x => num1(x) + (LANG === "en" ? "%" : "\u00a0%");
+const conSigno = x => (x > 0.004 ? "+" : x < -0.004 ? "−" : "") + num(Math.abs(x));
+function robustezActual(){
+  if(CRITERIA.reduce((a,c) => a + c.weight, 0) !== 100) return null;
+  return calcularRobustez(CRITERIA.map(c => c.weight), ideas.map(o => CRITERIA.map(c => o.scores[c.id] || 0)), ROB);
+}
+/* En palabras: desde qué peso cambia la opción que va primera */
+function textoQuiebre(x, conHtml){
+  const nombre = i => { const s = ideas[i].name || t("noname"); return conHtml ? `<b>${escapeHtml(s)}</b>` : s; }, partes = [];
+  const baja = x.baja && t("r_baja", {p: pctTxt(x.baja.peso), n: nombre(x.baja.opcion)}), sube = x.sube && t("r_sube", {p: pctTxt(x.sube.peso), n: nombre(x.sube.opcion)});
+  if(baja && sube) partes.push(...(x.peso - x.baja.peso <= x.sube.peso - x.peso ? [baja, sube] : [sube, baja])); else if(baja || sube) partes.push(baja || sube);
+  return partes.length ? partes.join(" ") : t("r_nunca");
+}
+function updateRobustness(R){
+  const card = document.getElementById("robustnessCard");
+  if(!card) return;
+  if(!R){
+    const cuadra = CRITERIA.reduce((a,c) => a + c.weight, 0) === 100;
+    card.innerHTML = `<div class="empty-state">${t(ideas.length < 2 || !CRITERIA.length ? "r_empty" : cuadra ? "r_empty" : "r_unbalanced")}</div>`;
+    return;
+  }
+  const abierto = card.querySelector("details") && card.querySelector("details").open;
+  const nom = i => escapeHtml(ideas[i].name || t("noname")), crit = k => escapeHtml(CRITERIA[k].name || t("noname"));
+  const filas = R.criterios.filter(x => x.peso > 0).sort((a, b) => a.distancia - b.distancia || Math.abs(b.vMas - b.vMenos) - Math.abs(a.vMas - a.vMenos));
+  const vals = filas.flatMap(x => [x.vMenos, x.vMas]).concat([0, R.ventaja]);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const aire = Math.max(0.05, (hi - lo) * 0.06); lo -= aire; hi += aire;
+  const px = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+  const barra = (v, cls) => `<i class="tor-b ${cls}" style="left:${Math.min(px(v), px(R.ventaja))}%;width:${Math.max(0.6, Math.abs(px(v) - px(R.ventaja))).toFixed(2)}%"></i>`;
+  const tono = {robusto:"ok", sensible:"dev", fragil:"alerta"}[R.nivel];
+  const orden = ideas.map((_, i) => i).sort((a, b) => R.primeras[b] - R.primeras[a] || R.hoy[b] - R.hoy[a]);
+  const pos = Math.min(3, ideas.length);
+  card.innerHTML = `
+    <div class="rob-top"><span class="estado ${tono}">${t("r_" + R.nivel)}</span><p>${t("r_lectura_" + R.nivel, {n: nom(R.lider), p: pctTxt(R.primeras[R.lider] * 100), c: num1(ROB.corridas)})}</p></div>
+    <h3 class="rob-h">${t("r_tor_t")}</h3>
+    <p class="rob-p">${t("r_tor_p", {n: nom(R.lider), v: num(R.ventaja)})}</p>
+    <div class="ley"><span><i class="k-menos"></i>${t("r_menos")}</span><span><i class="k-mas"></i>${t("r_mas")}</span><span><i class="k-hoy"></i>${t("r_hoy")}</span><span><i class="k-cero"></i>${t("r_cero")}</span></div>
+    <div class="tor">${filas.map(x => `
+      <div class="tor-f">
+        <div class="tor-n"><b>${crit(x.k)}</b> <span>${pct100(x.peso)}</span></div>
+        <div class="tor-t" title="${escapeAttr(t("r_tip", {a: pct100(x.menos), va: conSigno(x.vMenos), b: pct100(x.mas), vb: conSigno(x.vMas)}))}"><i class="tor-0" style="left:${px(0)}%"></i>${barra(x.vMenos, "menos")}${barra(x.vMas, "mas")}<i class="tor-h" style="left:${px(R.ventaja)}%"></i></div>
+        <div class="tor-q${x.distancia <= ROB.paso + 1e-9 ? " cerca" : ""}">${textoQuiebre(x, true)}</div>
+      </div>`).join("")}</div>
+    <h3 class="rob-h">${t("r_mc_t")}</h3>
+    <p class="rob-p">${t("r_mc_p", {c: num1(ROB.corridas)})}</p>
+    <div class="mc">${orden.map(i => `
+      <div class="mc-f"><span class="mc-n">${nom(i)}</span><span class="mc-t"><i style="width:${(R.primeras[i] * 100).toFixed(1)}%"></i></span><span class="mc-v">${pctTxt(R.primeras[i] * 100)}</span></div>`).join("")}</div>
+    <details class="rob-d"${abierto ? " open" : ""}><summary>${t("r_datos")}</summary>
+      <div class="tw" tabindex="0" role="region" aria-label="${escapeAttr(t("r_tor_t"))}"><table class="vg densa"><thead><tr><th>${t("x_criterion")}</th><th class="num">${t("r_th_hoy")}</th><th class="num">${t("r_menos")}</th><th class="num">${t("r_mas")}</th><th>${t("r_th_q")}</th></tr></thead><tbody>${filas.map(x => `<tr><td>${crit(x.k)}</td><td class="num">${pct100(x.peso)}</td><td class="num">${conSigno(x.vMenos)}</td><td class="num">${conSigno(x.vMas)}</td><td>${textoQuiebre(x, true)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="tw" tabindex="0" role="region" aria-label="${escapeAttr(t("r_mc_t"))}"><table class="vg densa"><thead><tr><th>${t("m_option")}</th>${Array.from({length: pos}, (_, q) => `<th class="num">${t("r_pos", {p: q + 1})}</th>`).join("")}${ideas.length > pos ? `<th class="num">${t("r_pos_mas")}</th>` : ""}</tr></thead><tbody>${orden.map(i => `<tr><td>${nom(i)}</td>${R.puestos[i].slice(0, pos).map(v => `<td class="num">${pctTxt(v * 100)}</td>`).join("")}${ideas.length > pos ? `<td class="num">${pctTxt(R.puestos[i].slice(pos).reduce((a, v) => a + v, 0) * 100)}</td>` : ""}</tr>`).join("")}</tbody></table></div>
+    </details>`;
+}
+
 function updateConclusions(){
+  const R = robustezActual();
+  updateRobustness(R);
   const card = document.getElementById("conclusionsCard");
   if(!card) return;
 
@@ -1501,6 +1720,10 @@ function updateConclusions(){
   });
 
   let items = "";
+  if(R){
+    const x = R.criterios.filter(q => q.peso > 0).reduce((a, b) => b.distancia < a.distancia ? b : a);
+    items += `<li><span class="bullet-icon ${R.nivel === "robusto" ? "good" : "warn"}">${R.nivel === "robusto" ? "✓" : "!"}</span><span>${t("c_rob_" + R.nivel, {p: pctTxt(R.primeras[R.lider] * 100), c: num1(ROB.corridas)})}${isFinite(x.distancia) ? " " + t("c_rob_clave", {k: escapeHtml(CRITERIA[x.k].name || t("noname")), q: textoQuiebre({...x, sube: x.sube && x.sube.peso - x.peso <= x.distancia + 1e-9 ? x.sube : null, baja: x.baja && x.peso - x.baja.peso <= x.distancia + 1e-9 && !(x.sube && x.sube.peso - x.peso <= x.distancia + 1e-9) ? x.baja : null}, true)}) : ""}</span></li>`;
+  }
   items += `<li><span class="bullet-icon good">✓</span><span>${t("c_evaluated", {o: ideas.length, c: CRITERIA.length, d: escapeHtml(presetLabel)})}</span></li>`;
 
   if(second){
@@ -1639,6 +1862,7 @@ function renderWeightsStructure(){
       CRITERIA.find(c => c.id === id).name = e.target.value;
       const hdr = document.getElementById("hdrname-" + id);
       if(hdr) hdr.textContent = e.target.value || t("noname");
+      updateConclusions();
     });
   });
 
@@ -1728,6 +1952,7 @@ function renderIdeaCardsStructure(){
       const cell = document.getElementById("matrixname-" + id);
       if(cell) cell.textContent = e.target.value || t("noname");
       renderLeaderboard();
+      updateConclusions();
     });
   });
   list.querySelectorAll(".cardProblemInput").forEach(inp => {
@@ -2134,6 +2359,18 @@ async function exportExcel(){
     XLSX.utils.book_append_sheet(wb, wsRanking, t("x_sheet_rank"));
     XLSX.utils.book_append_sheet(wb, wsCriteria, t("x_sheet_crit"));
     XLSX.utils.book_append_sheet(wb, wsDetail, t("x_sheet_detail"));
+    const R = robustezActual();
+    if(R){
+      const n2 = x => Number(x.toFixed(2));
+      const wsRob = XLSX.utils.aoa_to_sheet([
+        [t("x_rob_nivel"), t("r_" + R.nivel)], [t("x_rob_sims"), ROB.corridas], [],
+        [t("x_criterion"), t("x_weight"), t("x_rob_menos"), t("x_rob_mas"), t("r_th_q")],
+        ...R.criterios.filter(x => x.peso > 0).map(x => [CRITERIA[x.k].name, x.peso, n2(x.vMenos), n2(x.vMas), textoQuiebre(x, false)]), [],
+        [t("m_option"), t("x_rob_gana")], ...ideas.map((o, i) => [o.name || t("noname"), Number((R.primeras[i] * 100).toFixed(1))])
+      ]);
+      wsRob["!cols"] = [{wch:32},{wch:18},{wch:22},{wch:22},{wch:70}];
+      XLSX.utils.book_append_sheet(wb, wsRob, t("x_sheet_rob"));
+    }
     XLSX.writeFile(wb, t("exp_file") + ".xlsx");
     showToast(t("exp_xlsx_ok"), "success");
   } catch(e){
