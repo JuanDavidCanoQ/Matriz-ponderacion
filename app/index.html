@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-es="Matriz de ponderación | Juan David Cano" data-en="Weighted decision matrix | Juan David Cano">Matriz de ponderación | Juan David Cano</title>
+<meta name="description" content="Compara opciones con criterios y pesos, y mide qué tan firme es el resultado. Corre en el navegador." data-en="Compare options using criteria and weights, and measure how firm the result is. Runs in the browser.">
+<meta name="author" content="Juan David Cano">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://matriz-ponderacion.vercel.app/app/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://matriz-ponderacion.vercel.app/app/"><meta property="og:title" content="Matriz de ponderación · Juan David Cano"><meta property="og:description" content="Compara opciones con criterios y pesos, y mide qué tan firme es el resultado. Corre en el navegador.">
+<meta property="og:image" content="https://matriz-ponderacion.vercel.app/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1120">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 36 36%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238FA8FF%22/%3E%3Cstop offset=%221%22 stop-color=%22%237FD4F2%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2236%22 height=%2236%22 rx=%2212%22 fill=%22url(%23g)%22/%3E%3Cg transform=%22translate(6 6)%22 color=%22%230B1120%22%3E%3Cg fill=%22none%22 stroke=%22currentColor%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%224.500%22 y=%224.500%22 width=%226%22 height=%226%22 rx=%221.500%22/%3E%3Crect x=%224.500%22 y=%2213.500%22 width=%226%22 height=%226%22 rx=%221.500%22/%3E%3Crect x=%2213.500%22 y=%2213.500%22 width=%226%22 height=%226%22 rx=%221.500%22 fill=%22currentColor%22/%3E%3Ccircle cx=%2218.300%22 cy=%225.700%22 r=%222.300%22 fill=%22currentColor%22 stroke=%22none%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== JDC-BASE v1 · INICIO · copiar idéntico desde el sistema de diseño; no editar en la página ===== */
+/* v1.1 (2026-11-21): contraste AA en tema claro (tokens X-text, --link), texto oscuro sobre degradado, sección activa en la barra */
+/* v1.2 (2026-12-24): Inicio, migas, anterior/siguiente, enlace externo, saltar al contenido, tarjeta de alto igual, pie común y 404 */
+/* v1.3 (2026-12-24): presentación, texto de tarjetas, etiquetas, estados, cifras, tablas, capturas y ventanas se definen aquí, no en cada página */
+/* Letra provisional con las medidas de Manrope: mientras carga la fuente, los renglones no cambian y la página no salta */
+@font-face{font-family:'Manrope respaldo';font-weight:400 500;src:local('Arial'),local('Liberation Sans');size-adjust:103.4%;ascent-override:103%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:600 700;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:100.2%;ascent-override:106.4%;descent-override:29.9%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102.8%;ascent-override:103.7%;descent-override:29.2%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:400 500;src:local('Roboto'),local('Roboto Regular');size-adjust:103.3%;ascent-override:103.2%;descent-override:29%;line-gap-override:0%}
+@font-face{font-family:'Manrope respaldo Android';font-weight:600 800;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:107.4%;ascent-override:99.3%;descent-override:27.9%;line-gap-override:0%}
+@font-face{font-family:'JetBrains Mono respaldo';font-weight:400 800;src:local('Courier New'),local('Roboto Mono'),local('Liberation Mono');ascent-override:102%;descent-override:30%;line-gap-override:0%}
+:root{
+  --ink:#F4F6FB; --panel:#FFFFFF; --panel-2:#EEF2F9;
+  --line:#E1E7F0; --line-strong:#C7D1E0;
+  --text:#1B2233; --text-dim:#5A6478; --text-faint:#626B7E;
+  --grad-a:#6E8CF5; --grad-b:#5FC1E8;
+  --grad:linear-gradient(135deg,var(--grad-a),var(--grad-b));
+  --orange:#DD6B20; --orange-fill:#F2994A;
+  --mint:#0F9D6E; --mint-soft:#E1F5EC;
+  --violet:#7C6CF0; --rose:#E2649B; --cyan:#2BB3D6; --gold:#D9A227;
+  --red:#D6432E;
+  --on-grad:#0B1120;
+  /* Texto en color (v1.1): texto pequeño usa X-text; rellenos, barras y bordes usan el token base */
+  --gold-text:#856000; --mint-text:#0A7350; --cyan-text:#0B7490; --orange-text:#A94F10; --orange-fill-text:#A94F10;
+  --rose-text:#B8336E; --red-text:#B7351F; --violet-text:#5B4BD6; --grad-a-text:#4560CF; --link:#4560CF;
+  --nav-bg:rgba(244,246,251,0.86);
+  --shadow:0 1px 2px rgba(27,34,51,.05),0 10px 28px rgba(70,110,220,.08);
+  --shadow-hover:0 4px 14px rgba(27,34,51,.08),0 18px 40px rgba(70,110,220,.14);
+  --shadow-accent:0 6px 18px rgba(70,110,220,.25);
+  --shadow-pop:0 20px 60px rgba(0,0,0,.5);
+  --scrim:rgba(5,9,18,.8);
+  --mono:'JetBrains Mono','JetBrains Mono respaldo',monospace; --sans:'Manrope','Manrope respaldo','Manrope respaldo Android',sans-serif;
+  /* Escala de tipografía (únicos tamaños permitidos) */
+  --fs-label:11px; --fs-small:12.5px; --fs-ui:13.5px; --fs-body:15px;
+  --fs-lead:17px; --fs-h3:15.5px; --fs-h2:20px; --fs-display:30px;
+  --fs-h1:clamp(30px,3.6vw,40px);
+  /* Radios (únicos permitidos, además de 50% para círculos) */
+  --r-xs:2px; --r-sm:8px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  /* Medidas de la estructura */
+  --nav-h:64px; --band-h:52px; --band-gap:10px; --maxw:1180px; --gutter:24px;
+}
+body.theme-dark{
+  --ink:#0B1120; --panel:#131C2E; --panel-2:#1A2438;
+  --line:#25324A; --line-strong:#374863;
+  --text:#E8EDF7; --text-dim:#A7B2C7; --text-faint:#7C8AA3;
+  --grad-a:#8FA8FF; --grad-b:#7FD4F2;
+  --orange:#F2994A; --orange-fill:#F2994A;
+  --mint:#34D399; --mint-soft:#173327;
+  --violet:#A78BFA; --rose:#F48FB6; --cyan:#5FD5F0; --gold:#F0C05A;
+  --red:#F17161;
+  --gold-text:#F0C05A; --mint-text:#34D399; --cyan-text:#5FD5F0; --orange-text:#F2994A; --orange-fill-text:#F2994A;
+  --rose-text:#F48FB6; --red-text:#F17161; --violet-text:#A78BFA; --grad-a-text:#8FA8FF; --link:#8FA8FF;
+  --nav-bg:rgba(11,17,32,0.88);
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 28px rgba(0,0,0,.35);
+  --shadow-hover:0 4px 16px rgba(0,0,0,.32),0 20px 44px rgba(120,170,240,.18);
+}
+
+/* --- Base --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:calc(var(--nav-h) + var(--band-gap) + var(--band-h) + 12px)}
+html,body{margin:0;padding:0}
+:where(button,input,select,textarea){font-family:inherit;letter-spacing:inherit;color:inherit}
+:where(img){height:auto} /* las imágenes llevan width y height en el HTML: sin esto se deforman al encogerse */
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:var(--fs-body);line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;position:relative;transition:background .25s ease,color .25s ease}
+:focus-visible{outline:2px solid var(--grad-a);outline-offset:2px}
+
+/* --- Fondo: difuminados + halo del cursor + partículas --- */
+body::before{content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+  radial-gradient(620px circle at 12% 8%,color-mix(in srgb,var(--grad-a) 13%,transparent),transparent 62%),
+  radial-gradient(560px circle at 88% 18%,color-mix(in srgb,var(--grad-b) 11%,transparent),transparent 62%),
+  radial-gradient(520px circle at 70% 82%,color-mix(in srgb,var(--mint) 7%,transparent),transparent 60%),
+  radial-gradient(480px circle at 20% 92%,color-mix(in srgb,var(--orange-fill) 6%,transparent),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--grad-b) 6%,transparent),transparent 70%)}
+.particles-bg{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:300;transition:width .08s linear}
+
+/* --- Barra superior --- */
+.topnav{position:sticky;top:0;z-index:200;height:var(--nav-h);background:var(--nav-bg);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:var(--maxw);height:100%;margin:0 auto;padding:0 var(--gutter);
+  display:flex;align-items:center;gap:18px}
+.brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);min-width:0}
+.brand-mark{width:32px;height:32px;position:relative;flex:none;display:flex;align-items:center;justify-content:center}
+.brand-mark .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.brand-mark .core{width:11px;height:11px;border-radius:50%;background:var(--grad);
+  box-shadow:0 0 14px color-mix(in srgb,var(--grad-b) 60%,transparent)}
+.brand-mark .orbit{position:absolute;inset:0;animation:jdcOrbit 5.5s linear infinite}
+.brand-mark .orbit i{position:absolute;top:-2px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:50%;
+  background:var(--grad-b);box-shadow:0 0 8px var(--grad-b)}
+@keyframes jdcOrbit{to{transform:rotate(360deg)}}
+.brand-name{font-family:var(--mono);font-size:var(--fs-small);font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--link);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Botón Inicio: primero a la izquierda en toda página que no sea la portada */
+.nav-home{display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);background:var(--panel);color:var(--text);font-size:var(--fs-ui);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .15s ease,color .15s ease}
+.nav-home:hover{border-color:var(--grad-a);color:var(--link)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:var(--fs-ui);font-weight:500;color:var(--text-dim);text-decoration:none;white-space:nowrap}
+.nav-links a{position:relative}
+.nav-links a:hover{color:var(--link)}
+/* Sección activa: la marca el script de sección activa de cada página */
+.nav-links a.active{color:var(--text);font-weight:700}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:var(--r-xs);background:var(--grad)}
+.lang-toggle{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-pill);
+  background:var(--panel);flex-shrink:0}
+.lang-toggle button{font-family:var(--mono);font-size:var(--fs-label);font-weight:700;padding:6px 11px;border:none;
+  border-radius:var(--r-pill);background:none;color:var(--text-faint);cursor:pointer}
+.lang-toggle button.active{background:var(--grad);color:var(--on-grad)}
+.theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  font-size:var(--fs-body);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.theme-toggle:hover{border-color:var(--grad-a)}
+.nav-burger{display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);
+  cursor:pointer;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.nav-burger span,.nav-burger span::before,.nav-burger span::after{display:block;width:16px;height:1.6px;background:var(--text);
+  border-radius:var(--r-xs);position:relative;transition:transform .2s ease,opacity .2s ease}
+.nav-burger span::before,.nav-burger span::after{content:"";position:absolute;left:0}
+.nav-burger span::before{top:-5px}.nav-burger span::after{top:5px}
+.nav-burger[aria-expanded="true"] span{background:transparent}
+.nav-burger[aria-expanded="true"] span::before{transform:translateY(5px) rotate(45deg)}
+.nav-burger[aria-expanded="true"] span::after{transform:translateY(-5px) rotate(-45deg)}
+
+/* --- Contenedor y barra de sección fija ---
+   Tarjeta separada de la barra superior por --band-gap; lo que pasa por ese espacio se ve difuminado
+   (::before = velo de ancho completo). El fondo de la tarjeta va en ::after para que los dos desenfoques
+   vean el contenido de atrás (un desenfoque dentro de otro no lo ve). */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 80px;position:relative;z-index:1}
+.sec-head{position:sticky;top:calc(var(--nav-h) + var(--band-gap));z-index:150;min-height:var(--band-h);
+  margin:0 0 18px;padding:0 18px;display:flex;align-items:center;gap:14px}
+.sec-head::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r-md);border:1px solid var(--line);
+  background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:var(--shadow);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.sec-head::before{content:"";position:absolute;z-index:-2;left:calc(50% - 50vw);right:calc(50% - 50vw);
+  bottom:100%;height:calc(var(--band-gap) + 1px);pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 55%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.sec-num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--sec-text,var(--link))}
+.sec-title{margin:0;font-size:var(--fs-h2);font-weight:800;line-height:1.25}
+.sec-kicker{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);
+  position:relative;padding-left:13px}
+.sec-kicker::before{content:"";position:absolute;left:0;top:1px;bottom:1px;width:3px;border-radius:var(--r-xs);background:var(--sec-accent,var(--grad-a))}
+.sec-intro{font-size:var(--fs-body);line-height:1.6;color:var(--text-dim);margin:0 0 18px;max-width:820px}
+
+/* --- Accesibilidad: saltar al contenido, texto solo para lector de pantalla, enlace externo --- */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:400;padding:10px 16px;border-radius:var(--r-pill);
+  background:var(--grad);color:var(--on-grad);font-size:var(--fs-ui);font-weight:700;text-decoration:none}
+.skip-link:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.ext-ic{margin-left:3px;opacity:.75}
+
+/* --- Migas de pan --- */
+.crumbs{padding-top:24px;font-size:var(--fs-small);color:var(--text-faint)}
+.crumbs ol{display:flex;gap:8px;margin:0;padding:0;list-style:none}
+.crumbs li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.crumbs li:last-child{display:block;min-width:0;padding:4px 0;overflow:hidden;text-overflow:ellipsis}
+.crumbs li:last-child::before{margin-right:8px}
+.crumbs li + li::before{content:"›";color:var(--text-faint)}
+.crumbs a{color:var(--link);font-weight:600;text-decoration:none;padding:4px 0}
+.crumbs a:hover{text-decoration:underline}
+.crumbs + header{padding-top:32px}
+
+/* --- Presentación: etiqueta, título, entrada, chips y botones, en ese orden --- */
+.hero{padding:32px 0 30px}
+.eyebrow{display:block;margin:0;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.hero h1{margin:12px 0 14px;max-width:960px;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;max-width:820px;font-size:var(--fs-lead);line-height:1.6;color:var(--text-dim)}
+.by{margin:18px 0 0;font-size:var(--fs-ui);color:var(--text-dim)}
+.by b{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{padding:5px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel);font:600 var(--fs-small)/1.6 var(--mono);color:var(--text-dim)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+section,.section-block{padding:40px 0 6px}
+
+/* --- Rejilla y tarjetas --- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:stretch}
+.c-3{grid-column:span 3}.c-4{grid-column:span 4}.c-5{grid-column:span 5}.c-6{grid-column:span 6}
+.c-7{grid-column:span 7}.c-8{grid-column:span 8}.c-12{grid-column:span 12}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  padding:24px 26px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
+  transition:transform .18s ease,box-shadow .18s ease}
+.panel:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+/* Brillo que sigue al cursor (la posición la pone jdc-nav.js) */
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease;
+  background:radial-gradient(300px circle at var(--px,50%) var(--py,50%),color-mix(in srgb,var(--accent,var(--sec-accent,var(--grad-a))) 8%,transparent),transparent 72%)}
+.panel:hover::before{opacity:1}
+/* Texto dentro de tarjetas. :where = cualquier clase propia de la página puede ajustarlo */
+.panel :where(h3){margin:0 0 8px;font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+.panel :where(p,li,dd){margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.panel :where(ul,ol){margin:0;padding-left:18px}
+.panel :where(li + li){margin-top:8px}
+.panel :where(p + p,p + ul,ul + p){margin-top:12px}
+/* Etiqueta de la tarjeta, nota al pie de un bloque y tarjeta de aviso */
+.rot{display:block;margin:0 0 10px;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text,var(--text-faint))}
+.vnote{margin:14px 0 0;font-size:var(--fs-ui);line-height:1.6;color:var(--text-faint)}
+.nota{border-top:3px solid var(--sec-accent,var(--grad-a))}
+/* Estado: terminado o publicado (ok), en uso (uso), en desarrollo o demo (dev), alerta (alerta), datos inventados (sint); sin clase = planeado */
+.estado{display:inline-block;align-self:flex-start;padding:3px 10px;border:1px solid var(--line-strong);border-radius:var(--r-pill);white-space:nowrap;
+  font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)}
+.estado.ok{color:var(--mint-text);border-color:color-mix(in srgb,var(--mint) 55%,transparent)}
+.estado.uso{color:var(--grad-a-text);border-color:color-mix(in srgb,var(--grad-a) 55%,transparent)}
+.estado.dev{color:var(--orange-fill-text);border-color:color-mix(in srgb,var(--orange-fill) 60%,transparent)}
+.estado.alerta{color:var(--red-text);border-color:color-mix(in srgb,var(--red) 60%,transparent)}
+.estado.sint{color:var(--text-faint);border-style:dashed}
+
+/* --- Cifras destacadas --- */
+.kpis{display:grid;grid-template-columns:repeat(var(--kpi-cols,4),1fr);gap:16px}
+.kpi{min-width:0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow)}
+.kpi b{display:block;margin-bottom:4px;font-size:var(--fs-h2);font-weight:800;line-height:1.25;letter-spacing:-.01em;color:var(--text)}
+.kpi span{display:block;font-size:var(--fs-small);line-height:1.45;color:var(--text-dim)}
+
+/* --- Tablas: siempre dentro de .tw, para que en celular se desplace la tabla y no la página --- */
+.tw{overflow-x:auto}
+table.vg{width:100%;border-collapse:collapse;font-size:var(--fs-ui)}
+table.vg th{padding:8px 10px;border-bottom:1px solid var(--line-strong);text-align:left;font:600 var(--fs-label)/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+table.vg td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text-dim)}
+table.vg tr:last-child td{border-bottom:none}
+table.vg .num{text-align:right}
+table.vg td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--text)}
+table.vg.densa td{padding:6px 10px}
+
+/* --- Capturas: galería, imagen con pie y ampliación --- */
+.gal{display:grid;grid-template-columns:repeat(var(--gal-cols,2),1fr);gap:16px}
+.cap{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.cap:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cap button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.cap button:focus-visible{outline-offset:-3px}
+.cap img{display:block;width:100%;border-bottom:1px solid var(--line)}
+.cap figcaption{padding:12px 16px 14px;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.cap figcaption b{display:block;font-weight:700;color:var(--text)}
+.cap .n{margin-right:8px;font:700 var(--fs-label)/1.6 var(--mono);color:var(--sec-text,var(--link))}
+.ampliar{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;
+  background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ampliar.on{display:flex}
+.ampliar img{width:auto;max-width:min(1400px,100%);max-height:100%;border-radius:var(--r-sm);box-shadow:var(--shadow-pop)}
+
+/* --- Ventana sobre la página --- */
+.modal-back{position:fixed;inset:0;z-index:400;display:none;align-items:center;justify-content:center;padding:20px;
+  background:var(--scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-back.open{display:flex}
+.modal{position:relative;width:100%;max-width:680px;max-height:86vh;overflow:auto;padding:26px 28px 24px;
+  border:1px solid var(--line);border-top:3px solid var(--accent,var(--sec-accent,var(--grad-a)));border-radius:var(--r-lg);background:var(--panel);box-shadow:var(--shadow-hover)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;
+  background:var(--panel-2);color:var(--text-dim);font-size:var(--fs-ui);cursor:pointer}
+.modal-close:hover{color:var(--text);border-color:var(--grad-a)}
+.modal-title{margin:6px 40px 2px 0;font-size:var(--fs-h2);font-weight:800;line-height:1.25;color:var(--text)}
+.modal-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+body.modal-open{overflow:hidden}
+
+/* Tarjeta del catálogo (caso, herramienta, informe, iniciativa): todas del mismo alto.
+   Título de 2 líneas y resumen de 3: el texto se escribe para caber; el recorte es solo respaldo. */
+.case-card{padding:0;display:flex;flex-direction:column}
+.case-thumb{position:relative;aspect-ratio:16/10;background:var(--panel-2);border-bottom:1px solid var(--line);overflow:hidden}
+.case-thumb svg,.case-thumb img{width:100%;height:100%;display:block;object-fit:cover}
+.case-num{position:absolute;top:10px;left:10px;z-index:2;padding:4px 9px;border:1px solid var(--line);border-radius:var(--r-sm);
+  background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--mono);font-weight:700;font-size:var(--fs-ui);color:var(--text);box-shadow:var(--shadow)}
+.case-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case-type{font-family:var(--mono);font-size:var(--fs-label);font-weight:600;line-height:1.4;color:var(--accent-text,var(--link));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case-card .case-title{margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.3;color:var(--text);min-height:2.6em;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.case-card .case-desc{margin:0 0 10px;font-size:var(--fs-small);line-height:1.55;color:var(--text-dim);min-height:4.65em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.case-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.case-actions > *{white-space:nowrap}
+.case-link{display:inline-flex;align-items:center;gap:4px;padding:6px 0;font-size:var(--fs-small);font-weight:700;
+  color:var(--link);text-decoration:none}
+.case-link:hover{text-decoration:underline}
+.case-link-soon{color:var(--text-faint);cursor:default}
+.case-link-soon:hover{text-decoration:none}
+.case-more{padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--panel-2);
+  font-family:var(--sans);font-size:var(--fs-small);font-weight:600;color:var(--text-dim);cursor:pointer;
+  transition:border-color .18s ease,color .18s ease}
+.case-more:hover,.case-more:focus-visible{color:var(--text);border-color:var(--line-strong)}
+
+/* --- Pieza anterior y siguiente --- */
+.piece-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+.piece-nav a{display:flex;flex-direction:column;gap:4px;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel);box-shadow:var(--shadow);color:var(--text);text-decoration:none;transition:border-color .15s ease}
+.piece-nav a:hover{border-color:var(--grad-a)}
+.piece-nav .next{text-align:right;align-items:flex-end}
+.piece-nav small{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+.piece-nav b{font-size:var(--fs-h3);font-weight:700;line-height:1.35}
+
+/* --- Botones: una sola medida --- */
+.btn{font-family:var(--sans);font-size:var(--fs-ui);font-weight:600;padding:10px 18px;border-radius:var(--r-pill);
+  border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .15s ease,transform .15s ease,filter .15s ease}
+.btn:hover{border-color:var(--grad-a);color:var(--link);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);border-color:transparent;color:var(--on-grad);box-shadow:var(--shadow-accent)}
+.btn.primary:hover{color:var(--on-grad);filter:brightness(1.07)}
+
+/* --- Pie --- */
+.site-foot{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px var(--gutter);text-align:center;
+  font-size:var(--fs-small);color:var(--text-faint)}
+.site-foot a{color:var(--link);font-weight:700;text-decoration:none}
+.foot-in{max-width:calc(var(--maxw) - 2*var(--gutter));margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;text-align:left}
+.foot-who b{display:block;font-size:var(--fs-ui);color:var(--text)}
+.foot-who > span{display:block}
+.foot-links{display:flex;flex-wrap:wrap;gap:4px 22px}
+.foot-links a{display:inline-flex;align-items:center;padding:6px 0;font-weight:600;color:var(--text-dim)}
+.foot-links a:hover{color:var(--link)}
+
+/* --- Página 404 --- */
+.e404{min-height:calc(100vh - var(--nav-h) - 190px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+.e404 .num{font-family:var(--mono);font-size:var(--fs-ui);font-weight:700;color:var(--link)}
+.e404 h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.e404 p{margin:0;max-width:560px;color:var(--text-dim)}
+
+/* --- Aparición al hacer scroll --- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* --- Tableta: las tarjetas de catálogo pasan de 4 a 2 por fila y la barra se aprieta --- */
+@media (max-width:1080px){
+  .c-3{grid-column:span 6}
+  .nav-home + .brand-block .brand-name{display:none}
+  .nav-links{gap:14px}
+  .kpis{grid-template-columns:repeat(var(--kpi-cols-md,2),1fr)}
+}
+
+/* --- Menú plegado: desde aquí los enlaces de la barra ya no caben en una línea --- */
+@media (max-width:860px){
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
+    background:var(--panel);box-shadow:var(--shadow);
+    border-bottom:1px solid var(--line);padding:8px var(--gutter) 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:13px 4px;border-bottom:1px solid var(--line);font-size:var(--fs-ui)}
+  .nav-links a:last-child{border-bottom:none}
+  .nav-links a.active{color:var(--link)}
+  .nav-links a.active::after{left:-4px;right:auto;top:13px;bottom:13px;width:3px;height:auto}
+}
+
+/* --- Celular --- */
+@media (max-width:760px){
+  :root{--gutter:16px}
+  .nav-right{gap:10px}
+  .c-3,.c-4,.c-5,.c-6,.c-7,.c-8{grid-column:span 12}
+  .sec-title{font-size:var(--fs-lead)}
+  .gal{grid-template-columns:1fr}
+  .topnav-inner{gap:12px}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){
+  .brand-name{display:none}
+  .piece-nav{grid-template-columns:1fr}
+  .piece-nav .next{text-align:left;align-items:flex-start}
+}
+@media (max-width:360px){ .nav-home + .brand-block{display:none} }
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .brand-mark .orbit{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .panel,.panel::before,.cap,.btn,.nav-home,.case-more,.piece-nav a{transition:none}
+}
+
+/* --- Impresión: la navegación no se imprime --- */
+/* Impresión y «Guardar como PDF»: todo el contenido visible, sin controles ni sombras. El tema claro lo pone js/jdc-nav.js */
+@media print{
+  .skip-link,.crumbs,.piece-nav,.nav-home,.topnav,.particles-bg,.scroll-progress,.btn,.ampliar,.modal-back,
+  body::before,body::after,.sec-head::before,.sec-head::after,.panel::before{display:none!important}
+  html,body{background:none!important}
+  main{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *,*::before,*::after{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero h1 em{background:none!important;color:var(--grad-a-text)!important}
+  .sec-head{position:static!important}
+  h1,h2,h3,.sec-head{break-after:avoid}
+  figure,img,svg,tr,.kpi,.panel{break-inside:avoid}
+  .tw,.gal{overflow:visible!important}
+  .gal{flex-wrap:wrap!important}
+  main svg,main table{min-width:0!important;max-width:100%!important}
+}
+/* ===== JDC-BASE v1 · FIN ===== */
+/* ===== JDC componentes v1.3 · solo para páginas con gráficos; va después del bloque base (lo demás ya está en la base) ===== */
+.gr-w{position:relative;margin-top:14px}
+.gr{width:100%;height:auto;display:block}
+.ley{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:600 var(--fs-label)/1.6 var(--mono);color:var(--text-dim)}
+.ley i{display:inline-block;width:14px;height:3px;border-radius:var(--r-xs);margin-right:6px;vertical-align:middle}
+.gr-tip{position:absolute;top:0;left:0;pointer-events:none;opacity:0;padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:var(--panel-2);box-shadow:var(--shadow);font-size:var(--fs-small);color:var(--text);white-space:nowrap}
+.gr-tabla{margin-top:14px;font-size:var(--fs-ui);color:var(--text-dim)}
+.gr-tabla summary{cursor:pointer;color:var(--link);font-weight:600}
+/* JDC-EXCEPCION: texto de gráficos SVG (la geometría depende de estos tamaños) */
+.gr text{font:500 11px var(--mono);fill:var(--text-faint)}
+/* JDC-EXCEPCION FIN */
+/* ===== JDC-APP v2 · INICIO · diseño común de las aplicaciones; no editar en la página ===== */
+/* Va después de JDC-BASE y de jdc-componentes. Solo actúa dentro de <body class="app">: las páginas del portafolio no cambian.
+   Colores y letra: los del portafolio. Aquí solo se agregan el acento sólido, los colores de los gráficos (validados para daltonismo en claro y oscuro) y la escala de tamaños.
+   Escala: 12 rótulos · 13 tablas y controles · 14 lectura · 16 títulos de tarjeta y respuesta · 22 título de la vista · 28 cifras. Espacios: 4 · 8 · 12 · 16 · 20 · 28. Guía: APLICACIONES.md */
+body.app{
+  color-scheme:light;
+  --ac:#4560CF; --ac-suave:#E6EBFB; --on-ac:#FFFFFF; --marca:linear-gradient(135deg,#8FA8FF,#7FD4F2); --on-marca:#0B1120;
+  --grad-a:#4560CF; --grad-b:#4560CF; --grad:var(--ac); --on-grad:var(--on-ac);
+  --s2:#C27A0E; --s3:#8E3F8F; --s4:#12A08C; --s0:#97A3B8;
+  --mint:#12865C; --red:#D6432E; --orange-fill:#D97A26;
+  --shadow:0 1px 2px rgba(27,34,51,.04); --shadow-hover:0 6px 20px rgba(27,34,51,.08); --shadow-accent:none; --shadow-pop:0 24px 70px rgba(27,34,51,.28); --scrim:rgba(27,34,51,.32);
+  --mono:var(--sans);
+  --fs-label:12px; --fs-small:13px; --fs-ui:13px; --fs-body:14px; --fs-lead:16px; --fs-h3:16px; --fs-h2:16px; --fs-display:28px; --fs-h1:22px;
+  --r-xs:3px; --r-sm:8px; --r-md:12px; --r-lg:16px; --lado:236px;
+}
+body.app.theme-dark{
+  color-scheme:dark;
+  --ac:#8FA8FF; --ac-suave:#1E2B4D; --on-ac:#0B1120;
+  --grad-a:#6D88F2; --grad-b:#6D88F2; --s2:#C48A2C; --s3:#A95BB0; --s4:#1F9E8B; --s0:#66758F;
+  --mint:#2FBF8A; --red:#F17161; --orange-fill:#F2994A; --text-faint:#8794AC;
+  --shadow:none; --shadow-hover:0 8px 26px rgba(0,0,0,.35); --shadow-pop:0 24px 70px rgba(0,0,0,.6); --scrim:rgba(4,8,17,.62);
+}
+/* Marco: menú con nombres a la izquierda y la vista a la derecha */
+body.app{display:grid;grid-template-columns:var(--lado) minmax(0,1fr);min-height:100vh;background:var(--ink);font-size:var(--fs-body);line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body.app.plegado{--lado:72px}
+body.app::before,body.app::after,body.app .panel::before{content:none}
+body.app [hidden]{display:none!important}
+body.app .panel:hover{transform:none;box-shadow:var(--shadow)}
+.ic{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ap-riel{position:sticky;top:0;z-index:20;display:flex;flex-direction:column;gap:16px;height:100vh;padding:20px 12px 14px;overflow:auto;scrollbar-width:none}
+.ap-marca{display:flex;align-items:center;gap:12px;padding:0 6px;min-width:0}
+.ap-logo{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:var(--r-md);background:var(--marca);color:var(--on-marca)}
+.ap-logo svg{width:24px;height:24px}
+.ap-marca b{display:block;font-size:var(--fs-body);font-weight:700;line-height:1.25;color:var(--text)}
+.ap-marca small{display:block;font-size:var(--fs-label);line-height:1.4;color:var(--text-faint)}
+.ap-busca{display:flex;flex:none;align-items:center;gap:10px;height:36px;padding:0 8px 0 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);font:500 var(--fs-ui)/1 var(--sans);color:var(--text-faint);cursor:pointer}
+.ap-busca:hover{border-color:var(--line-strong);color:var(--text)}
+.ap-busca kbd{margin-left:auto;padding:3px 6px;border-radius:var(--r-xs);background:var(--panel-2);font:600 var(--fs-label)/1 var(--sans);color:var(--text-faint)}
+.men{display:grid;gap:2px}
+.men > span{padding:0 10px 4px;font-size:var(--fs-label);font-weight:600;color:var(--text-faint)}
+.men a,.ap-fin :is(a,button){position:relative;display:flex;align-items:center;gap:12px;min-height:36px;padding:0 10px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-body)/1.25 var(--sans);text-align:left;text-decoration:none;color:var(--text-dim);cursor:pointer}
+.men a:hover,.ap-fin :is(a,button):hover{background:var(--panel-2);color:var(--text)}
+.men a[aria-current]{background:var(--ac-suave);color:var(--text)}
+.men a[aria-current] .ic{color:var(--ac)}
+.cuenta{min-width:20px;margin-left:auto;padding:0 6px;border-radius:var(--r-pill);background:var(--orange-text);font:700 var(--fs-label)/20px var(--sans);text-align:center;color:var(--panel)}
+.ap-fin{display:grid;gap:2px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.ap-fin :is(a,button){min-height:32px;font-size:var(--fs-ui)}
+.ap-barra{display:flex;flex-direction:column;gap:16px}
+@media (min-width:861px) and (max-height:820px){.ap-riel{gap:12px;padding-block:14px 10px}.ap-barra{gap:12px}.men a{min-height:33px}.ap-fin{padding-top:8px}.ap-fin :is(a,button){min-height:30px}}
+.ap-mas{display:none}
+body.plegado .ap-riel{padding-inline:14px}
+body.plegado :is(.ap-marca > span:last-child,.ap-busca :is(span,kbd),.men > span,.men a > span,.ap-fin :is(a,button) > span){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body.plegado .ap-marca{padding:0 4px}
+body.plegado :is(.ap-busca,.men a,.ap-fin :is(a,button)){justify-content:center;padding:0}
+body.plegado #plegar .ic{transform:scaleX(-1)}
+body.plegado .cuenta{position:absolute;top:0;right:0}
+.ap-pag{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:100vh;padding:20px 28px 14px 16px}
+.ap-cab{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 24px}
+.ap-tit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ap-cab h1{margin:0;font-size:var(--fs-h1);font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--text)}
+.ap-cab h1:focus,body.app .modal-title:focus{outline:none}
+.ap-cab p{margin:0;font-size:var(--fs-body);color:var(--text-dim)}
+.ap-util{display:flex;align-items:center;gap:8px}
+.ap-util > :is(button,a){display:flex;align-items:center;justify-content:center;gap:8px;min-width:36px;height:36px;padding:0 9px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);font:600 var(--fs-ui)/1 var(--sans);color:var(--text-dim);text-decoration:none;cursor:pointer}
+.ap-util > :is(button,a):hover{border-color:var(--line-strong);color:var(--text)}
+body.app .lang-toggle{gap:2px;height:36px;padding:3px;border-radius:var(--r-sm);background:var(--panel);backdrop-filter:none}
+body.app .lang-toggle button{height:28px;padding:0 9px;border-radius:var(--r-xs);font-size:var(--fs-label)}
+body.app .lang-toggle button.active{background:var(--panel-2);color:var(--text)}
+.ap-pie{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:auto;padding-top:4px;font-size:var(--fs-label);color:var(--text-faint)}
+/* Filtros: un solo control partido en campos. El que está en uso se ve encendido */
+.ap-fil{display:flex;flex-wrap:wrap;align-self:flex-start;max-width:100%;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel)}
+.ap-fil .g{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 6px 0 14px;border-right:1px solid var(--line)}
+.ap-fil > :last-child,.ap-fil .g:has(+ .btn:disabled){border-right:0}
+.ap-fil .g:first-child{border-radius:var(--r-md) 0 0 var(--r-md)}
+.ap-fil :is(.g > span,label){font-size:var(--fs-ui);font-weight:500;color:var(--text-dim)}
+.ap-fil .g:has(.con-u){padding-right:14px}
+.ap-fil .con-u input{width:54px;text-align:center;appearance:textfield}
+.ap-fil .con-u input::-webkit-inner-spin-button{appearance:none;margin:0}
+.ap-fil .en{background:var(--ac-suave)}
+.ap-fil > .btn{height:40px;border:0;background:none;color:var(--text-dim)}
+.ap-fil > .btn:disabled{display:none}
+.ap-fil .fin{display:flex;align-items:center;padding:0 6px}
+body.app .ap-fil select{padding:6px 28px 6px 6px;border-color:transparent;background-color:transparent;font-weight:700}
+body.app .ap-fil .g:has(select:hover:not(:disabled)){background:var(--panel-2)}
+body.app .ap-fil input{padding:4px 6px;border-color:transparent;background:var(--panel-2);font-weight:700}
+.con-u{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-ui);color:var(--text-dim)}
+.con-u input{width:84px;text-align:right}
+.ap-ayu{margin:-8px 2px 0;font-size:var(--fs-ui);color:var(--text-faint)}
+.ap-fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ap-fila .ap-ayu{margin:0}
+/* Cuerpo: una rejilla de 12 columnas con separación de 16 */
+.vista,.cont{display:flex;flex-direction:column;flex:1 1 auto;gap:16px;min-width:0}
+:is(.vista,.cont) > .grid{flex:1 1 auto}
+.col{display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+.col > .crece{flex:1 1 auto}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+body.app .panel{display:flex;flex-direction:column;min-width:0;padding:18px 20px;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+body.app .panel :where(p,li,dd){font-size:var(--fs-ui);line-height:1.5}
+.vista :is(h2,h3,h4){margin:0;font-size:var(--fs-h3);font-weight:700;line-height:1.4;color:var(--text)}
+.vista :is(h3,h4){font-size:var(--fs-body)}
+.sub,body.app .panel .sub{margin:2px 0 0;font-size:var(--fs-ui);line-height:1.5;color:var(--text-faint)}
+body.app .vnote{margin:8px 0 0;font-size:var(--fs-label);line-height:1.5;color:var(--text-faint)}
+/* Encabezado: el título cede espacio y salta de línea antes que el control. El control no empuja: todos los títulos de una fila quedan a la misma altura */
+.cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 16px}
+.cab > :first-child{flex:1 1 170px;min-width:0}
+.cab > .fila:last-child{margin-block:-7px}
+.cab > .fila > .case-more:last-child{margin-right:-10px}
+.cab.alto{align-items:flex-start}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.junto{display:flex;align-items:center;gap:8px;font-size:var(--fs-ui);color:var(--text-dim)}
+/* Respuesta: lo primero que se lee en cada vista. Dentro de una tarjeta va al pie, tras una línea */
+.lee{font-size:var(--fs-body);line-height:1.55;color:var(--text-dim)}
+.lee b{display:block;font-size:var(--fs-lead);font-weight:700;line-height:1.45;color:var(--text)}
+.lee p{margin:0;font-size:var(--fs-body)}
+.panel > .lee{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.panel > :has(+ .lee){margin-bottom:12px}
+.panel > .lee b,.modal .lee b{font-size:var(--fs-body)}
+.panel > .lee p{font-size:var(--fs-ui)}
+/* Cifras: una sola tarjeta partida. Las que se pueden elegir cambian el gráfico de abajo */
+body.app .kpis{gap:1px;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--line)}
+body.app .kpi{display:flex;flex-direction:column;padding:16px 20px 18px;border:0;border-radius:0;background:var(--panel);box-shadow:none;font-family:inherit;text-align:left}
+body.app .kpi > span:first-child{font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}
+body.app .kpi b{margin:2px 0 4px;font-size:var(--fs-display);font-weight:700;line-height:1.25;white-space:nowrap}
+.dl,body.app .kpi .dl{font-size:var(--fs-ui);font-weight:700;color:var(--text-dim)}
+.dl i{font-style:normal}
+.dl small{font-size:var(--fs-ui);font-weight:500;color:var(--text-faint)}
+.sube,body.app .kpi .dl.sube,table.vg td .sube{color:var(--mint-text)}
+.cae,body.app .kpi .dl.cae,table.vg td .cae{color:var(--red-text)}
+body.app button.kpi{position:relative;cursor:pointer}
+body.app button.kpi:hover{background:color-mix(in srgb,var(--panel-2) 60%,var(--panel))}
+body.app button.kpi[aria-pressed=true]{background:var(--ac-suave)}
+button.kpi[aria-pressed=true]::after{content:'';position:absolute;inset:auto 20px 0;height:3px;border-radius:var(--r-xs) var(--r-xs) 0 0;background:var(--ac)}
+button.kpi:focus-visible{z-index:1;outline-offset:-3px}
+body.app button.kpi[aria-pressed=true] .dl small{color:var(--text-dim)}
+body.app .kpi b small{font-size:var(--fs-ui);font-weight:600;color:var(--text-faint)}
+/* Tarjeta principal: las cifras son la pestaña del gráfico que tienen debajo */
+body.app .heroe{padding:0;overflow:hidden}
+body.app .heroe .kpis{border:0;border-bottom:1px solid var(--line);border-radius:0}
+.cue{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px}
+.medidor{position:relative;display:block;height:6px;margin:8px 0 6px;border-radius:var(--r-pill);background:var(--line)}
+.medidor i{position:absolute;inset:0 auto 0 0;border-radius:var(--r-pill);background:var(--mint)}
+.medidor.cerca i,.barra.cerca i{background:var(--orange-fill)}
+.medidor.lejos i,.barra.lejos i{background:var(--red)}
+.medidor u,.barra u{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:var(--r-xs);background:var(--text)}
+/* Tablas: títulos discretos, cifras a la derecha y fila que se enciende */
+body.app table.vg th{letter-spacing:0;text-transform:none;font:600 var(--fs-label)/1.4 var(--sans);color:var(--text-faint);white-space:nowrap}
+body.app table.vg thead th{padding:6px 10px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+body.app table.vg th.num{text-align:right}
+body.app table.vg tbody :is(th,td){padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}
+body.app table.vg tfoot :is(th,td){padding-inline:10px}
+body.app table.vg tbody th{font:600 var(--fs-ui)/1.4 var(--sans);color:var(--text)}
+body.app table.vg tbody tr:last-child > *{border-bottom:0}
+body.app table.vg tbody tr:hover > *{background:color-mix(in srgb,var(--panel-2) 55%,var(--panel))}
+body.app table.vg td.num{white-space:nowrap}
+body.app table.vg :is(th,td):first-child{padding-left:0}
+body.app table.vg :is(th,td):last-child{padding-right:0}
+body.app table.vg .tot > *{border-top:1px solid var(--line-strong);font-weight:700}
+.tw{min-width:0;margin-top:10px;overflow-x:auto}
+body.app table.junta :is(thead,tbody,tfoot) :is(th,td){padding-inline:5px}
+body.app table.junta th{white-space:normal}
+body.app table.sin-b .barra{display:none}
+body.app table.sin-b :is(thead,tbody,tfoot) :is(th,td){padding-inline:4px;font-size:var(--fs-label)}
+.desl table.vg :is(tbody th,thead th:first-child){position:sticky;left:0;z-index:1;background:var(--panel)}
+.tw.alta{overflow:auto;max-height:520px}
+.tw.alta thead th{position:sticky;top:0;z-index:2;background:var(--panel)}
+.barra{position:relative;display:inline-block;width:64px;height:6px;margin-right:10px;border-radius:var(--r-pill);background:var(--line);vertical-align:middle}
+.barra i{position:absolute;inset:0 auto 0 0;border-radius:var(--r-pill);background:var(--c,var(--grad-a))}
+.barra.ok i{background:var(--mint)}
+.punto{display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:50%;background:var(--c,var(--grad-a))}
+/* Con punto de color, la segunda línea del nombre queda bajo el texto y no bajo el punto */
+body.app table.vg tbody th:has(> .punto){padding-left:18px;text-indent:-18px}
+.cero{position:relative;display:block;height:8px}
+.cero i{position:absolute;top:1px;height:6px;border-radius:var(--r-pill)}
+.cero .up{background:var(--mint)}
+.cero .dn{background:var(--red)}
+.cero .ne{background:var(--grad-a)}
+.cero b{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--line-strong)}
+body.app .estado{align-self:center;padding:2px 9px;font:600 var(--fs-label)/1.5 var(--sans);letter-spacing:0;text-transform:none}
+/* Campos y botones: 36 px de alto */
+body.app :is(select,textarea,input):where(:not([type=radio],[type=checkbox],[type=file])){max-width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background-color:var(--panel);font:500 var(--fs-ui)/1.5 var(--sans);color:var(--text)}
+body.app :is(select,textarea,input):where(:hover:not(:disabled)){border-color:var(--line-strong)}
+body.app select{padding-right:28px;appearance:none;text-overflow:ellipsis;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--text-faint) 50%),linear-gradient(-45deg,transparent 50%,var(--text-faint) 50%);background-position:right 15px top 50%,right 11px top 50%;background-size:4px 4px;background-repeat:no-repeat}
+body.app select option{background:var(--panel);color:var(--text)}
+body.app textarea{width:100%;resize:vertical}
+body.app :is(select,.btn,input):disabled{opacity:.5;cursor:not-allowed}
+/* Deslizador: un solo control en todas. Con --v se pinta la parte llena */
+body.app input[type=range]{width:100%;height:24px;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--ac) var(--v,0%),var(--line-strong) var(--v,0%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:var(--r-pill);background:linear-gradient(to right,var(--ac) var(--v,0%),var(--line-strong) var(--v,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border:3px solid var(--panel);border-radius:50%;background:var(--ac);box-shadow:0 0 0 1px var(--line-strong)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid var(--panel);border-radius:50%;background:var(--ac)}
+input[type=range]:disabled{opacity:.5;cursor:not-allowed}
+/* Aviso al pie: dice qué pasó y deja deshacerlo, en vez de preguntar antes */
+.aviso{position:fixed;left:50%;bottom:24px;z-index:60;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:10px 12px 10px 16px;border-radius:var(--r-md);background:var(--text);font-size:var(--fs-ui);font-weight:600;color:var(--ink);transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.aviso.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.aviso button{padding:4px 10px;border:1px solid currentColor;border-radius:var(--r-sm);background:none;font:700 var(--fs-ui)/1.5 var(--sans);color:inherit;cursor:pointer}
+body.app .btn{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);font-size:var(--fs-ui);line-height:1.5}
+body.app .btn:hover{transform:none;border-color:var(--line-strong);color:var(--text)}
+body.app .btn.primary{border-color:transparent;background:var(--ac);color:var(--on-ac)}
+body.app .btn.primary:hover{color:var(--on-ac)}
+body.app .case-more{padding:4px 10px;border-color:transparent;border-radius:var(--r-sm);background:none;font:600 var(--fs-ui)/1.5 var(--sans);color:var(--link)}
+body.app .case-more:hover{background:var(--ac-suave)}
+.enl{font-weight:600;white-space:nowrap;color:var(--link)}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:var(--r-sm);background:var(--panel-2)}
+.seg label{position:relative;padding:4px 12px;border-radius:var(--r-xs);font-size:var(--fs-ui);font-weight:600;line-height:1.5;color:var(--text-dim);cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:checked){background:var(--panel);box-shadow:var(--shadow);color:var(--text)}
+.seg label:has(input:focus-visible){outline:2px solid var(--grad-a);outline-offset:1px}
+/* Gráficos: ocupan el alto que deje la tarjeta */
+body.app .gr-w{flex:1 1 var(--alto,220px);min-height:var(--alto,220px);margin-top:12px}
+body.app .gr-w .gr{position:absolute;inset:0;height:100%;touch-action:pan-y}
+body.app .gr text{font:500 var(--fs-label) var(--sans);fill:var(--text-faint)}
+body.app .gr text:is(.va,.fi,.et){font-weight:700;fill:var(--text)}
+body.app .gr .toca{cursor:pointer}
+body.app .ley{gap:4px 16px;margin-top:8px;font:500 var(--fs-label)/1.5 var(--sans)}
+.ley i.ba{width:9px;height:9px}
+body.app .gr-tip{z-index:3;padding:10px 12px;border-color:var(--line);border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow-hover);font-size:var(--fs-ui);line-height:1.6}
+body.app .gr-tabla{margin-top:12px;font-size:var(--fs-ui)}
+/* Filas que se tocan: nombre, barra y cifra. Llevan al detalle */
+.filas{display:grid;gap:2px;margin:10px -10px -6px;padding:0;list-style:none}
+body.app .panel .filas li{margin:0}
+.ir{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;padding:8px 10px;border:0;border-radius:var(--r-sm);background:none;font:500 var(--fs-ui)/1.45 var(--sans);text-align:left;text-decoration:none;color:var(--text-dim);cursor:pointer}
+.ir:hover{background:var(--panel-2)}
+.ir b{font-weight:600;color:var(--text)}
+.ir .der{text-align:right;white-space:nowrap}
+.ir > :is(.barra,.cero){grid-column:1/-1;width:100%;margin:4px 0 2px}
+.ir small{grid-column:1/-1;font-size:var(--fs-ui);color:var(--text-faint)}
+.sigue{align-self:flex-start;margin-top:16px}
+.vacio{margin:0;padding:28px;border:1px dashed var(--line-strong);border-radius:var(--r-lg);color:var(--text-dim)}
+.li{margin:8px 0 0;padding:0;list-style:none}
+.li li{margin:0;padding:7px 0;border-top:1px solid var(--line)}
+.met{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer}
+.met input{position:absolute;opacity:0;width:1px;height:1px}
+.met:hover{background:var(--panel-2)}
+.met:has(input:checked){background:var(--ac-suave)}
+.met:has(input:focus-visible){outline:2px solid var(--grad-a);outline-offset:1px}
+.met-n,.met-v{font-size:var(--fs-ui);font-weight:600;line-height:1.45}
+.met-v{white-space:nowrap;text-align:right}
+.met-v small{display:inline-block;min-width:60px;font-size:var(--fs-ui);font-weight:500;color:var(--text-dim)}
+.met .cero,.met-b{grid-column:1/-1}
+.met-b{height:6px;border-radius:var(--r-pill);background:var(--line)}
+.met-b i{display:block;height:100%;border-radius:var(--r-pill);background:var(--s0)}
+.met:has(input:checked) .met-b i{background:var(--grad-a)}
+.opc{display:block;cursor:pointer}
+:is(h2,h3) + * > .opc:first-child{margin-top:12px}
+.opc + .opc{margin-top:8px}
+.opc input{position:absolute;opacity:0;width:1px;height:1px}
+.opc > span{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-md)}
+.opc b{display:block;font-weight:700;color:var(--text)}
+.opc span span{display:block;font-size:var(--fs-ui);line-height:1.5;color:var(--text-dim)}
+.opc:hover > span{border-color:var(--line-strong)}
+.opc input:checked + span{border-color:var(--ac);background:var(--ac-suave)}
+.opc input:focus-visible + span{outline:2px solid var(--grad-a);outline-offset:2px}
+.reglas td{white-space:normal}
+.reglas .cta{color:var(--text)}
+/* Detalle: entra por la derecha y deja ver la vista */
+body.app .modal-back{justify-content:flex-end;padding:12px;backdrop-filter:none}
+body.app .modal{border-top:1px solid var(--line);max-width:620px;height:100%;max-height:none;padding:24px 26px;border-radius:var(--r-lg);background:var(--panel)}
+body.app .modal-title{margin-top:0;font-size:var(--fs-h1)}
+body.app .modal-close{border-radius:var(--r-sm)}
+.modal label{display:block;margin:12px 0 5px;font-size:var(--fs-ui);font-weight:600;color:var(--text-dim)}
+/* Buscador: Ctrl K desde cualquier parte */
+body.app .pal{align-items:flex-start;justify-content:center;padding-top:12vh}
+body.app .pal .modal{display:flex;flex-direction:column;max-width:600px;height:auto;max-height:64vh;padding:0;overflow:hidden}
+body.app .pal input{flex:none;width:100%;padding:16px 52px 16px 20px;border:0;border-bottom:1px solid var(--line);border-radius:0;font-size:var(--fs-lead);background:none}
+.pal input:focus-visible{outline:none}
+body.app .pal .modal-close{top:10px;right:12px;border:0;background:none}
+#palL{margin:0;padding:8px;overflow:auto;list-style:none}
+#palL li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:var(--r-sm);font-size:var(--fs-body);font-weight:600;color:var(--text);cursor:pointer}
+#palL li small{margin-left:auto;font-size:var(--fs-label);font-weight:500;color:var(--text-faint)}
+#palL li[aria-selected=true]{background:var(--ac-suave)}
+#palL .ic{color:var(--text-faint)}
+#palN{margin:0;padding:18px 20px;font-size:var(--fs-ui);color:var(--text-dim)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes ap-entra{from{opacity:0;transform:translateY(6px)}}
+  @keyframes ap-lado{from{opacity:0;transform:translateX(24px)}}
+  .vista.nueva > *{animation:ap-entra .32s cubic-bezier(.2,.7,.2,1) backwards}
+  .vista.nueva > :nth-child(2){animation-delay:.04s}
+  .vista.nueva > :nth-child(n+3){animation-delay:.08s}
+  body.app .modal-back.open .modal{animation:ap-lado .24s cubic-bezier(.2,.7,.2,1)}
+  body.app .pal.open .modal{animation-name:ap-entra}
+  .men a,.ir,.met,.ap-util button,body.app .kpi,.barra i,.medidor i{transition:background-color .15s,color .15s,width .35s}
+}
+@media (max-width:1500px){
+  body.app .kpi{padding-inline:16px}
+  .barra{width:48px}
+  body.app table.vg :is(thead,tbody,tfoot) :is(th,td){padding-inline:7px}
+}
+@media (max-width:1180px){
+  .ap-pag{padding-inline:12px 20px}
+  .ap-util button > span{display:none}
+  body.app .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  body.app .kpi b{font-size:var(--fs-h1)}
+  body.app .grid > :is([class^=c-],[class*=" c-"]){grid-column:1/-1}
+}
+/* Celular: el menú pasa abajo; marca y herramientas quedan arriba */
+@media (max-width:860px){
+  body.app,body.app.plegado{display:flex;flex-direction:column;padding-bottom:68px}
+  .ap-riel{display:contents}
+  .ap-marca{padding:12px 16px 0}
+  .ap-busca,.ap-fin,.men > span{display:none}
+  .ap-barra{position:fixed;inset:auto 0 0;z-index:20;display:flex;flex-direction:row;gap:0;justify-content:space-around;padding:6px 6px 8px;border-top:1px solid var(--line);background:var(--panel)}
+  .ap-barra .men{display:contents}
+  .ap-barra :is(.men a,.ap-mas){position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:62px;min-height:0;padding:6px 4px;border:0;border-radius:var(--r-sm);background:none;font:600 var(--fs-label)/1.2 var(--sans);text-align:center;color:var(--text-dim);cursor:pointer;align-items:center}
+  .ap-barra .men a:not(.fijo){display:none}
+  .men a.fijo[aria-current],.ap-mas.act{background:var(--ac-suave);color:var(--text)}
+  .cuenta{position:absolute;top:0;right:10px;margin:0}
+  .aviso{bottom:84px;width:max-content}
+  .ap-pag{gap:14px;min-height:0;padding:12px 16px 14px}
+  .ap-cab{gap:12px}
+  .ap-util{width:100%}
+  .ap-util .solo-ancho{display:none}
+  .ap-util .lang-toggle{margin-left:auto}
+  .ap-fil{display:grid;grid-template-columns:1fr 1fr;align-self:stretch}
+  .ap-fil .g{flex-direction:column;align-items:stretch;gap:0;padding:8px 6px 4px 14px;border-bottom:1px solid var(--line)}
+  .ap-fila > .ap-fil{flex:1 1 100%}
+  /* Un campo por fila: para opciones de texto largo */
+  .ap-fil.una{grid-template-columns:1fr}
+  .ap-fil.una .g{border-right:0}
+  .ap-fil.una .g:last-child{border-bottom:0}
+  /* Con dos controles o más, el encabezado los pasa a su propia fila */
+  .cab > .fila:last-child:not(:has(> :only-child)){flex-basis:100%;margin-block:0 2px}
+  .cab .junto{flex:1 1 100%}
+  .cab .junto > :first-child{min-width:52px}
+  .cab .junto > select{flex:1}
+  .ap-fil .g:nth-child(odd):is(:last-child,:has(+ .btn:disabled)){grid-column:1/-1;border-bottom:0}
+  .ap-fil .g:nth-child(even){border-right:0}
+  .ap-fil .g:has(.seg){padding:10px 12px}
+  .ap-fil .seg{margin-top:6px}
+  .ap-fil .seg label{flex:1;padding-inline:4px;text-align:center}
+  .ap-fil .fin{padding:8px 12px}
+  body.app .ap-fil select{width:100%;padding-left:0}
+  body.app :is(select,textarea,input){font-size:var(--fs-lead)}
+  body.app .ap-fil :is(select,input){font-size:var(--fs-lead)}
+  body.app .kpis{grid-template-columns:1fr 1fr}
+  body.app .kpi{padding:12px 14px 14px}
+  body.app .kpi:last-child:nth-child(odd){grid-column:1/-1}
+  body.app .panel:not(.heroe){padding:16px}
+  .dos{grid-template-columns:1fr}
+  .dos > *{min-width:0}
+  body.app .modal-back{align-items:flex-end;padding:0}
+  body.app .modal{height:auto;max-height:88vh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:20px 18px 26px}
+  body.app .pal{align-items:flex-start;padding:12px}
+  body.app .pal .modal{border-radius:var(--r-lg)}
+  body.app .tw table.vg th{white-space:normal}
+  :where(.tw) tbody th{min-width:96px}
+  table.vg tbody th,table.vg thead th:first-child{position:sticky;left:0;z-index:1;background:var(--panel)}
+  .tw.alta thead th:first-child{z-index:3}
+  .reglas,.reglas tbody{display:block}
+  .reglas thead{display:none}
+  .reglas tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+  .reglas tr:last-child{border-bottom:0}
+  .reglas tbody :is(th,td){display:block;padding:2px 0;border:0}
+}
+@media (max-width:360px){.ap-fil,body.app .kpis{grid-template-columns:1fr}
+body.app .kpi{grid-column:auto!important}
+.ap-util{gap:5px}}
+.mas-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:16px}
+.mas-l a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--r-md);font-size:var(--fs-ui);font-weight:600;line-height:1.3;text-decoration:none;color:var(--text)}
+.mas-l a[aria-current]{border-color:var(--ac);background:var(--ac-suave)}
+@media print{body.app{display:block}.ap-riel,.ap-util,.ap-fil{display:none!important}}
+/* ===== JDC-APP v2 · FIN ===== */
+/* ===== Estilos propios de la aplicación ===== */
+/* Solo lo propio de la matriz. El marco, las cifras, las tarjetas, los filtros y las tablas salen de jdc-app.css */
+#ejemplo{width:230px}
+#proyecto{width:260px}
+body.app .ap-fil #proyecto{background:none;font-weight:600}
+.ap-fil #proyecto::placeholder{font-weight:500;color:var(--text-faint)}
+#resLista{gap:6px}
+.quieta{cursor:default}
+.quieta:hover{background:none}
+#resLista .ir{font-size:var(--fs-body)}
+#resLista .der{font-size:var(--fs-lead);font-weight:700;color:var(--text)}
+#resLista .barra{height:8px;margin-right:0}
+.barra i.gris{background:var(--s0)}
+#resLista .barra i{transition:width .25s}
+#pesos,#crits{display:grid;margin:8px 0 0;padding:0;list-style:none}
+body.app #pesos li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 8px;margin:0;padding:6px 0}
+#pesos .pn{font-size:var(--fs-ui);font-weight:600;color:var(--text)}
+#pesos b{font-size:var(--fs-ui);color:var(--text)}
+#pesos [data-w]{grid-column:1/-1}
+.ico{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--r-sm);background:none;color:var(--text-faint);cursor:pointer}
+.ico:hover{background:var(--panel-2);color:var(--text)}
+.ico[aria-pressed=true]{background:var(--ac-suave);color:var(--ac)}
+#opcs{flex:0 0 auto}
+/* Matriz: entre más alta la nota, más encendida la casilla */
+#tMat .cn{text-align:center}
+body.app #tMat thead .cn{white-space:normal;min-width:96px}
+#tMat thead b{display:block;margin-top:2px;font-weight:700;color:var(--text)}
+body.app #tMat tbody th{white-space:normal;min-width:190px}
+body.app #tMat input{width:60px;padding:6px 4px;border-color:transparent;font-weight:700;text-align:center;appearance:textfield;background:color-mix(in srgb,var(--ac) var(--n,0%),var(--panel-2))}
+#tMat input[data-n="2"]{--n:8%}
+#tMat input[data-n="3"]{--n:16%}
+#tMat input[data-n="4"]{--n:26%}
+#tMat input[data-n="5"]{--n:38%}
+body.app #tMat input:hover{border-color:var(--ac)}
+#tMat input::-webkit-inner-spin-button{appearance:none;margin:0}
+.pue{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:700;color:var(--text-dim)}
+.pue.uno{background:var(--ac);color:var(--on-ac)}
+.esc{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none}
+.cam{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cam > span,.pw > span{font-size:var(--fs-label);font-weight:600;color:var(--text-faint)}
+.cam input{width:100%}
+.ancha{flex:1}
+body.app #crits li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) minmax(0,4fr) auto;align-items:end;gap:8px 16px;margin:0;padding:14px 0;border-top:1px solid var(--line)}
+body.app #crits li:first-child{border-top:0;padding-top:4px}
+.pw{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
+.pw b{font-size:var(--fs-ui);color:var(--text)}
+body.app #crits .pw{gap:0 12px}
+.pw b{line-height:18px}
+body.app .pw input{grid-column:1/-1;height:40px}
+.acc{display:flex;gap:4px}
+#opcs .cab{flex-wrap:nowrap;align-items:flex-end;margin-bottom:12px}
+body.app .gr-n{font-size:var(--fs-body);font-weight:700}
+#tOpc .nt{white-space:nowrap}
+body.app #tOpc tbody th{white-space:normal}
+@media (max-width:860px){#ejemplo,#proyecto{width:100%}
+body.app .ap-fil #proyecto{padding-left:0}
+body.app #tMat tbody th{min-width:120px;max-width:140px}
+#tMat tbody th,#tMat thead th:first-child{padding-right:8px}
+body.app #crits li{grid-template-columns:minmax(0,1fr) auto}
+body.app #crits .cam{grid-column:1/-1}}
+</style>
+</head>
+<body class="app theme-dark" data-tipo="app">
+<script id="jdc-pref">
+/* JDC preferencias v1.3 · va justo después de <body>: aplica idioma y tema antes de pintar */
+(function(d){var q=new URLSearchParams(location.search),l=q.get('lang'),t=q.get('theme');
+function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+if(l==='es'||l==='en')s('jdc-lang',l);
+if(t==='dark'||t==='light')s('jdc-theme',t);else t=g('jdc-theme');
+d.body.classList.toggle('theme-dark',t!=='light')})(document);
+</script>
+<a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+<nav class="ap-riel" id="menu" aria-label="Vistas" data-es-aria="Vistas" data-en-aria="Views"><div class="ap-marca"><span class="ap-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="4.500" width="6" height="6" rx="1.500"/><rect x="4.500" y="13.500" width="6" height="6" rx="1.500"/><rect x="13.500" y="13.500" width="6" height="6" rx="1.500" fill="currentColor"/><circle cx="18.300" cy="5.700" r="2.300" fill="currentColor" stroke="none"/></g></svg></span><span><b data-es="Matriz" data-en="Matrix">Matriz</b><small data-es="Ponderación de opciones" data-en="Weighted decisions">Ponderación de opciones</small></span></div><button class="ap-busca" id="verPal" type="button" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span data-es="Buscar" data-en="Search">Buscar</span><kbd aria-hidden="true">Ctrl K</kbd></button><div class="ap-barra"><div class="men"><span data-es="Decidir" data-en="Decide">Decidir</span><a href="#vista-resultado" data-v="resultado" data-n-es="Resultado" data-n-en="Result" data-q-es="¿Cuál es la mejor opción y qué tan firme es?" data-q-en="Which option is best, and how firm is the result?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg><span data-es="Resultado" data-en="Result">Resultado</span></a><a href="#vista-matriz" data-v="matriz" data-n-es="Matriz" data-n-en="Matrix" data-q-es="¿Qué nota tiene cada opción en cada criterio?" data-q-en="How does each option score on each criterion?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1"/></svg><span data-es="Matriz" data-en="Matrix">Matriz</span></a></div><div class="men"><span data-es="Preparar" data-en="Set up">Preparar</span><a href="#vista-criterios" data-v="criterios" data-n-es="Criterios" data-n-en="Criteria" data-q-es="¿Qué importa en esta decisión y cuánto pesa?" data-q-en="What matters in this decision, and how much does it weigh?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5zM8 21h8"/></svg><span data-es="Criterios" data-en="Criteria">Criterios</span></a><a href="#vista-opciones" data-v="opciones" data-n-es="Opciones" data-n-en="Options" data-q-es="¿Entre qué se está eligiendo?" data-q-en="What are you choosing between?" class="fijo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2.200M4 12l1 1 2-2.200M4 18l1 1 2-2.200"/></svg><span data-es="Opciones" data-en="Options">Opciones</span></a></div></div><div class="ap-fin"><a data-int href="../index.html"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span data-es="Volver a la página" data-en="Back to the page">Volver a la página</span></a><a class="ap-jdc" data-int href="https://jdc-portafolio.vercel.app"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="13" r="7.500"/><circle cx="11" cy="13" r="2.600" fill="currentColor"/><circle cx="19" cy="5.500" r="1.400" fill="currentColor"/></svg><span data-es="Inicio del portafolio" data-en="Portfolio home">Inicio del portafolio</span></a><button type="button" id="plegar" aria-expanded="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4.500" width="16" height="15" rx="2.500"/><path d="M9.500 4.500v15M16 9.500 13.500 12l2.500 2.500"/></svg><span data-es="Plegar el menú" data-en="Collapse menu">Plegar el menú</span></button></div></nav>
+<main class="ap-pag" id="contenido">
+<header class="ap-cab"><div><div class="ap-tit"><h1 id="vTit" tabindex="-1"></h1><span class="origen estado sint">Datos de ejemplo</span></div><p id="vPreg"></p></div><div class="ap-util" role="group" aria-label="Herramientas" data-es-aria="Herramientas" data-en-aria="Tools"><button type="button" id="verReglas" aria-label="Cómo se calcula" data-es-aria="Cómo se calcula" data-en-aria="How it is calculated"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><span data-es="Cómo se calcula" data-en="How it is calculated">Cómo se calcula</span></button><button type="button" id="aImagen" aria-label="Descargar el resultado como imagen" data-es-aria="Descargar el resultado como imagen" data-en-aria="Download the result as an image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.600"/><path d="M4.500 17l5-4.500 3.500 3 3-2.500 3.500 3"/></svg></button><button type="button" id="aExcel" aria-label="Descargar la matriz en Excel" data-es-aria="Descargar la matriz en Excel" data-en-aria="Download the matrix in Excel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M4.500 20h15"/></svg></button><div class="lang-toggle" id="langToggle" role="group" aria-label="Idioma" data-es-aria="Idioma" data-en-aria="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div><button type="button" id="tema" class="ap-tema" aria-label="Cambiar entre claro y oscuro" data-es-aria="Cambiar entre claro y oscuro" data-en-aria="Switch between light and dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div></header>
+<div class="ap-fil una"><div class="g"><label for="ejemplo" data-es="Decisión" data-en="Decision">Decisión</label><select id="ejemplo"></select></div><div class="g"><label for="proyecto" data-es="Nombre" data-en="Name">Nombre</label><input type="text" id="proyecto" autocomplete="off" maxlength="80"></div></div><div class="vista" id="v-resultado" hidden><div class="lee" id="resTexto" aria-live="polite"></div><p class="vacio" id="resVacio" hidden data-es="Entra a Criterios y a Opciones para armar la decisión, o elige un ejemplo arriba." data-en="Go to Criteria and Options to set up the decision, or choose an example above.">Entra a Criterios y a Opciones para armar la decisión, o elige un ejemplo arriba.</p><div class="grid" id="resCuerpo"><article class="panel heroe c-8"><div class="kpis" id="kRes" role="group" aria-label="Cifra que muestra la lista" data-es-aria="Cifra que muestra la lista" data-en-aria="Figure shown in the list"></div><div class="cue"><h2 id="resTit"></h2><p class="sub" id="resSub"></p><ul class="filas" id="resLista"></ul></div></article>
+<article class="panel c-4"><h2 data-es="Mueve los pesos" data-en="Move the weights">Mueve los pesos</h2><p class="sub" data-es="Los demás se ajustan solos y siempre suman 100 %. El candado deja uno fijo." data-en="The others adjust and always add up to 100%. The lock keeps one fixed.">Los demás se ajustan solos y siempre suman 100 %. El candado deja uno fijo.</p><ul id="pesos"></ul></article>
+</div></div>
+<div class="vista" id="v-matriz" hidden><div class="lee"><b data-es="Entre más alta la nota, más encendida la casilla" data-en="The higher the score, the brighter the cell">Entre más alta la nota, más encendida la casilla</b><ul class="esc"><li data-es="1 · Muy débil" data-en="1 · Very weak">1 · Muy débil</li><li data-es="2 · Débil" data-en="2 · Weak">2 · Débil</li><li data-es="3 · Neutral" data-en="3 · Neutral">3 · Neutral</li><li data-es="4 · Fuerte" data-en="4 · Strong">4 · Fuerte</li><li data-es="5 · Muy fuerte" data-en="5 · Very strong">5 · Muy fuerte</li></ul></div><p class="vacio" id="matVacio" hidden data-es="Agrega opciones y criterios para poder calificarlos." data-en="Add options and criteria so you can score them.">Agrega opciones y criterios para poder calificarlos.</p><article class="panel" id="matCaja"><div class="cab"><h2 data-es="Matriz de calificación" data-en="Scoring matrix">Matriz de calificación</h2><div class="fila"><button class="btn" type="button" id="neutro" data-es="Poner todo en 3" data-en="Set everything to 3">Poner todo en 3</button></div></div><div class="tw" tabindex="0" role="group" aria-label="Matriz de calificación" data-es-aria="Matriz de calificación" data-en-aria="Scoring matrix"><table class="vg densa" id="tMat"></table></div></article></div>
+<div class="vista" id="v-criterios" hidden><div class="lee"><b data-es="Los pesos siempre suman 100 %" data-en="Weights always add up to 100%">Los pesos siempre suman 100 %</b><p data-es="Al mover uno, los demás cambian en proporción. Usa el candado para dejar uno fijo." data-en="When you move one, the others change in proportion. Use the lock to keep one fixed.">Al mover uno, los demás cambian en proporción. Usa el candado para dejar uno fijo.</p></div><article class="panel"><div class="cab"><h2 data-es="Criterios y pesos" data-en="Criteria and weights">Criterios y pesos</h2><div class="fila"><button class="btn primary" type="button" id="masCrit" data-es="Agregar criterio" data-en="Add criterion">Agregar criterio</button></div></div><ul id="crits"></ul><p class="vacio" id="critVacio" hidden data-es="Todavía no hay criterios." data-en="There are no criteria yet.">Todavía no hay criterios.</p></article></div>
+<div class="vista" id="v-opciones" hidden><div class="ap-fila"><button class="btn primary" type="button" id="masOpc" data-es="Agregar opción" data-en="Add option">Agregar opción</button><p class="ap-ayu" data-es="Cada opción nueva empieza con nota 3 en todo." data-en="Each new option starts with a score of 3 on everything.">Cada opción nueva empieza con nota 3 en todo.</p></div><p class="vacio" id="opcVacio" hidden data-es="Todavía no hay opciones." data-en="There are no options yet.">Todavía no hay opciones.</p><div class="grid" id="opcs"></div></div>
+<footer class="ap-pie"><span data-es="Tus datos se quedan en este navegador y se borran al recargar la página." data-en="Your data stays in this browser and is erased when you reload the page.">Tus datos se quedan en este navegador y se borran al recargar la página.</span><span id="vPer"></span></footer>
+</main>
+<div class="modal-back" id="mReglas"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="regTit"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><h2 class="modal-title" id="regTit" tabindex="-1" data-es="Cómo se calcula" data-en="How it is calculated">Cómo se calcula</h2><div class="tw" tabindex="0" role="group" aria-label="Reglas de cálculo" data-es-aria="Reglas de cálculo" data-en-aria="Calculation rules"><table class="vg densa reglas"><tbody><tr><th scope="row" data-es="Puntaje" data-en="Score">Puntaje</th><td data-es="La nota de cada criterio por su peso, y se suma. El máximo es 5." data-en="Each criterion’s score times its weight, added up. The maximum is 5.">La nota de cada criterio por su peso, y se suma. El máximo es 5.</td></tr><tr><th scope="row" data-es="Ventaja" data-en="Lead">Ventaja</th><td data-es="La diferencia con la segunda opción. Por debajo de 0,30 puntos, el resultado está reñido." data-en="The difference from the runner-up. Below 0.30 points, the result is close.">La diferencia con la segunda opción. Por debajo de 0,30 puntos, el resultado está reñido.</td></tr><tr><th scope="row" data-es="Firmeza" data-en="Firmness">Firmeza</th><td data-es="En 2.000 simulaciones, cada peso varía hasta 10 puntos y cada nota hasta medio punto. Es la parte de las veces que gana la misma opción." data-en="In 2,000 simulations, each weight moves by up to 10 points and each score by up to half a point. It is the share of times the same option wins.">En 2.000 simulaciones, cada peso varía hasta 10 puntos y cada nota hasta medio punto. Es la parte de las veces que gana la misma opción.</td></tr><tr><th scope="row" data-es="Robusto, sensible o frágil" data-en="Robust, sensitive or fragile">Robusto, sensible o frágil</th><td data-es="Robusto: gana 80 % de las veces o más y ningún peso la voltea con un cambio de 10 puntos. Frágil: gana menos de la mitad o basta un cambio de 5 puntos. Lo demás es sensible." data-en="Robust: it wins 80% of the time or more and no weight flips it with a 10-point change. Fragile: it wins less than half the time, or a 5-point change is enough. Everything else is sensitive.">Robusto: gana 80 % de las veces o más y ningún peso la voltea con un cambio de 10 puntos. Frágil: gana menos de la mitad o basta un cambio de 5 puntos. Lo demás es sensible.</td></tr><tr><th scope="row" data-es="Cambio que la voltea" data-en="Change that flips it">Cambio que la voltea</th><td data-es="Los puntos que tendría que moverse un solo peso para que gane otra opción. Los demás pesos se reajustan en proporción." data-en="How many points a single weight would have to move for another option to win. The other weights adjust in proportion.">Los puntos que tendría que moverse un solo peso para que gane otra opción. Los demás pesos se reajustan en proporción.</td></tr><tr><th scope="row" data-es="Límites" data-en="Limits">Límites</th><td data-es="Ordena lo que ya sabes, pero no reemplaza el criterio: si las notas salen de una sola persona, conviene que otra las revise." data-en="It organizes what you already know but does not replace judgment: if one person gives all the scores, have someone else review them.">Ordena lo que ya sabes, pero no reemplaza el criterio: si las notas salen de una sola persona, conviene que otra las revise.</td></tr></tbody></table></div></div></div>
+<div class="modal-back" id="mOpc"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="opcTit"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><h2 class="modal-title" id="opcTit" tabindex="-1"></h2><p class="sub" id="opcTxt"></p><div class="tw" tabindex="0" role="group" aria-label="Nota y aporte en cada criterio" data-es-aria="Nota y aporte en cada criterio" data-en-aria="Score and contribution by criterion"><table class="vg densa" id="tOpc"></table></div></div></div>
+<div class="aviso" id="aviso" role="status"><span id="avisoT"></span><button type="button" id="deshacer"></button></div>
+<div class="modal-back pal" id="mPal"><div class="modal" role="dialog" aria-modal="true" aria-label="Buscar" data-es-aria="Buscar" data-en-aria="Search"><input id="palQ" type="text" role="combobox" aria-expanded="false" aria-controls="palL" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label="Busca una vista, una acción o un dato" data-es-aria="Busca una vista, una acción o un dato" data-en-aria="Search for a view, an action or a figure"><button class="modal-close" type="button" aria-label="Cerrar" data-es-aria="Cerrar" data-en-aria="Close">✕</button><ul id="palL" role="listbox" aria-label="Resultados" data-es-aria="Resultados" data-en-aria="Results"></ul><p id="palN" role="status" hidden data-es="Nada coincide. Prueba con otra palabra." data-en="Nothing matches. Try another word.">Nada coincide. Prueba con otra palabra.</p></div></div>
+<script id="jdc-app">
+/* JDC aplicación v2 · idioma, tema, menú que se pliega, detalle lateral, buscador (Ctrl K) y vistas. Común a todas las aplicaciones */
+(function(){var D=document,H=D.documentElement,B=D.body,$=function(i){return D.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function l(){return H.lang.slice(0,2)==='en'?'en':'es'}
+function textos(){D.querySelectorAll('[data-es]').forEach(function(e){e.textContent=e.getAttribute('data-'+l())});
+D.querySelectorAll('[data-es-aria]').forEach(function(e){var t=e.getAttribute('data-'+l()+'-aria');e.setAttribute('aria-label',t);if(e.closest('.ap-util')&&!e.closest('.lang-toggle'))e.title=t});pistas()}
+function direccion(){try{var u=new URL(location.href),p=u.searchParams,c=false;[['lang',l()],['theme',B.classList.contains('theme-dark')?'dark':'light']].forEach(function(x){if(p.has(x[0])&&p.get(x[0])!==x[1]){p.set(x[0],x[1]);c=true}});if(c)history.replaceState(history.state,'',u)}catch(e){}}
+function cambio(){textos();direccion();D.dispatchEvent(new Event('jdc:cambio'))}
+function idioma(x){H.lang=x;D.querySelectorAll('#langToggle button').forEach(function(b){var on=b.dataset.lang===x;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});cambio()}
+var q=new URLSearchParams(location.search).get('lang'),g=store.get('jdc-lang');
+/* Enlaces al portafolio: llevan el idioma y el tema vigentes */
+['pointerdown','focusin','click'].forEach(function(t){D.addEventListener(t,function(ev){var a=ev.target.closest&&ev.target.closest('a[data-int]');if(!a)return;try{var u=new URL(a.href);u.searchParams.set('lang',l());u.searchParams.set('theme',B.classList.contains('theme-dark')?'dark':'light');a.href=u.href}catch(e){}},true)});
+$('langToggle').addEventListener('click',function(e){var b=e.target.closest('button[data-lang]');if(b){store.set('jdc-lang',b.dataset.lang);idioma(b.dataset.lang)}});
+$('tema').addEventListener('click',function(){store.set('jdc-theme',B.classList.toggle('theme-dark')?'dark':'light');cambio()});
+/* Menú: se pliega a íconos cuando la persona quiere y siempre en pantallas medianas. Plegado, cada ícono dice su nombre al pasar el cursor */
+var pl=$('plegar');
+function pistas(){var si=B.classList.contains('plegado');D.querySelectorAll('.men a,.ap-fin :is(a,button),.ap-busca').forEach(function(a){var x=a.querySelector('span[data-es]');if(si&&x)a.title=x.textContent;else a.removeAttribute('title')})}
+function plegar(){var m=innerWidth>860&&innerWidth<1181,si=m||innerWidth>860&&store.get('jdc-menu')==='plegado';B.classList.toggle('plegado',si);if(pl){pl.hidden=m;pl.setAttribute('aria-expanded',!si)}pistas()}
+if(pl)pl.addEventListener('click',function(){store.set('jdc-menu',B.classList.contains('plegado')?'abierto':'plegado');plegar();dispatchEvent(new Event('resize'))});
+plegar();addEventListener('resize',plegar);
+/* Ventanas: una a la vez, con el resto de la página quieto */
+var antes=null,FUERA=[].slice.call(D.querySelectorAll('.ap-riel,.ap-pag,.skip-link'));
+function abrir(id,foco){antes=D.activeElement;$(id).classList.add('open');B.classList.add('modal-open');FUERA.forEach(function(e){e.inert=true});var f=foco?$(foco):$(id).querySelector('.modal-close');if(f)f.focus()}
+function cerrar(sin){var m=D.querySelector('.modal-back.open');if(!m)return;m.classList.remove('open');B.classList.remove('modal-open');FUERA.forEach(function(e){e.inert=false});if(antes&&!sin)antes.focus();antes=null}
+D.addEventListener('click',function(e){if(e.target.closest('.modal-close')||e.target.classList.contains('modal-back'))cerrar()});
+D.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+D.addEventListener('click',function(e){var b=e.target.closest('[data-clic]');if(b){e.preventDefault();cerrar(true);$(b.getAttribute('data-clic')).click()}});
+/* Buscador: vistas, acciones y lo que cada aplicación agregue con App.buscar = function(texto){return [{n:nombre,d:tipo,ic:ícono,ir:función}]} */
+var pq=$('palQ'),pul=$('palL'),PR=[],pi=0;
+function norma(x){return x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function hallar(){var q=norma(pq.value),en=l()==='en',R=[].map.call(D.querySelectorAll('#menu a[data-v],#menu a[role=button]'),function(a){var p=a.getAttribute('data-q-'+l())||'';return{n:a.querySelector('span').textContent,d:en?'View':'Vista',x:p,ic:a.querySelector('svg').outerHTML,ir:function(){a.click()}}})
+.concat([].map.call(D.querySelectorAll('.ap-util button[id]'),function(b){return{n:b.getAttribute('aria-label'),d:en?'Action':'Acción',x:'',ic:b.querySelector('svg').outerHTML,ir:function(){b.click()}}})).filter(function(o){return !q||norma(o.n+' '+o.x).indexOf(q)>=0});
+if(q&&window.App.buscar)R=R.slice(0,4).concat(window.App.buscar(pq.value.trim(),q)||[]);PR=R.slice(0,12);pi=0;listar()}
+function listar(){pul.innerHTML='';PR.forEach(function(o,i){var e=D.createElement('li'),s=D.createElement('span'),d=D.createElement('small');e.id='pal-'+i;e.setAttribute('role','option');e.setAttribute('aria-selected',i===pi);e.innerHTML=o.ic||'';s.textContent=o.n;d.textContent=o.d;e.append(s,d);pul.appendChild(e)});pul.hidden=!PR.length;$('palN').hidden=!!PR.length;pq.setAttribute('aria-expanded',!!PR.length);if(PR.length){pq.setAttribute('aria-activedescendant','pal-'+pi);pul.children[pi].scrollIntoView({block:'nearest'})}else pq.removeAttribute('aria-activedescendant')}
+function elegir(i){var o=PR[i];if(!o)return;cerrar();o.ir()}
+if(pq){pq.addEventListener('input',hallar);pq.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();if(PR.length){pi=(pi+(k==='ArrowDown'?1:PR.length-1))%PR.length;listar()}}else if(k==='Enter'){e.preventDefault();elegir(pi)}});
+pul.addEventListener('click',function(e){var x=e.target.closest('li');if(x)elegir([].indexOf.call(pul.children,x))});
+var palabrir=function(){if(D.querySelector('.modal-back.open'))return;pq.value='';abrir('mPal','palQ');hallar()};$('verPal').addEventListener('click',palabrir);
+D.addEventListener('keydown',function(e){var c=D.activeElement,w=c&&/^(INPUT|TEXTAREA|SELECT)$/.test(c.tagName);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palabrir()}else if(e.key==='/'&&!w&&!e.ctrlKey&&!e.altKey){e.preventDefault();palabrir()}})}
+var mas=$('apMas');if(mas)mas.addEventListener('click',function(){abrir('mMas')});
+var osc=false;addEventListener('beforeprint',function(){osc=B.classList.contains('theme-dark');B.classList.remove('theme-dark');D.dispatchEvent(new Event('jdc:cambio'))});
+addEventListener('afterprint',function(){if(osc){B.classList.add('theme-dark');D.dispatchEvent(new Event('jdc:cambio'))}});
+/* Entrada suave de la vista; se quita al terminar para que un cambio de filtro no la repita */
+function entrar(v){var e=$('v-'+v);if(!e)return;e.classList.add('nueva');setTimeout(function(){e.classList.remove('nueva')},520)}
+/* Tablas que no caben en pantallas anchas: primero se juntan las columnas después se quitan las barritas y baja la letra a 12, y al final se desliza con el nombre fijo, como en el celular */
+function caber(c){var m=c.querySelector('table'),no=function(){return c.scrollWidth>c.clientWidth+1};if(!m)return;m.classList.remove('junta','sin-b');c.classList.remove('desl');if(innerWidth<861||!c.clientWidth)return;if(no())m.classList.add('junta');if(no())m.classList.add('sin-b');if(no())c.classList.add('desl')}
+function tablas(){D.querySelectorAll('.vista:not([hidden]) .tw').forEach(caber)}
+if(window.MutationObserver){var mo=new MutationObserver(function(L){var v=[];L.forEach(function(x){var c=x.target.closest('.tw');if(c&&v.indexOf(c)<0){v.push(c);caber(c)}})});D.querySelectorAll('.vista .tw table').forEach(function(m){mo.observe(m,{childList:true})})}
+addEventListener('resize',tablas);
+/* Vistas: una a la vez, con su título y su pregunta; la dirección la recuerda. Uso: App.vistas(pintar), al final del guion de la aplicación */
+function vistas(pintar){var M=[].slice.call(D.querySelectorAll('#menu a[data-v]')),v=M[0].dataset.v,q=function(x){return M.filter(function(a){return a.dataset.v===x})[0]},an='',tm;
+function nombres(){var a=q(v);$('vTit').textContent=a.getAttribute('data-n-'+l());$('vPreg').textContent=a.getAttribute('data-q-'+l())}
+function dibujar(){pintar(v);if([].some.call(D.querySelectorAll('#v-'+v+' .gr-w'),function(c){var b=c.querySelector('svg').viewBox.baseVal;return c.clientWidth&&b&&(Math.abs(b.height-c.clientHeight)>1||Math.abs(b.width-c.clientWidth)>1)}))pintar(v)}
+function poner(x,foco){if(!q(x))return;v=x;D.querySelectorAll('.vista').forEach(function(e){e.hidden=e.id!=='v-'+v});entrar(v);D.querySelectorAll('#menu a[data-v],#mMas a[data-v]').forEach(function(a){if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+if(mas)mas.classList.toggle('act',!D.querySelector('#menu a.fijo[aria-current]'));nombres();dibujar();tablas();if(foco){try{history.replaceState(history.state,'','#vista-'+v)}catch(e){}scrollTo(0,0);$('vTit').focus({preventScroll:true})}}
+D.addEventListener('click',function(e){var a=e.target.closest('a[data-v]');if(a){e.preventDefault();cerrar(true);poner(a.dataset.v,true)}});
+function dir(){var h=/^#vista-(\w+)$/.exec(location.hash);return h&&q(h[1])?h[1]:''}
+addEventListener('hashchange',function(){var x=dir();if(x&&x!==v)poner(x,true)});
+addEventListener('resize',function(){var z=innerWidth+'x'+innerHeight;if(z===an||innerWidth<861&&z.split('x')[0]===an.split('x')[0])return;an=z;clearTimeout(tm);tm=setTimeout(dibujar,120)});
+D.addEventListener('jdc:cambio',function(){nombres();dibujar()});an=innerWidth+'x'+innerHeight;poner(dir()||v);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){dibujar();tablas()});
+return{ir:function(x){poner(x,true)},cual:function(){return v}}}
+/* Ancho real de un rótulo de gráfico (12 px, seminegra), para que ninguno pise a otro */
+var lz;function mide(x){lz=lz||D.createElement('canvas').getContext('2d');lz.font='700 12px '+getComputedStyle(B).fontFamily;return lz.measureText(x).width}
+window.App={mide:mide,abrir:abrir,cerrar:cerrar,idioma:l,vistas:vistas,entrar:entrar,norma:norma};
+idioma(q==='es'||q==='en'?q:g==='es'||g==='en'?g:/^en\b/i.test(navigator.language||'')?'en':'es')})();
+</script>
+<script id="matriz">
+const L = (es, en) => ({es, en});
+const PRESETS = {
+  blank: {
+    label: L("En blanco", "Blank"),
+    criteria: [],
+    ideas: []
+  },
+  negocio: {
+    label: L("Idea de negocio", "Business idea"),
+    criteria: [
+      {name:L("Ajuste a tiempo disponible","Fit with available time"), just:L("Ejecutable con el tiempo real que el equipo puede dedicar.","Doable with the time the team can realistically commit."), weight:20},
+      {name:L("Defensibilidad / dominio propio","Defensibility / own expertise"), just:L("Usa una ventaja real del equipo, no una idea genérica fácil de copiar.","Builds on a real team advantage, not a generic idea that is easy to copy."), weight:20},
+      {name:L("Tiempo a primer ingreso","Time to first revenue"), just:L("Con runway limitado, el flujo de caja temprano reduce el riesgo.","With limited runway, early cash flow lowers the risk."), weight:15},
+      {name:L("Viabilidad sin desarrollador","Feasible without a developer"), just:L("Construible con no-code + APIs de IA o desarrollo mínimo subcontratado.","Buildable with no-code + AI APIs or minimal outsourced development."), weight:15},
+      {name:L("Costo de validación dentro de presupuesto","Validation cost within budget"), just:L("El MVP o piloto debe caber holgadamente en el presupuesto disponible.","The MVP or pilot must fit comfortably within the available budget."), weight:10},
+      {name:L("Tamaño de mercado","Market size"), just:L("Suficiente demanda real para justificar el esfuerzo.","Enough real demand to justify the effort."), weight:10},
+      {name:L("Escalabilidad post-validación","Scalability after validation"), just:L("Puede volverse repetible sin vender solo horas-hombre.","Can become repeatable without selling only billable hours."), weight:10},
+    ],
+    ideas: [
+      {name:L("Herramienta forecasting/pricing retail multi-SKU","Multi-SKU retail forecasting/pricing tool"),
+       description:L("PYMEs de retail no tienen equipo de analítica para estimar compras y precios por SKU.","Retail SMBs have no analytics team to estimate purchases and prices per SKU."),
+       notes:L("App que automatiza estimados de compra y pricing usando datos de ventas históricas.","App that automates purchase estimates and pricing using historical sales data."),
+       scores:[4,4,3,3,3,3,4]},
+      {name:L("SaaS gestión de conformidad/importaciones","Compliance/import management SaaS"),
+       description:L("Empresas importadoras gestionan manualmente certificados de conformidad por país.","Importers manage conformity certificates by country manually."),
+       notes:L("Plataforma que centraliza y automatiza el seguimiento de requisitos normativos por producto.","Platform that centralizes and automates tracking of regulatory requirements per product."),
+       scores:[3,5,2,2,3,2,4]},
+      {name:L("Agente IA de reportes ejecutivos (SAP/Excel/PBI)","AI agent for executive reports (SAP/Excel/PBI)"),
+       description:L("Consolidar reportes de ventas y márgenes manualmente toma días cada mes.","Consolidating sales and margin reports by hand takes days every month."),
+       notes:L("Conecta SAP/Excel/Power BI y genera el resumen ejecutivo automáticamente con IA.","Connects SAP/Excel/Power BI and generates the executive summary automatically with AI."),
+       scores:[5,3,4,5,4,3,3]},
+      {name:L("Consultoría/agencia de IA aplicada a retail","Applied AI consultancy/agency for retail"),
+       description:L("Empresas de retail quieren adoptar IA pero no saben por dónde empezar ni tienen equipo técnico.","Retail companies want to adopt AI but don't know where to start and have no technical team."),
+       notes:L("Servicio que implementa automatizaciones puntuales (reporting, forecasting) para clientes de retail.","Service that implements targeted automations (reporting, forecasting) for retail clients."),
+       scores:[5,4,5,5,5,4,2]},
+    ]
+  },
+  proveedor: {
+    label: L("Selección de proveedor", "Supplier selection"),
+    criteria: [
+      {name:L("Precio / costo total","Price / total cost"), just:L("Costo directo más costos ocultos (envío, mínimos de compra, etc.).","Direct cost plus hidden costs (shipping, minimum order quantities, etc.)."), weight:25},
+      {name:L("Calidad del producto o servicio","Product or service quality"), just:L("Consistencia y nivel de defectos o reclamos.","Consistency and level of defects or complaints."), weight:20},
+      {name:L("Tiempos de entrega","Delivery times"), just:L("Cumplimiento de plazos y capacidad de respuesta ante urgencias.","On-time delivery and responsiveness to urgent requests."), weight:15},
+      {name:L("Confiabilidad / reputación","Reliability / reputation"), just:L("Historial con otros clientes, años en el mercado, referencias.","Track record with other clients, years in the market, references."), weight:15},
+      {name:L("Condiciones de pago","Payment terms"), just:L("Plazos de crédito, flexibilidad, moneda de pago.","Credit terms, flexibility, payment currency."), weight:10},
+      {name:L("Soporte postventa","After-sales support"), just:L("Atención a garantías, devoluciones y reclamos.","Handling of warranties, returns and complaints."), weight:10},
+      {name:L("Alineación con sostenibilidad","Sustainability alignment"), just:L("Prácticas ambientales o sociales si son relevantes para la empresa.","Environmental or social practices, if relevant to the company."), weight:5},
+    ],
+    ideas: [
+      {name:L("Proveedor A","Supplier A"), description:L("Ej: proveedor local, precio medio, entrega rápida.","e.g. local supplier, mid-range price, fast delivery."), notes:L("",""), scores:[3,3,4,3,3,3,3]},
+      {name:L("Proveedor B","Supplier B"), description:L("Ej: proveedor internacional, precio bajo, entrega más lenta.","e.g. international supplier, low price, slower delivery."), notes:L("",""), scores:[4,3,2,3,3,2,2]},
+      {name:L("Proveedor C","Supplier C"), description:L("Ej: proveedor premium, precio alto, alta calidad y soporte.","e.g. premium supplier, high price, top quality and support."), notes:L("",""), scores:[2,5,4,4,3,4,3]},
+    ]
+  },
+  contratacion: {
+    label: L("Contratación de personal", "Hiring"),
+    criteria: [
+      {name:L("Experiencia relevante","Relevant experience"), just:L("Trayectoria directamente aplicable al rol.","Track record directly applicable to the role."), weight:25},
+      {name:L("Habilidades técnicas","Technical skills"), just:L("Dominio de las herramientas o competencias específicas requeridas.","Command of the specific tools or skills required."), weight:20},
+      {name:L("Fit cultural","Culture fit"), just:L("Compatibilidad con la forma de trabajo y valores del equipo.","Compatibility with the team's way of working and values."), weight:15},
+      {name:L("Comunicación","Communication"), just:L("Claridad al explicar ideas y trabajar con otros.","Clarity when explaining ideas and working with others."), weight:10},
+      {name:L("Expectativa salarial / disponibilidad","Salary expectations / availability"), just:L("Ajuste con el presupuesto y tiempos de incorporación.","Fit with the budget and start date."), weight:15},
+      {name:L("Potencial de crecimiento","Growth potential"), just:L("Capacidad de asumir más responsabilidad con el tiempo.","Ability to take on more responsibility over time."), weight:10},
+      {name:L("Referencias","References"), just:L("Validación de desempeño previo por terceros.","Third-party validation of past performance."), weight:5},
+    ],
+    ideas: [
+      {name:L("Candidato 1","Candidate 1"), description:L("Ej: más experiencia, expectativa salarial alta.","e.g. more experience, high salary expectations."), notes:L("",""), scores:[4,4,3,4,2,3,4]},
+      {name:L("Candidato 2","Candidate 2"), description:L("Ej: menos experiencia, gran potencial, salario ajustado.","e.g. less experience, high potential, tight salary."), notes:L("",""), scores:[2,3,4,4,5,5,3]},
+      {name:L("Candidato 3","Candidate 3"), description:L("Ej: perfil equilibrado, buenas referencias.","e.g. balanced profile, good references."), notes:L("",""), scores:[3,3,4,3,3,3,5]},
+    ]
+  },
+  software: {
+    label: L("Software / herramienta", "Software / tool"),
+    criteria: [
+      {name:L("Funcionalidades cubiertas","Features covered"), just:L("Qué tan bien resuelve el caso de uso principal.","How well it solves the main use case."), weight:25},
+      {name:L("Facilidad de uso","Ease of use"), just:L("Curva de aprendizaje para el equipo.","Learning curve for the team."), weight:15},
+      {name:L("Costo / licenciamiento","Cost / licensing"), just:L("Precio total considerando usuarios y crecimiento.","Total price considering users and growth."), weight:20},
+      {name:L("Escalabilidad","Scalability"), just:L("Sirve tanto ahora como en 1-2 años de crecimiento.","Works now and after 1-2 years of growth."), weight:10},
+      {name:L("Integración con herramientas actuales","Integration with current tools"), just:L("Compatibilidad con lo que ya usan (Excel, SAP, etc.).","Compatibility with what you already use (Excel, SAP, etc.)."), weight:15},
+      {name:L("Soporte y documentación","Support and documentation"), just:L("Disponibilidad de ayuda cuando algo falla.","Help available when something breaks."), weight:10},
+      {name:L("Seguridad / cumplimiento","Security / compliance"), just:L("Manejo adecuado de datos sensibles.","Proper handling of sensitive data."), weight:5},
+    ],
+    ideas: [
+      {name:L("Herramienta A","Tool A"), description:L("Ej: opción líder del mercado, más costosa.","e.g. market leader, more expensive."), notes:L("",""), scores:[5,4,2,4,4,4,4]},
+      {name:L("Herramienta B","Tool B"), description:L("Ej: opción económica, funcionalidad básica.","e.g. budget option, basic features."), notes:L("",""), scores:[3,4,5,2,3,2,3]},
+      {name:L("Herramienta C","Tool C"), description:L("Ej: opción intermedia, buena integración.","e.g. mid-range option, good integration."), notes:L("",""), scores:[4,3,3,3,5,3,3]},
+    ]
+  },
+  proyectos: {
+    label: L("Priorización de proyectos", "Project prioritization"),
+    criteria: [
+      {name:L("Impacto esperado","Expected impact"), just:L("Beneficio que genera si se ejecuta bien.","Benefit it delivers if executed well."), weight:25},
+      {name:L("Facilidad de implementación","Ease of implementation"), just:L("Menor esfuerzo, tiempo y complejidad requeridos (5 = más fácil).","Less effort, time and complexity required (5 = easiest)."), weight:20},
+      {name:L("Urgencia","Urgency"), just:L("Costo de posponerlo o dejarlo para después.","Cost of postponing it."), weight:15},
+      {name:L("Alineación estratégica","Strategic alignment"), just:L("Qué tan conectado está con los objetivos actuales.","How closely it ties to current goals."), weight:20},
+      {name:L("Riesgo","Risk"), just:L("Probabilidad de que algo salga mal (5 = menor riesgo).","Likelihood that something goes wrong (5 = lowest risk)."), weight:10},
+      {name:L("Recursos disponibles","Available resources"), just:L("Qué tan cubierto está en presupuesto y personas.","How well it is covered in budget and people."), weight:10},
+    ],
+    ideas: [
+      {name:L("Proyecto 1","Project 1"), description:L("Ej: alto impacto, requiere más recursos.","e.g. high impact, needs more resources."), notes:L("",""), scores:[5,2,3,4,3,2]},
+      {name:L("Proyecto 2","Project 2"), description:L("Ej: impacto moderado, rápido de ejecutar.","e.g. moderate impact, quick to execute."), notes:L("",""), scores:[3,5,4,3,4,4]},
+      {name:L("Proyecto 3","Project 3"), description:L("Ej: impacto incierto, muy alineado a la estrategia.","e.g. uncertain impact, closely aligned with strategy."), notes:L("",""), scores:[3,3,2,5,3,3]},
+    ]
+  },
+  vivienda: {
+    label: L("Vivienda / inmueble", "Housing / property"),
+    criteria: [
+      {name:L("Precio","Price"), just:L("Ajuste con el presupuesto disponible.","Fit with the available budget."), weight:20},
+      {name:L("Ubicación","Location"), just:L("Cercanía a trabajo, familia o zonas de interés.","Proximity to work, family or areas of interest."), weight:20},
+      {name:L("Tamaño / distribución","Size / layout"), just:L("Espacio y funcionalidad para las necesidades actuales.","Space and functionality for current needs."), weight:15},
+      {name:L("Estado / necesidad de remodelación","Condition / renovation needs"), just:L("Costo adicional para dejarlo habitable (5 = listo para habitar).","Extra cost to make it livable (5 = move-in ready)."), weight:15},
+      {name:L("Cercanía a servicios","Proximity to services"), just:L("Transporte, comercio, salud, educación cerca.","Transport, shops, healthcare and schools nearby."), weight:10},
+      {name:L("Seguridad de la zona","Neighborhood safety"), just:L("Percepción y datos de seguridad del sector.","Perceived safety and safety data for the area."), weight:10},
+      {name:L("Potencial de valorización","Appreciation potential"), just:L("Probabilidad de que el inmueble gane valor con el tiempo.","Likelihood that the property gains value over time."), weight:10},
+    ],
+    ideas: [
+      {name:L("Propiedad 1","Property 1"), description:L("Ej: buena ubicación, precio alto.","e.g. great location, high price."), notes:L("",""), scores:[2,5,3,4,4,4,4]},
+      {name:L("Propiedad 2","Property 2"), description:L("Ej: precio bajo, necesita remodelación.","e.g. low price, needs renovation."), notes:L("",""), scores:[5,3,4,2,3,3,3]},
+      {name:L("Propiedad 3","Property 3"), description:L("Ej: opción balanceada en las afueras.","e.g. balanced option on the outskirts."), notes:L("",""), scores:[3,3,4,4,2,4,3]},
+    ]
+  },
+};
+/* ROBUSTEZ-CALCULO INICIO (función pura: se prueba aparte contra otra implementación) */
+const ROB = { paso:10, corridas:2000, ruidoPeso:10, ruidoNota:0.5, semilla:20261224 };
+/* pesos: [%], suma 100. notas: notas[opción][criterio]. Devuelve null si no hay qué comparar. */
+function calcularRobustez(pesos, notas, cfg){
+  const n = notas.length, m = pesos.length, E = 1e-9;
+  if(n < 2 || m < 1) return null;
+  const total = (w, s) => { let x = 0; for(let j = 0; j < m; j++) x += w[j] * s[j]; return x / 100; };
+  const hoy = notas.map(s => total(pesos, s));
+  let L = 0; for(let i = 1; i < n; i++) if(hoy[i] > hoy[L] + E) L = i;
+  let segundo = -1; for(let i = 0; i < n; i++) if(i !== L && (segundo < 0 || hoy[i] > hoy[segundo] + E)) segundo = i;
+  /* Al mover un peso, los demás se reparten el resto en la misma proporción que tienen hoy */
+  const criterios = pesos.map((wk, k) => {
+    const otros = 100 - wk;
+    const resto = notas.map(s => {
+      if(m === 1) return s[k];
+      let x = 0;
+      for(let j = 0; j < m; j++) if(j !== k) x += s[j] * (otros > E ? pesos[j] / otros : 1 / (m - 1));
+      return x;
+    });
+    const ventaja = (i, x) => (x/100) * (notas[L][k] - notas[i][k]) + (1 - x/100) * (resto[L] - resto[i]);
+    const minima = x => { let v = Infinity; for(let i = 0; i < n; i++) if(i !== L) v = Math.min(v, ventaja(i, x)); return v; };
+    let sube = null, baja = null;            // {peso, opcion}: desde dónde deja de ser la primera
+    if(m > 1) for(let i = 0; i < n; i++){
+      if(i === L) continue;
+      const b = resto[L] - resto[i], a = notas[L][k] - notas[i][k], pend = a - b;
+      if(Math.abs(pend) < E) continue;
+      const x = 100 * b / (b - a);
+      if(pend < 0 && x < 100 - 1e-7 && x > wk - 1e-7){
+        if(!sube || x < sube.peso - E || (Math.abs(x - sube.peso) <= E && pend < sube.pend)) sube = { peso:Math.max(x, wk), opcion:i, pend };
+      } else if(pend > 0 && x > 1e-7 && x < wk + 1e-7){
+        if(!baja || x > baja.peso + E || (Math.abs(x - baja.peso) <= E && pend > baja.pend)) baja = { peso:Math.min(x, wk), opcion:i, pend };
+      }
+    }
+    const menos = Math.max(0, wk - cfg.paso), mas = Math.min(100, wk + cfg.paso);
+    return { k, peso:wk, menos, mas, vMenos: m > 1 ? minima(menos) : minima(wk), vMas: m > 1 ? minima(mas) : minima(wk), sube, baja,
+             distancia: Math.min(sube ? sube.peso - wk : Infinity, baja ? wk - baja.peso : Infinity) };
+  });
+  /* Simulación: semilla fija, para que los mismos datos den siempre el mismo resultado */
+  let est = cfg.semilla >>> 0;
+  const azar = () => { est = (est + 0x6D2B79F5) >>> 0; let x = est; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  const puestos = notas.map(() => new Array(n).fill(0));
+  for(let q = 0; q < cfg.corridas; q++){
+    let suma = 0;
+    const w = pesos.map(x => { const y = x > 0 ? Math.max(0, x + (2 * azar() - 1) * cfg.ruidoPeso) : 0; suma += y; return y; });
+    if(suma <= E){ q--; continue; }
+    const tot = notas.map(s => { let x = 0; for(let j = 0; j < m; j++) x += w[j] * Math.min(5, Math.max(1, s[j] + (2 * azar() - 1) * cfg.ruidoNota)); return { x: x / suma, d: azar() }; });
+    tot.map((o, i) => i).sort((a, b) => tot[b].x - tot[a].x || tot[a].d - tot[b].d).forEach((i, pos) => { puestos[i][pos]++; });
+  }
+  const primeras = puestos.map(f => f[0] / cfg.corridas);
+  const cerca = Math.min(...criterios.filter(x => x.peso > 0).map(x => x.distancia));   // un peso en 0 está descartado a propósito
+  const nivel = (primeras[L] < 0.5 || cerca <= cfg.paso / 2 + E) ? "fragil" : (primeras[L] >= 0.8 && cerca > cfg.paso + E) ? "robusto" : "sensible";
+  return { lider:L, segundo, ventaja:hoy[L] - hoy[segundo], hoy, criterios, puestos: puestos.map(f => f.map(x => x / cfg.corridas)), primeras, cerca, nivel };
+}
+/* ROBUSTEZ-CALCULO FIN */
+/* Libro de Excel escrito en el navegador, sin librerías ni servidor: hojas en XML dentro de un ZIP sin compresión */
+var Excel = (function () {
+  var TC = []; for (var i = 0; i < 256; i++) { var c = i; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; TC[i] = c >>> 0; }
+  function crc(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = TC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function esc(s) { return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function col(i) { return String.fromCharCode(65 + i); }
+  /* Estilos: 0 normal, 1 título, 2 encabezado, 3 número, 4 porcentaje, 5 mes, 6 número en negrita, 7 texto en negrita, 8 porcentaje editable, 9 nota */
+  var ESTILOS = '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="mmm\\ yyyy"/><numFmt numFmtId="165" formatCode="0.0%"/></numFmts>' +
+    '<fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FF5B6270"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF22345C"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFF6DD"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="10">' +
+    [[0, 0, 0], [0, 1, 0], [0, 2, 2], [3, 0, 0], [165, 0, 0], [164, 0, 0], [3, 3, 0], [0, 3, 0], [165, 0, 3], [0, 4, 0]].map(function (x) { return '<xf numFmtId="' + x[0] + '" fontId="' + x[1] + '" fillId="' + x[2] + '" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>'; }).join('') + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  /* Celda: texto, número o {v, s, f}: valor, estilo y fórmula */
+  function hoja(h) {
+    return '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' + (h.fijas ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="' + h.fijas + '" topLeftCell="A' + (h.fijas + 1) + '" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '') +
+      '<cols>' + h.anchos.map(function (a, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + a + '" customWidth="1"/>'; }).join('') + '</cols><sheetData>' + h.filas.map(function (f, r) {
+        return '<row r="' + (r + 1) + '">' + f.map(function (c, i) {
+          if (c === null || c === undefined || c === '') return ''; if (typeof c !== 'object') c = { v: c };
+          var a = '<c r="' + col(i) + (r + 1) + '" s="' + (c.s || 0) + '"';
+          return typeof c.v === 'number' ? a + '>' + (c.f ? '<f>' + esc(c.f) + '</f>' : '') + '<v>' + c.v + '</v></c>' : a + ' t="inlineStr"><is><t xml:space="preserve">' + esc(c.v) + '</t></is></c>';
+        }).join('') + '</row>'; }).join('') + '</sheetData></worksheet>';
+  }
+  function zip(arch) {
+    var T = new TextEncoder(), p = [], dir = [], pos = 0, n = 0;
+    function cab(firma, a, extra) { var v = new DataView(new ArrayBuffer(firma === 0x04034b50 ? 30 : 46)), o = 4; v.setUint32(0, firma, true); if (firma === 0x02014b50) { v.setUint16(4, 20, true); o = 6; }
+      v.setUint16(o, 20, true); v.setUint16(o + 2, 0x0800, true); v.setUint16(o + 4, 0, true); v.setUint16(o + 6, 0, true); v.setUint16(o + 8, 0x21, true); v.setUint32(o + 10, a.c, true); v.setUint32(o + 14, a.d.length, true); v.setUint32(o + 18, a.d.length, true); v.setUint16(o + 22, a.n.length, true); if (extra !== undefined) v.setUint32(42, extra, true); return new Uint8Array(v.buffer); }
+    Object.keys(arch).forEach(function (k) { var d = T.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + arch[k]), a = { n: T.encode(k), d: d, c: crc(d) }, h = cab(0x04034b50, a); p.push(h, a.n, d); dir.push(cab(0x02014b50, a, pos), a.n); pos += h.length + a.n.length + d.length; n++; });
+    var td = dir.reduce(function (s, x) { return s + x.length; }, 0), f = new DataView(new ArrayBuffer(22)); f.setUint32(0, 0x06054b50, true); f.setUint16(8, n, true); f.setUint16(10, n, true); f.setUint32(12, td, true); f.setUint32(16, pos, true);
+    var t = p.concat(dir, [new Uint8Array(f.buffer)]), o = new Uint8Array(pos + td + 22), q = 0; t.forEach(function (x) { o.set(x, q); q += x.length; }); return o;
+  }
+  function libro(hojas) {
+    var X = 'http://schemas.openxmlformats.org/', a = {};
+    a['[Content_Types].xml'] = '<Types xmlns="' + X + 'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' + hojas.map(function (h, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') + '</Types>';
+    a['_rels/.rels'] = '<Relationships xmlns="' + X + 'package/2006/relationships"><Relationship Id="rId1" Type="' + X + 'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    a['xl/workbook.xml'] = '<workbook xmlns="' + X + 'spreadsheetml/2006/main" xmlns:r="' + X + 'officeDocument/2006/relationships"><sheets>' + hojas.map(function (h, i) { return '<sheet name="' + esc(h.nombre) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>';
+    a['xl/_rels/workbook.xml.rels'] = '<Relationships xmlns="' + X + 'package/2006/relationships">' + hojas.map(function (h, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + X + 'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') + '<Relationship Id="rId' + (hojas.length + 1) + '" Type="' + X + 'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    a['xl/styles.xml'] = ESTILOS; hojas.forEach(function (h, i) { a['xl/worksheets/sheet' + (i + 1) + '.xml'] = hoja(h); }); return zip(a);
+  }
+  /* Primer día del mes en el calendario de Excel */
+  function mes(k) { return Math.round(Date.UTC(Math.floor(k / 12), k % 12, 1) / 864e5) + 25569; }
+  return { libro: libro, mes: mes };
+})();
+/* Matriz de ponderación como aplicación. PRESETS y calcularRobustez salen de la página publicada (app/build.py los copia): un solo cálculo para las dos */
+(function () {
+  var D = document, $ = function (i) { return D.getElementById(i); }, MAX = 20;
+  var T = {
+    es: { ej: 'Opcional: compra de computadores', nn: '(sin nombre)', pts: 'puntos', de5: 'de 5', crit: 'Criterio', opc: 'Opción', tot: 'Total', pue: 'Puesto', peso: 'Peso', just: 'Por qué importa', des: 'Descripción', not: 'Notas', nom: 'Nombre',
+      sint: 'Datos de ejemplo', uso: 'Con tus cambios · no se guardan', robusto: 'resultado robusto', sensible: 'resultado sensible', fragil: 'resultado frágil',
+      fd: function (a, x, b, y) { return 'Lo mejor: ' + a + ', ' + x + '. Lo más débil: ' + b + ', ' + y + '.'; },
+      l: function (n, s) { return n + ' es la mejor opción: ' + s + ' de 5.'; }, l2: function (n, g) { return 'Supera a ' + n + ' por ' + g + ' puntos'; }, l2r: function (n, g) { return 'La ventaja sobre ' + n + ' es de solo ' + g + ' puntos'; }, l3: function (a, x, b, y) { return '. Lo mejor que tiene: ' + a + ' (' + x + ' de 5). Lo más débil: ' + b + ' (' + y + ' de 5).'; },
+      falta: 'Agrega al menos dos opciones y un criterio para comparar.', uno: function (n) { return 'Solo está «' + n + '»: agrega otra opción para comparar.'; },
+      k: [['Puntaje', 'de 5 posibles'], ['Ventaja', 'sobre la segunda'], ['Firmeza', ''], ['Cambio que la voltea', '']], kn: 'ningún peso la voltea', kp: function (c) { return 'en ' + c; },
+      g: { p: ['Puntaje de cada opción', 'De 1 a 5, según tus pesos. Toca una para ver el detalle.'], v: ['De dónde sale la ventaja', ''], f: ['¿Y si los números estuvieran un poco mal?', 'Veces que gana cada opción en 2.000 simulaciones: cada peso varía hasta 10 puntos y cada nota hasta medio punto.'], k: ['Qué peso cambiaría a la ganadora', 'Del más sensible al menos sensible.'] },
+      gv: function (a, b) { return 'Puntos que cada criterio le da a ' + a + ' frente a ' + b + '.'; },
+      baja: function (p, n) { return 'Si pesa menos de ' + p + ', gana ' + n + '.'; }, sube: function (p, n) { return 'Si pesa más de ' + p + ', gana ' + n + '.'; }, nunca: 'Este peso no cambia a la ganadora.',
+      fijo: 'Peso fijo: tócalo para soltarlo', libre: 'Peso libre: tócalo para dejarlo fijo', quitar: function (n) { return 'Quitar ' + n; }, pesoDe: function (n) { return 'Peso de ' + n; }, deshacer: 'Deshacer', quito: function (n) { return 'Se quitó «' + n + '».'; }, cambio: function (n) { return 'Ahora ves «' + n + '».'; }, neutro: 'Todas las notas quedaron en 3.', tope: 'El máximo es de 20 criterios.', nueva: 'Opción nueva', nuevo: 'Criterio nuevo', copia: 'Imagen descargada.',
+      bus: 'Opción', busE: 'Ejemplo', nota: function (o, c) { return 'Nota de ' + o + ' en ' + c + ', de 1 a 5'; }, notas: ['Muy débil', 'Débil', 'Neutral', 'Fuerte', 'Muy fuerte'], pie: function (o, c) { return o + (o === 1 ? ' opción' : ' opciones') + ' · ' + c + (c === 1 ? ' criterio' : ' criterios'); }, det: 'Nota y aporte en cada criterio', aporta: 'Aporta',
+      arch: 'matriz-de-ponderacion', h: ['Matriz', 'Robustez', 'Opciones'], x: { t: 'Matriz de ponderación', n: 'Cambia los pesos o las notas: el total y el puesto se recalculan solos. Los pesos deben sumar 100 %.', g: 'Veces que gana', q: 'Cuándo cambia la ganadora', p: 'Peso hoy', f: 'Hecho con la Matriz de ponderación de Juan David Cano · ' } },
+    en: { ej: 'Optional: buying laptops', nn: '(no name)', pts: 'points', de5: 'out of 5', crit: 'Criterion', opc: 'Option', tot: 'Total', pue: 'Rank', peso: 'Weight', just: 'Why it matters', des: 'Description', not: 'Notes', nom: 'Name',
+      sint: 'Example data', uso: 'With your changes · not saved', robusto: 'robust result', sensible: 'sensitive result', fragil: 'fragile result',
+      fd: function (a, x, b, y) { return 'Strongest: ' + a + ', ' + x + '. Weakest: ' + b + ', ' + y + '.'; },
+      l: function (n, s) { return n + ' is the best option: ' + s + ' out of 5.'; }, l2: function (n, g) { return 'It beats ' + n + ' by ' + g + ' points'; }, l2r: function (n, g) { return 'Its lead over ' + n + ' is only ' + g + ' points'; }, l3: function (a, x, b, y) { return '. Its strongest point: ' + a + ' (' + x + ' out of 5). Its weakest: ' + b + ' (' + y + ' out of 5).'; },
+      falta: 'Add at least two options and one criterion to compare.', uno: function (n) { return 'Only “' + n + '” is here: add another option to compare.'; },
+      k: [['Score', 'out of 5'], ['Lead', 'over the runner-up'], ['Firmness', ''], ['Change that flips it', '']], kn: 'no single weight flips it', kp: function (c) { return 'in ' + c; },
+      g: { p: ['Score of each option', 'From 1 to 5, using your weights. Tap one for the detail.'], v: ['Where the lead comes from', ''], f: ['What if the numbers were slightly off?', 'Times each option wins in 2,000 simulations: each weight moves by up to 10 points and each score by up to half a point.'], k: ['Which weight would change the winner', 'From most to least sensitive.'] },
+      gv: function (a, b) { return 'Points each criterion gives ' + a + ' over ' + b + '.'; },
+      baja: function (p, n) { return 'Below ' + p + ', ' + n + ' wins.'; }, sube: function (p, n) { return 'Above ' + p + ', ' + n + ' wins.'; }, nunca: 'This weight does not change the winner.',
+      fijo: 'Weight locked: tap to release it', libre: 'Weight free: tap to lock it', quitar: function (n) { return 'Remove ' + n; }, pesoDe: function (n) { return 'Weight of ' + n; }, deshacer: 'Undo', quito: function (n) { return '“' + n + '” was removed.'; }, cambio: function (n) { return 'You are now viewing “' + n + '”.'; }, neutro: 'Every score is now 3.', tope: 'The maximum is 20 criteria.', nueva: 'New option', nuevo: 'New criterion', copia: 'Image downloaded.',
+      bus: 'Option', busE: 'Example', nota: function (o, c) { return 'Score of ' + o + ' on ' + c + ', from 1 to 5'; }, notas: ['Very weak', 'Weak', 'Neutral', 'Strong', 'Very strong'], pie: function (o, c) { return o + (o === 1 ? ' option' : ' options') + ' · ' + c + (c === 1 ? ' criterion' : ' criteria'); }, det: 'Score and contribution by criterion', aporta: 'Adds',
+      arch: 'weighted-decision-matrix', h: ['Matrix', 'Robustness', 'Options'], x: { t: 'Weighted decision matrix', n: 'Change the weights or the scores: the total and the rank recalculate. Weights must add up to 100%.', g: 'Times it wins', q: 'When the winner changes', p: 'Weight today', f: 'Made with Juan David Cano’s weighted decision matrix · ' } } };
+  function G() { return D.documentElement.lang.slice(0, 2) === 'en' ? 'en' : 'es'; } function t() { return T[G()]; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function n(v, d) { d = d === undefined ? 2 : d; return v.toLocaleString(G() === 'en' ? 'en-US' : 'es-CO', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function pc(v) { return v.toLocaleString(G() === 'en' ? 'en-US' : 'es-CO', { maximumFractionDigits: 1 }) + (G() === 'en' ? '%' : '\u00a0%'); }
+  function sig(v) { return (v > .004 ? '+' : v < -.004 ? '−' : '') + n(Math.abs(v)); }
+  function nom(x) { return x.n || t().nn; }
+  var id = 0, E = { p: '', C: [], O: [], med: 'p', tocado: false, lang: G() }, R = null, base = null;
+  function dos(x, g) { return x[g || G()]; }
+  /* ---------- Estado ---------- */
+  function abrir(k) { var d = PRESETS[k]; E.p = k; E.tocado = false; E.C = d.criteria.map(function (c, i) { return { id: 'c' + ++id, n: dos(c.name), j: dos(c.just), w: c.weight, f: false, s: [k, i] }; }); E.O = d.ideas.map(function (o, i) { return { id: 'o' + ++id, n: dos(o.name), d: dos(o.description), t: dos(o.notes), v: o.scores.slice(), s: [k, i] }; }); }
+  /* Al cambiar de idioma solo se traduce lo que la persona no ha escrito */
+  function traducir() { var a = E.lang, b = G(); if (a === b) return; E.lang = b; function va(o, k, x) { if (o[k] === dos(x, a)) o[k] = dos(x, b); }
+    E.C.forEach(function (c) { if (c.s) { var d = PRESETS[c.s[0]].criteria[c.s[1]]; va(c, 'n', d.name); va(c, 'j', d.just); } }); E.O.forEach(function (o) { if (o.s) { var d = PRESETS[o.s[0]].ideas[o.s[1]]; va(o, 'n', d.name); va(o, 'd', d.description); va(o, 't', d.notes); } }); }
+  function foto() { return JSON.stringify([E.p, E.C, E.O, E.tocado, E.lang]); }
+  function volver(f) { f = JSON.parse(f); E.p = f[0]; E.C = f[1]; E.O = f[2]; E.tocado = f[3]; E.lang = f[4]; traducir(); }
+  function total(o) { return E.C.reduce(function (a, c, i) { return a + c.w * o.v[i]; }, 0) / 100; }
+  /* Mueve un peso y reparte el resto en la misma proporción entre los libres, en puntos enteros. Siempre suman 100. b: pesos al empezar a arrastrar */
+  function repartir(i, v, b) {
+    var L = E.C.map(function (c, j) { return j; }).filter(function (j) { return j !== i && !E.C[j].f; }), fijos = E.C.reduce(function (a, c, j) { return a + (j !== i && c.f ? b[j] : 0); }, 0);
+    if (!L.length) v = 100 - fijos; v = Math.max(0, Math.min(100 - fijos, Math.round(v))); if (i >= 0) E.C[i].w = v; else v = 0;
+    var resto = 100 - fijos - v, s = L.reduce(function (a, j) { return a + b[j]; }, 0), x = L.map(function (j) { return s ? resto * b[j] / s : resto / L.length; }), e = x.map(Math.floor), f = resto - e.reduce(function (a, q) { return a + q; }, 0);
+    x.map(function (q, k) { return [q - e[k], k]; }).sort(function (p, q) { return q[0] - p[0] || p[1] - q[1]; }).slice(0, Math.round(f)).forEach(function (q) { e[q[1]]++; }); L.forEach(function (j, k) { E.C[j].w = e[k]; });
+  }
+  function pesos() { return E.C.map(function (c) { return c.w; }); }
+  function tocar() { E.tocado = true; }
+  function calc() { R = E.O.length > 1 && E.C.length ? calcularRobustez(pesos(), E.O.map(function (o) { return o.v; }), ROB) : null; }
+  function orden() { return E.O.map(function (o, i) { return i; }).sort(function (a, b) { return total(E.O[b]) - total(E.O[a]) || a - b; }); }
+  function quiebre(x) { var q = []; if (x.baja) q.push([x.peso - x.baja.peso, t().baja(pc(x.baja.peso), nom(E.O[x.baja.opcion]))]); if (x.sube) q.push([x.sube.peso - x.peso, t().sube(pc(x.sube.peso), nom(E.O[x.sube.opcion]))]); return q.sort(function (a, b) { return a[0] - b[0]; }).map(function (z) { return z[1]; }).join(' ') || t().nunca; }
+
+  /* ---------- Resultado ---------- */
+  function fila(a, b, c, cl, op) { var x = '<b>' + esc(a) + '</b><span class="der">' + b + '</span>' + c; return '<li>' + (op === undefined ? '<div class="ir quieta ' + cl + '">' + x + '</div>' : '<button type="button" class="ir ' + cl + '" data-op="' + op + '">' + x + '</button>') + '</li>'; }
+  function barra(p, cl) { return '<span class="barra" aria-hidden="true"><i class="' + (cl || '') + '" style="width:' + Math.max(p, .6).toFixed(1) + '%"></i></span>'; }
+  /* Mejor y peor nota de una opción; si hay empate, el criterio de más peso */
+  function polos(o) { var m = 0, p = 0; o.v.forEach(function (v, i) { var w = E.C[i].w; if (v > o.v[m] || v === o.v[m] && w > E.C[m].w) m = i; if (v < o.v[p] || v === o.v[p] && w > E.C[p].w) p = i; }); return [m, p]; }
+  function pintarResultado() {
+    var x = t(), hay = E.O.length && E.C.length, o = orden(), a = E.O[o[0]], b = E.O[o[1]], h = ''; $('resCuerpo').hidden = !hay; $('resVacio').hidden = !!hay;
+    if (!hay) { $('resTexto').innerHTML = '<b>' + x.falta + '</b>'; return; }
+    if (R) { a = E.O[R.lider]; b = E.O[R.segundo]; }
+    var sa = total(a), q0 = polos(a), mj = q0[0], pe = q0[1];
+    $('resTexto').innerHTML = '<b>' + esc(x.l(nom(a), n(sa))) + '</b><p>' + esc(R ? (R.ventaja < .3 ? x.l2r : x.l2)(nom(b), n(R.ventaja)) + x.l3(nom(E.C[mj]), a.v[mj], nom(E.C[pe]), a.v[pe]) : x.uno(nom(a))) + '</p>';
+    var cr = R ? R.criterios.filter(function (q) { return q.peso > 0; }).sort(function (p, q) { return p.distancia - q.distancia || Math.abs(q.vMas - q.vMenos) - Math.abs(p.vMas - p.vMenos); }) : [], c0 = cr[0], fin = c0 && isFinite(c0.distancia);
+    var K = [[n(sa), x.k[0][0], x.k[0][1], 'p'], [R ? sig(R.ventaja) : '–', x.k[1][0], x.k[1][1], 'v'], [R ? pc(R.primeras[R.lider] * 100) : '–', x.k[2][0], R ? x[R.nivel] : '', 'f'], [fin ? n(c0.distancia, 0) + '<small> ' + x.pts + '</small>' : '–', x.k[3][0], R ? fin ? x.kp(nom(E.C[c0.k])) : x.kn : '', 'k']];
+    if (!R) E.med = 'p'; var f = D.activeElement && D.activeElement.closest && D.activeElement.closest('#kRes [data-med]'); f = f && f.dataset.med;
+    $('kRes').innerHTML = K.map(function (k) { return '<button type="button" class="kpi" data-med="' + k[3] + '" aria-pressed="' + (k[3] === E.med) + '"' + (R || k[3] === 'p' ? '' : ' disabled') + '><span>' + k[1] + '</span><b>' + k[0] + '</b><span class="dl"><small>' + esc(k[2]) + '</small></span></button>'; }).join(''); if (f) $('kRes').querySelector('[data-med="' + f + '"]').focus();
+    $('resTit').textContent = x.g[E.med][0]; $('resSub').textContent = E.med === 'v' ? x.gv(nom(a), nom(b)) : x.g[E.med][1];
+    var foco = D.activeElement && D.activeElement.dataset && D.activeElement.dataset.op;
+    if (E.med === 'p') h = o.map(function (i, j) { var s = total(E.O[i]); var y = E.O[i], q = polos(y); return fila(j + 1 + '. ' + nom(E.O[i]), n(s), barra(s * 20, E.O[i] === a ? '' : 'gris') + (y.v[q[0]] > y.v[q[1]] ? '<small>' + esc(x.fd(nom(E.C[q[0]]), y.v[q[0]], nom(E.C[q[1]]), y.v[q[1]])) + '</small>' : ''), '', E.O[i].id); }).join('');
+    if (E.med === 'f') h = E.O.map(function (_, i) { return i; }).sort(function (p, q) { return R.primeras[q] - R.primeras[p] || R.hoy[q] - R.hoy[p]; }).map(function (i) { return fila(nom(E.O[i]), pc(R.primeras[i] * 100), barra(R.primeras[i] * 100, i === R.lider ? '' : 'gris'), '', E.O[i].id); }).join('');
+    if (E.med === 'v') { var dif = E.C.map(function (c, i) { return [c, c.w * (a.v[i] - b.v[i]) / 100]; }).sort(function (p, q) { return q[1] - p[1]; }), mx = Math.max.apply(null, dif.map(function (d) { return Math.abs(d[1]); })) || 1; h = dif.map(function (d) { var w = Math.abs(d[1]) / mx * 50; return fila(nom(d[0]), sig(d[1]), '<span class="cero" aria-hidden="true"><b style="left:50%"></b>' + (Math.abs(d[1]) < .004 ? '' : '<i class="' + (d[1] > 0 ? 'up' : 'dn') + '" style="width:' + w.toFixed(1) + '%;left:' + (d[1] > 0 ? 50 : 50 - w).toFixed(1) + '%"></i>') + '</span>', ''); }).join(''); }
+    if (E.med === 'k') h = cr.map(function (q) { var m = function (z) { return '<u style="left:' + z.toFixed(1) + '%"></u>'; }; return fila(nom(E.C[q.k]), pc(q.peso), '<span class="barra" aria-hidden="true"><i class="' + (q.distancia <= ROB.paso ? '' : 'gris') + '" style="width:' + q.peso + '%"></i>' + (q.baja ? m(q.baja.peso) : '') + (q.sube ? m(q.sube.peso) : '') + '</span><small>' + esc(quiebre(q)) + '</small>', ''); }).join('');
+    $('resLista').innerHTML = h; if (foco && $('resLista').querySelector('[data-op="' + foco + '"]')) $('resLista').querySelector('[data-op="' + foco + '"]').focus();
+  }
+  /* ---------- Pesos: mismos controles en Resultado y en Criterios. Al arrastrar solo se cambian los valores, para no perder el control ---------- */
+  function mando(c, i) { return '<input type="range" min="0" max="100" step="1" data-w="' + i + '" value="' + c.w + '" style="--v:' + c.w + '%" aria-label="' + esc(t().pesoDe(nom(c))) + '" aria-valuetext="' + pc(c.w) + '">'; }
+  function candado(c, i) { return '<button type="button" class="ico" data-f="' + i + '" aria-pressed="' + c.f + '" aria-label="' + esc((c.f ? t().fijo : t().libre) + ' · ' + nom(c)) + '" title="' + (c.f ? t().fijo : t().libre) + '"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="' + (c.f ? 'M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500' : 'M8.500 10.500V8a3.500 3.500 0 0 1 6.800-1.200') + '"/></svg></button>'; }
+  function pintarPesos() { $('pesos').innerHTML = E.C.map(function (c, i) { return '<li><span class="pn">' + esc(nom(c)) + '</span><b data-v="' + i + '">' + pc(c.w) + '</b>' + candado(c, i) + mando(c, i) + '</li>'; }).join(''); }
+  function moverPesos() { D.querySelectorAll('[data-w]').forEach(function (r) { var c = E.C[r.dataset.w]; r.value = c.w; r.style.setProperty('--v', c.w + '%'); r.setAttribute('aria-valuetext', pc(c.w)); }); D.querySelectorAll('[data-v]').forEach(function (b) { if (E.C[b.dataset.v]) b.textContent = pc(E.C[b.dataset.v].w); }); }
+  /* ---------- Matriz ---------- */
+  function pintarMatriz() {
+    var hay = E.O.length && E.C.length, m = $('tMat'); $('matCaja').hidden = !hay; $('matVacio').hidden = !!hay; if (!hay) { m.innerHTML = ''; return; }
+    m.innerHTML = '<thead><tr><th scope="col">' + t().opc + '</th>' + E.C.map(function (c, i) { return '<th scope="col" class="cn">' + esc(nom(c)) + '<b data-v="' + i + '">' + pc(c.w) + '</b></th>'; }).join('') + '<th scope="col" class="num">' + t().tot + '</th><th scope="col" class="num">' + t().pue + '</th></tr></thead><tbody>' + E.O.map(function (o, j) { return '<tr><th scope="row">' + esc(nom(o)) + '</th>' + o.v.map(function (v, i) { return '<td class="cn"><input type="number" min="1" max="5" step="1" inputmode="numeric" data-o="' + j + '" data-c="' + i + '" data-n="' + v + '" value="' + v + '" title="' + t().notas[v - 1] + '" aria-label="' + esc(t().nota(nom(o), nom(E.C[i]))) + '"></td>'; }).join('') + '<td class="num" data-t="' + j + '"></td><td class="num" data-p="' + j + '"></td></tr>'; }).join('') + '</tbody>'; totales();
+  }
+  function totales() { var o = orden(); E.O.forEach(function (x, j) { var a = D.querySelector('[data-t="' + j + '"]'), p = D.querySelector('[data-p="' + j + '"]'), s = total(x); if (!a) return; a.innerHTML = '<b>' + n(s) + '</b>'; var q = o.filter(function (i) { return total(E.O[i]) > s + 1e-9; }).length + 1; p.innerHTML = '<span class="pue' + (q === 1 ? ' uno' : '') + '">' + q + '</span>'; }); }
+  /* ---------- Criterios y opciones ---------- */
+  var X = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></svg>';
+  function pintarCriterios() { $('critVacio').hidden = !!E.C.length; $('crits').innerHTML = E.C.map(function (c, i) { return '<li><label class="cam"><span>' + t().crit + '</span><input type="text" data-cn="' + i + '" value="' + esc(c.n) + '"></label><label class="cam ancha"><span>' + t().just + '</span><input type="text" data-cj="' + i + '" value="' + esc(c.j) + '"></label><div class="pw"><span>' + t().peso + '</span><b data-v="' + i + '">' + pc(c.w) + '</b>' + mando(c, i) + '</div><span class="acc">' + candado(c, i) + '<button type="button" class="ico" data-cx="' + i + '" aria-label="' + esc(t().quitar(nom(c))) + '" title="' + esc(t().quitar(nom(c))) + '">' + X + '</button></span></li>'; }).join(''); }
+  function pintarOpciones() { $('opcVacio').hidden = !!E.O.length; $('opcs').innerHTML = E.O.map(function (o, i) { return '<article class="panel c-6"><div class="cab"><label class="cam ancha"><span>' + t().nom + '</span><input type="text" class="gr-n" data-on="' + i + '" value="' + esc(o.n) + '"></label><button type="button" class="ico" data-ox="' + i + '" aria-label="' + esc(t().quitar(nom(o))) + '" title="' + esc(t().quitar(nom(o))) + '">' + X + '</button></div><div class="dos"><label class="cam"><span>' + t().des + '</span><textarea rows="3" data-od="' + i + '">' + esc(o.d) + '</textarea></label><label class="cam"><span>' + t().not + '</span><textarea rows="3" data-ot="' + i + '">' + esc(o.t) + '</textarea></label></div></article>'; }).join(''); }
+  function detalle(k, callado) { var o = E.O.filter(function (x) { return x.id === k; })[0]; if (!o) return; $('opcTit').textContent = nom(o); $('opcTxt').textContent = [o.d, o.t].filter(Boolean).join(' '); $('tOpc').innerHTML = '<thead><tr><th scope="col">' + t().crit + '</th><th scope="col" class="num">' + t().peso + '</th><th scope="col">' + t().nota(nom(o), '').split(' ')[0] + '</th><th scope="col" class="num">' + t().aporta + '</th></tr></thead><tbody>' + E.C.map(function (c, i) { return [c, o.v[i]]; }).sort(function (a, b) { return b[0].w * b[1] - a[0].w * a[1]; }).map(function (z) { return '<tr><th scope="row">' + esc(nom(z[0])) + '</th><td class="num">' + pc(z[0].w) + '</td><td class="nt"><span class="barra" aria-hidden="true"><i style="width:' + z[1] * 20 + '%"></i></span>' + z[1] + '</td><td class="num">' + n(z[0].w * z[1] / 100) + '</td></tr>'; }).join('') + '<tr class="tot"><th scope="row">' + t().tot + '</th><td class="num">' + pc(100) + '</td><td></td><td class="num">' + n(total(o)) + '</td></tr></tbody>'; if (!callado) App.abrir('mOpc', 'opcTit'); }
+
+  function sello() { var s = D.querySelector('.origen'); s.className = 'origen estado ' + (E.tocado ? 'uso' : 'sint'); s.textContent = E.tocado ? t().uso : t().sint; $('vPer').textContent = t().pie(E.O.length, E.C.length); }
+  function vivo() { calc(); sello(); pintarResultado(); totales(); }
+  function pintar() { traducir(); $('proyecto').placeholder = t().ej; $('ejemplo').innerHTML = Object.keys(PRESETS).map(function (k) { return '<option value="' + k + '">' + esc(dos(PRESETS[k].label)) + '</option>'; }).join(''); $('ejemplo').value = E.p; calc(); sello(); pintarResultado(); pintarPesos(); pintarMatriz(); pintarCriterios(); pintarOpciones(); if (E.O.length) detalle(E.O[orden()[0]].id, true); }
+  /* Aviso con «Deshacer», en vez de preguntar antes */
+  var tm; function avisar(s, f) { $('avisoT').textContent = s; $('deshacer').hidden = !f; $('deshacer').textContent = t().deshacer; $('deshacer').onclick = function () { volver(f); pintar(); $('aviso').classList.remove('on'); $('vTit').focus({ preventScroll: true }); }; $('aviso').classList.add('on'); clearTimeout(tm); tm = setTimeout(function () { $('aviso').classList.remove('on'); }, 9000); }
+
+  /* ---------- Descargas, sin librerías ni red ---------- */
+  function bajar(b, nombre) { var a = D.createElement('a'), u = URL.createObjectURL(b); a.href = u; a.download = nombre; D.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }
+  function titulo() { return $('proyecto').value.trim() || dos(PRESETS[E.p].label); }
+  function hojas() {
+    var x = t().x, m = E.C.length, L = function (i) { return String.fromCharCode(65 + i); }, u = L(m), o = orden(), k = o.length, c = function (v) { return { v: v, s: 2 }; };
+    var P = [[{ v: x.t + ' · ' + titulo(), s: 1 }], [{ v: x.n, s: 9 }], [], [c(t().opc)].concat(E.C.map(function (z) { return c(nom(z)); }), [c(t().tot), c(t().pue)]), [{ v: t().peso, s: 7 }].concat(E.C.map(function (z) { return { v: z.w / 100, s: 8 }; }), [{ v: 1, s: 4, f: 'SUM(B5:' + u + '5)' }])];
+    o.forEach(function (i, j) { var r = 6 + j, z = E.O[i], s = total(z), q = o.filter(function (y) { return total(E.O[y]) > s + 1e-9; }).length + 1; P.push([{ v: nom(z), s: 7 }].concat(z.v, [{ v: Math.round(s * 100) / 100, s: 7, f: 'ROUND(SUMPRODUCT($B$5:$' + u + '$5,B' + r + ':' + u + r + '),2)' }, { v: q, s: 0, f: 'RANK(' + L(m + 1) + r + ',' + L(m + 1) + '$6:' + L(m + 1) + '$' + (5 + k) + ')' }])); });
+    var S = [{ nombre: t().h[0], anchos: [40].concat(E.C.map(function () { return 18; }), [12, 12]), filas: P, fijas: 5 }];
+    if (R) S.push({ nombre: t().h[1], anchos: [44, 14, 90], filas: [[c(t().opc), c(x.g)]].concat(E.O.map(function (z, i) { return [nom(z), { v: R.primeras[i], s: 4 }]; }), [[], [c(t().crit), c(x.p), c(x.q)]], R.criterios.map(function (q) { return [nom(E.C[q.k]), { v: q.peso / 100, s: 4 }, quiebre(q)]; })) });
+    S.push({ nombre: t().h[2], anchos: [40, 70, 70], fijas: 1, filas: [[c(t().opc), c(t().des), c(t().not)]].concat(E.O.map(function (z) { return [nom(z), z.d, z.t]; })) }); return S;
+  }
+  function imagen() { var q = 2, W = 1000, o = orden(), H = 150 + o.length * 62, c = D.createElement('canvas'), g = c.getContext('2d'), fam = getComputedStyle(D.body).fontFamily; c.width = W * q; c.height = H * q; g.scale(q, q); g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); function w(s, x, y, f, cl, al, mx) { g.font = f + ' ' + fam; g.fillStyle = cl; g.textAlign = al || 'left'; if (mx) while (s.length > 4 && g.measureText(s).width > mx) s = s.slice(0, -2).trim() + '…'; g.fillText(s, x, y); }
+    w(titulo(), 40, 54, '800 24px', '#1B2233', 'left', 920); w($('resTexto').querySelector('b').textContent, 40, 82, '500 14px', '#626B7E', 'left', 920);
+    o.forEach(function (i, j) { var y = 124 + j * 62, s = total(E.O[i]); w(j + 1 + '. ' + nom(E.O[i]), 40, y, '700 15px', '#1B2233', 'left', 800); w(n(s), W - 40, y, '700 16px', '#1B2233', 'right'); g.fillStyle = '#E3E8F2'; g.beginPath(); g.roundRect(40, y + 12, W - 80, 10, 5); g.fill(); g.fillStyle = j ? '#97A3B8' : '#4560CF'; g.beginPath(); g.roundRect(40, y + 12, Math.max(10, (W - 80) * s / 5), 10, 5); g.fill(); });
+    w(t().x.f + new Date().toLocaleDateString(G() === 'en' ? 'en-US' : 'es-CO'), 40, H - 18, '500 12px', '#626B7E'); c.toBlob(function (b) { bajar(b, t().arch + '.png'); avisar(t().copia); }, 'image/png'); }
+
+  /* ---------- Eventos ---------- */
+  abrir('proveedor');
+  D.addEventListener('input', function (e) { var d = e.target.dataset, i;
+    if (d.w !== undefined) { i = +d.w; if (!base || base.i !== i) base = { i: i, b: pesos() }; repartir(i, +e.target.value, base.b); tocar(); moverPesos(); vivo(); }
+    else if (d.o !== undefined) { i = Math.round(+e.target.value); if (!(i >= 1 && i <= 5)) return; E.O[d.o].v[d.c] = i; e.target.dataset.n = i; e.target.title = t().notas[i - 1]; tocar(); vivo(); }
+    else if (d.cn !== undefined) { E.C[d.cn].n = e.target.value.trim(); tocar(); vivo(); pintarPesos(); pintarMatriz(); } else if (d.cj !== undefined) { E.C[d.cj].j = e.target.value; tocar(); sello(); }
+    else if (d.on !== undefined) { E.O[d.on].n = e.target.value.trim(); tocar(); vivo(); pintarMatriz(); } else if (d.od !== undefined) { E.O[d.od].d = e.target.value; tocar(); sello(); } else if (d.ot !== undefined) { E.O[d.ot].t = e.target.value; tocar(); sello(); } });
+  /* Lo que queda escrito siempre es lo que se usa */
+  D.addEventListener('change', function (e) { var d = e.target.dataset; if (d.w !== undefined) base = null; if (d.o !== undefined) e.target.value = E.O[d.o].v[d.c]; });
+  D.addEventListener('click', function (e) { var b = e.target.closest('button'), d, f; if (!b) return; d = b.dataset;
+    if (d.med) { E.med = d.med; pintarResultado(); } else if (d.op) detalle(d.op);
+    else if (d.f !== undefined) { E.C[d.f].f = !E.C[d.f].f; var s = '#' + b.closest('ul').id + ' [data-f="' + d.f + '"]'; pintarPesos(); pintarCriterios(); D.querySelector(s).focus(); }
+    else if (d.cx !== undefined) { f = foto(); var c = E.C.splice(+d.cx, 1)[0]; E.O.forEach(function (o) { o.v.splice(+d.cx, 1); }); if (E.C.length) { if (E.C.every(function (q) { return q.f; })) E.C.forEach(function (q) { q.f = false; }); repartir(-1, 0, pesos()); } tocar(); pintar(); avisar(t().quito(nom(c)), f); $('masCrit').focus(); }
+    else if (d.ox !== undefined) { f = foto(); var o = E.O.splice(+d.ox, 1)[0]; tocar(); pintar(); avisar(t().quito(nom(o)), f); $('masOpc').focus(); } });
+  $('masCrit').addEventListener('click', function () { if (E.C.length >= MAX) { avisar(t().tope); return; } var b = pesos(), i = E.C.length; E.C.push({ id: 'c' + ++id, n: '', j: '', w: 0, f: false }); E.O.forEach(function (o) { o.v.push(3); }); repartir(i, i ? 10 : 100, b.concat(0)); tocar(); pintar(); D.querySelector('[data-cn="' + i + '"]').focus(); });
+  $('masOpc').addEventListener('click', function () { var i = E.O.length; E.O.push({ id: 'o' + ++id, n: '', d: '', t: '', v: E.C.map(function () { return 3; }) }); tocar(); pintar(); D.querySelector('[data-on="' + i + '"]').focus(); });
+  $('neutro').addEventListener('click', function () { var f = foto(); E.O.forEach(function (o) { o.v = o.v.map(function () { return 3; }); }); tocar(); pintar(); avisar(t().neutro, f); });
+  function cambiar(k) { var f = foto(), a = E.tocado; abrir(k); E.lang = G(); pintar(); if (a) avisar(t().cambio(dos(PRESETS[k].label)), f); }
+  $('ejemplo').addEventListener('change', function () { cambiar(this.value); });
+  $('aExcel').addEventListener('click', function () { bajar(new Blob([Excel.libro(hojas())], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), t().arch + '.xlsx'); });
+  $('aImagen').addEventListener('click', imagen); $('verReglas').addEventListener('click', function () { App.abrir('mReglas', 'regTit'); });
+  D.addEventListener('jdc:cambio', pintar); pintar(); var V = App.vistas(function () {});
+  App.buscar = function (q, z) { var ic = function (v) { return D.querySelector('#menu a[data-v=' + v + '] svg').outerHTML; }; return E.O.map(function (o) { return { n: nom(o), d: t().bus, ic: ic('opciones'), ir: function () { V.ir('resultado'); detalle(o.id); } }; }).concat(Object.keys(PRESETS).map(function (k) { return { n: dos(PRESETS[k].label), d: t().busE, ic: ic('matriz'), ir: function () { cambiar(k); V.ir('resultado'); } }; })).filter(function (o) { return App.norma(o.n).indexOf(z) >= 0; }); };
+})();
+</script>
+</body>
+</html>

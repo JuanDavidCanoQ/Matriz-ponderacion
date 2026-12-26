@@ -8,3 +8,11 @@
 !/og-image.png
 !/index.html
 !/googlef6034298c54623d4.html
+!/app/
+/app/*
+!/app/index.html
+!/imagenes/
+/imagenes/*
+!/imagenes/app/
+/imagenes/app/*
+!/imagenes/app/*.webp

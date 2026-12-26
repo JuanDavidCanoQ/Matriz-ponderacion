@@ -6,6 +6,8 @@ Herramienta web para evaluar y priorizar opciones con criterios ponderados.
 
 **En línea:** https://matriz-ponderacion.vercel.app
 
+![Matriz de ponderación en un portátil y un teléfono](imagenes/app/lamina-oscuro-es.webp)
+
 ## Qué hace
 - Criterios y pesos editables, con redistribución automática de los pesos.
 - Puntaje y ranking en vivo, con conclusiones generadas automáticamente.
@@ -14,7 +16,7 @@ Herramienta web para evaluar y priorizar opciones con criterios ponderados.
 - Exporta a PNG y Excel; disponible en español e inglés.
 
 ## Cómo está hecho
-Un solo archivo `index.html` con HTML, CSS y JavaScript, sin frameworks ni proceso de compilación. Para usarla en local basta con abrir el archivo en el navegador.
+`index.html` presenta la herramienta y `app/index.html` es la aplicación: HTML, CSS y JavaScript, sin frameworks. Para usarla en local basta con abrir `app/index.html` en el navegador.
 
 ## Licencia
 MIT (ver `LICENSE`). Autor: Juan David Cano · [Portafolio](https://jdc-portafolio.vercel.app)
@@ -35,7 +37,7 @@ A web tool to evaluate and prioritize options using weighted criteria.
 - PNG and Excel export; available in Spanish and English.
 
 ### How it's built
-A single `index.html` file with HTML, CSS and JavaScript, no frameworks and no build step. To run it locally, just open the file in a browser.
+`index.html` introduces the tool and `app/index.html` is the app: HTML, CSS and JavaScript, no frameworks. To run it locally, just open `app/index.html` in a browser.
 
 ### License
 MIT (see `LICENSE`). Author: Juan David Cano · [Portfolio](https://jdc-portafolio.vercel.app)
